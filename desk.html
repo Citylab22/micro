@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Micro Lab — Reception Delivery Desk</title>
+<link rel="manifest" href="desk.webmanifest">
+<link rel="icon" type="image/png" href="desk-icon-192.png">
+<link rel="apple-touch-icon" href="desk-icon-192.png">
+<meta name="theme-color" content="#064E3B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Micro Desk">
 <style>
   :root{
     --navy:#1E3A5F;
@@ -1344,6 +1352,19 @@
   .desk-pickup-box.inc{background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF}
   .desk-ast-note{font-size:11px;font-weight:600;opacity:.88}
 
+  .desk-hdr-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .desk-install-btn{
+    display:inline-flex;align-items:center;gap:6px;border:1.5px solid #93C5FD;
+    background:linear-gradient(135deg,#0F2942,#0284C7);color:#fff;
+    border-radius:999px;padding:7px 13px;cursor:pointer;font-family:inherit;
+    font-size:12px;font-weight:800;box-shadow:0 2px 9px rgba(2,132,199,.22);white-space:nowrap;
+  }
+  .desk-install-btn:hover{filter:brightness(1.08)}
+  .desk-install-btn.installed{background:#ECFDF5;color:#047857;border-color:#6EE7B7;box-shadow:none}
+  .pwa-card{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:11px 13px;margin-top:8px;font-size:12.5px;color:#1E293B;line-height:1.6}
+  .pwa-card[dir="rtl"]{text-align:right}
+  .pwa-card b{color:var(--navy)}
+
   body.preview .desk-shell{display:none !important}
   body.preview #previewWrap{display:block !important}
   #previewWrap{display:none}
@@ -1378,12 +1399,18 @@
           <div class="desk-role">Reception Delivery Desk</div>
         </div>
       </div>
-      <button type="button" class="desk-cloud-btn" id="btnDeskRefresh" title="Cloud Sync — Tap to Refresh">
-        <span class="desk-cloud-ico">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m9.5 14.5 2 2 4-4"/></svg>
-        </span>
-        <span id="deskSyncPill">Cloud &bull; Syncing</span>
-      </button>
+      <div class="desk-hdr-acts">
+        <button type="button" class="desk-install-btn" id="btnDeskInstall" title="Install Micro Desk as App Icon (Mobile / PC)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="deskInstallTxt">Install App</span>
+        </button>
+        <button type="button" class="desk-cloud-btn" id="btnDeskRefresh" title="Cloud Sync — Tap to Refresh">
+          <span class="desk-cloud-ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m9.5 14.5 2 2 4-4"/></svg>
+          </span>
+          <span id="deskSyncPill">Cloud &bull; Syncing</span>
+        </button>
+      </div>
     </div>
     <div class="desk-credit-bar">
       <span>Designed &amp; Developed by <b>Dr. Ahmed Saleh</b></span>
@@ -1480,6 +1507,27 @@
     </div>
     <div class="png-grid" id="pngExportGrid"></div>
     <div style="font-size:11.5px;color:#64748B">Tip: On mobile phones, tap <b>Share (WhatsApp)</b> to send the report image directly, or tap <b>Download PNG</b> to save it.</div>
+  </div>
+</div>
+
+<!-- INSTALL APP MODAL (PWA) -->
+<div class="modal-backdrop" id="installModalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:460px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="desk-icon-192.png" alt="Micro Desk" style="width:40px;height:40px;border-radius:10px;border:1px solid #CBD5E1">
+        <div>
+          <h4 style="margin:0;color:var(--navy)">Install Micro Desk App</h4>
+          <div style="font-size:11.5px;color:var(--muted)" dir="rtl">تثبيت برنامج الاستقبال كأيقونة على الموبايل أو الكمبيوتر</div>
+        </div>
+      </div>
+      <button type="button" class="mini sec" id="btnCloseInstallModal" style="padding:2px 8px">&times;</button>
+    </div>
+    <div id="installModalBody"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+      <button type="button" class="go" id="btnTriggerNativeInstall" style="display:none">&#11015; Install Now / تثبيت الآن</button>
+      <button type="button" class="sec" id="btnInstallDone">Close</button>
+    </div>
   </div>
 </div>
 
@@ -3636,6 +3684,82 @@ $('deskList').addEventListener('click',function(e){
     setTimeout(function(){$('btnDownloadImg').click();},60);
   }
 });
+
+/* ---------------- PWA Install App & Service Worker ---------------- */
+var deferredInstallPrompt=null;
+function isStandaloneMode(){
+  return !!((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);
+}
+function refreshDeskInstallBtn(){
+  var btn=$('btnDeskInstall'), txt=$('deskInstallTxt');
+  if(!btn) return;
+  if(isStandaloneMode()){
+    btn.classList.add('installed');
+    if(txt) txt.textContent='Installed \u2713';
+  }else{
+    btn.classList.remove('installed');
+    if(txt) txt.textContent=deferredInstallPrompt?'Install App':'Install App';
+  }
+}
+function openDeskInstallModal(){
+  var body=$('installModalBody'), trig=$('btnTriggerNativeInstall');
+  if(!body) return;
+  var ua=String(navigator.userAgent||'');
+  var isIOS=/iPhone|iPad|iPod/i.test(ua);
+  var isAndroid=/Android/i.test(ua);
+  if(isStandaloneMode()){
+    body.innerHTML='<div class="pwa-card" dir="rtl" style="background:#ECFDF5;border-color:#6EE7B7;color:#065F46"><b>&#10003; التطبيق مثبّت بالفعل!</b><br>أنت فاتح البرنامج الآن كأيقونة تطبيق مستقل على جهازك.</div>';
+    if(trig) trig.style.display='none';
+  }else if(deferredInstallPrompt){
+    body.innerHTML='<div class="pwa-card" dir="rtl"><b>جاهز للتثبيت بضغطة واحدة!</b><br>اضغط على زر <b>تثبيت الآن</b> بالأسفل لإضافة أيقونة <b>Micro Desk</b> على الشاشة الرئيسية للموبايل أو سطح المكتب للكمبيوتر.</div>';
+    if(trig) trig.style.display='inline-flex';
+  }else if(isIOS){
+    body.innerHTML='<div class="pwa-card" dir="rtl"><b>طريقة التثبيت على الآيفون / الآيباد (Safari):</b><br>1. اضغط على زر المشاركة <b>Share (&#8679;)</b> أسفل الشاشة.<br>2. اختر <b>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</b>.<br>3. اضغط <b>إضافة (Add)</b> وستظهر الأيقونة فوراً.</div>';
+    if(trig) trig.style.display='none';
+  }else if(isAndroid){
+    body.innerHTML='<div class="pwa-card" dir="rtl"><b>طريقة التثبيت على الموبايل (Android):</b><br>1. اضغط على قائمة المتصفح <b>(&#8942;)</b> بالأعلى.<br>2. اختر <b>تثبيت التطبيق (Install app)</b> أو <b>إضافة إلى الشاشة الرئيسية (Add to Home screen)</b>.<br>3. اضغط <b>تثبيت (Install)</b> وستظهر الأيقونة على الشاشة الرئيسية.</div>';
+    if(trig) trig.style.display='none';
+  }else{
+    body.innerHTML='<div class="pwa-card" dir="rtl"><b>طريقة التثبيت على الكمبيوتر (Chrome / Edge):</b><br>1. اضغط على أيقونة التثبيت <b>(&#11015; / &#8853;)</b> الموجودة في طرف شريط العنوان بالأعلى.<br>2. أو من قائمة المتصفح <b>(&#8942;) &larr; Save and share / Apps &larr; Install Micro Desk</b>.<br>3. ستظهر أيقونة البرنامج مباشرة على سطح المكتب (Desktop).</div>';
+    if(trig) trig.style.display='none';
+  }
+  $('installModalBackdrop').classList.add('open');
+}
+async function runNativeDeskInstall(){
+  if(!deferredInstallPrompt){openDeskInstallModal(); return;}
+  try{
+    deferredInstallPrompt.prompt();
+    var res=await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt=null;
+    if(res&&res.outcome==='accepted'){
+      $('installModalBackdrop').classList.remove('open');
+      showToast('App installed! Check your Home Screen / Desktop.');
+    }
+    refreshDeskInstallBtn();
+  }catch(e){openDeskInstallModal();}
+}
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  refreshDeskInstallBtn();
+});
+window.addEventListener('appinstalled',function(){
+  deferredInstallPrompt=null;
+  refreshDeskInstallBtn();
+  showToast('Micro Desk installed successfully!');
+});
+if($('btnDeskInstall')) $('btnDeskInstall').addEventListener('click',function(){
+  if(deferredInstallPrompt&&!isStandaloneMode()) runNativeDeskInstall();
+  else openDeskInstallModal();
+});
+if($('btnTriggerNativeInstall')) $('btnTriggerNativeInstall').addEventListener('click',runNativeDeskInstall);
+if($('btnCloseInstallModal')) $('btnCloseInstallModal').addEventListener('click',function(){$('installModalBackdrop').classList.remove('open');});
+if($('btnInstallDone')) $('btnInstallDone').addEventListener('click',function(){$('installModalBackdrop').classList.remove('open');});
+if($('installModalBackdrop')) $('installModalBackdrop').addEventListener('click',function(e){if(e.target===$('installModalBackdrop')) $('installModalBackdrop').classList.remove('open');});
+refreshDeskInstallBtn();
+if('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol||'')){
+  navigator.serviceWorker.register('./sw.js').catch(function(){});
+}
 
 /* ---------------- Init & Live Timers ---------------- */
 loadDeskCache();

@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Micro Lab — Culture Reports & Lab Manager",
+  "short_name": "Micro Lab",
+  "description": "Clinical Microbiology Lab Culture Manager, 48h Incubation Tracker, Blood Culture Subcultures, CLSI M100 & Antibiogram.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F1F5F9",
+  "theme_color": "#0B1F33",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

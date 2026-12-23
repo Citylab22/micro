@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Micro Lab — Clinical Microbiology LIS (Dr. Ahmed Saleh)</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23047857'/%3E%3Cstop offset='100%25' stop-color='%230284C7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='rgba(255,255,255,0.65)' stroke-width='2.5' stroke-dasharray='5 4'/%3E%3Crect x='17' y='19' width='18' height='8' rx='4' transform='rotate(-25 26 23)' fill='%23fff'/%3E%3Crect x='28' y='36' width='18' height='8' rx='4' transform='rotate(20 37 40)' fill='%23A7F3D0'/%3E%3Ccircle cx='42' cy='22' r='4.2' fill='%23FDE68A'/%3E%3Ccircle cx='21' cy='41' r='3.6' fill='%23BAE6FD'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0B1F33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Micro Lab">
 <style>
   :root{
@@ -1038,12 +1044,122 @@
   .kpi{padding:10px 14px;border-radius:11px}
   .kpi-val{font-size:21px;margin-top:1px}
   .kpi-ico{width:34px;height:34px;border-radius:9px}
-  .intake-slim-card{padding:14px 16px;margin-bottom:12px}
+  .intake-slim-card{padding:0;margin-bottom:10px;overflow:hidden}
+  .intake-bar-hdr{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:8px 13px;background:linear-gradient(90deg,#F8FAFC 0%,#EFF6FF 100%);
+    border-bottom:1px solid var(--line);cursor:pointer;user-select:none;
+  }
+  .intake-slim-card.collapsed .intake-bar-hdr{border-bottom:0}
+  .intake-bar-hdr-l{display:flex;align-items:center;gap:8px;min-width:0}
+  .intake-bar-plus{
+    width:24px;height:24px;border-radius:7px;background:var(--teal-bright);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;flex-shrink:0;
+  }
+  .intake-bar-title{font-size:13px;font-weight:800;color:var(--navy);white-space:nowrap}
+  .intake-bar-hint{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .intake-bar-hdr-r{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .intake-chev{
+    display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+    border-radius:6px;background:#E2E8F0;color:var(--navy);font-size:12px;font-weight:800;
+    transition:transform .18s ease;
+  }
+  .intake-slim-card.collapsed .intake-chev{transform:rotate(-90deg)}
+  .intake-form-body{padding:10px 13px 11px}
+  .intake-slim-card.collapsed .intake-form-body{display:none}
+  .intake-main-grid{
+    display:grid;grid-template-columns:1.45fr 165px 1.25fr auto auto;gap:8px;align-items:end;
+  }
+  .intake-main-grid label.f{gap:3px;font-size:11.5px}
+  .intake-main-grid input[type=text],.intake-main-grid input[type=number],.intake-main-grid select{
+    padding:6px 9px;font-size:13px;height:35px;
+  }
+  .intake-main-grid .age-group input[type=number]{width:66px;min-width:58px}
+  .intake-main-grid .age-group select{min-width:86px}
+  .intake-act-pair{display:contents}
   .intake-tools-drawer{
     display:none;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;
     padding:9px 12px;margin:-4px 0 12px;gap:8px;flex-wrap:wrap;align-items:center;
   }
   .intake-tools-drawer.open{display:flex}
+
+  /* ---------- PWA Install App Buttons & Guide Modal ---------- */
+  .side-install-wrap{padding:8px 10px 4px}
+  .side-install-btn{
+    width:100%;border:1px solid rgba(56,189,248,.42);
+    background:linear-gradient(90deg,#0284C7 0%,#0D9488 100%);
+    color:#fff;padding:9px 11px;border-radius:9px;font-size:12.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+    box-shadow:0 3px 10px rgba(2,132,199,.28);transition:filter .15s,transform .08s;
+  }
+  .side-install-btn:hover{filter:brightness(1.08)}
+  .side-install-btn.installed{
+    background:rgba(16,185,129,.18);border-color:rgba(110,231,183,.45);color:#A7F3D0;box-shadow:none;
+  }
+  .sidebar.collapsed .side-install-btn .nav-lbl{display:none}
+  .sidebar.collapsed .side-install-btn{padding:9px 0}
+  .top-btn.install-btn{
+    background:linear-gradient(135deg,#0F2942,#0284C7);border-color:#0284C7;color:#fff;font-weight:700;
+  }
+  .top-btn.install-btn:hover{filter:brightness(1.08);background:linear-gradient(135deg,#0F2942,#0284C7);color:#fff}
+  .top-btn.install-btn.installed{background:#ECFDF5;border-color:#6EE7B7;color:#047857}
+  .pwa-card{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:11px 13px;margin-top:8px;font-size:12.5px;color:#1E293B;line-height:1.65}
+  .pwa-card[dir="rtl"]{text-align:right}
+  .pwa-card b{color:var(--navy)}
+
+  /* ---------- Ultra-Compact Mobile & Tablet Reception Layout ---------- */
+  @media (max-width:980px){
+    .intake-main-grid{grid-template-columns:1fr 150px 1fr;gap:8px}
+    .intake-act-pair{display:flex;gap:7px;grid-column:1 / -1}
+    .intake-act-pair button[type="submit"]{flex:1}
+  }
+  @media (max-width:768px){
+    .topbar{padding:7px 10px;gap:6px}
+    .top-left{width:100%;gap:7px;min-width:0}
+    .cmd-trigger{flex:1;min-width:0;padding:6px 10px;font-size:12px}
+    .cmd-trigger .kbd-chip{display:none}
+    .top-right{
+      width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+      gap:5px;padding-bottom:2px;scrollbar-width:none;
+    }
+    .top-right::-webkit-scrollbar{display:none}
+    .top-btn{padding:5px 9px;font-size:11.5px;white-space:nowrap;flex-shrink:0}
+    .clock-pill{display:none}
+    #app{padding:10px 10px 28px}
+    .page-hdr{margin-bottom:7px}
+    .page-hdr h2{font-size:15.5px}
+    .page-hdr .ph-sub{display:none}
+    .kpi-grid{grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+    .kpi{padding:6px 5px;border-radius:9px;border-top-width:3px;flex-direction:column;align-items:center;text-align:center}
+    .kpi-label{font-size:9px;letter-spacing:.1px;line-height:1.15}
+    .kpi-val{font-size:17px;margin-top:1px;line-height:1.1}
+    .kpi-ico{display:none}
+    .urgent-banner{padding:7px 10px;margin-bottom:8px;gap:8px;flex-wrap:nowrap}
+    .urgent-banner>div{min-width:0;flex:1}
+    .urgent-title{font-size:12px;gap:6px}
+    .urgent-sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+    #btnShowUrgent{padding:4px 8px;font-size:11px;white-space:nowrap;flex-shrink:0}
+    .intake-bar-hdr{padding:7px 10px}
+    .intake-bar-hint{display:none}
+    .intake-form-body{padding:9px 10px 10px}
+    .intake-main-grid{grid-template-columns:1fr 1fr;gap:7px}
+    .intake-main-grid .intake-name-f{grid-column:1 / -1}
+    .intake-main-grid .intake-age-f{width:auto!important;min-width:0}
+    .intake-main-grid .intake-type-f{min-width:0!important}
+    .intake-main-grid .age-group{gap:4px}
+    .intake-main-grid .age-group input[type=number]{width:54px;min-width:48px;padding:6px 6px}
+    .intake-main-grid .age-group select{min-width:0;flex:1;padding:6px 4px;font-size:12px}
+    .search-bar{padding:7px 9px!important;gap:6px;margin-bottom:8px}
+    .search-wrap{min-width:100%!important}
+    .search-wrap input{padding-top:6px;padding-bottom:6px;font-size:12.5px}
+    #regFilters{
+      flex:1;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+      gap:5px;padding-bottom:1px;scrollbar-width:none;
+    }
+    #regFilters::-webkit-scrollbar{display:none}
+    #regFilters .pill{padding:4px 10px;font-size:11.5px;white-space:nowrap;flex-shrink:0}
+    #btnToggleIntakeTools{padding:4px 9px;font-size:11.5px;flex-shrink:0}
+  }
   .cloud-box{background:#F0F9FF;border:1px solid #BAE6FD;border-radius:10px;padding:11px 13px;margin-top:12px}
   .storage-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:11px 13px;margin-top:12px}
   .storage-track{height:8px;background:#E2E8F0;border-radius:999px;overflow:hidden;margin:7px 0}
@@ -1320,6 +1436,12 @@
         <span class="nav-tab-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="nav-lbl">CLSI &amp; SOP Guide</span></span>
       </button>
     </nav>
+    <div class="side-install-wrap">
+      <button type="button" class="side-install-btn" id="btnInstallSide" title="Install Micro Lab as App Icon (Mobile / PC)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="nav-lbl" id="installSideTxt">Install App / تثبيت</span>
+      </button>
+    </div>
     <div class="side-footer">
       <strong>Dr. Ahmed Saleh</strong>
       Developed &amp; Programmed<br>
@@ -1338,6 +1460,7 @@
         </button>
       </div>
       <div class="top-right">
+        <button type="button" class="top-btn install-btn" id="btnInstallTop" title="Install Micro Lab as App Icon (Mobile / PC)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> <span id="installTopTxt">Install App</span></button>
         <button type="button" class="top-btn" id="btnCloudSync" title="Firebase Cloud Sync (Offline-First Multi-Device)">Cloud: Local</button>
         <button type="button" class="top-btn" id="btnSoundToggle" title="Toggle urgent/overdue sound alerts">Alerts: OFF</button>
         <button type="button" class="top-btn ho-btn" id="btnShiftHandover" title="Generate instant Shift Handover summary for WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg> Shift Handover <span class="ho-pill-cnt" id="hoBadgeCnt" style="display:none">0</span></button>
@@ -1394,14 +1517,26 @@
       </div>
       <button type="button" class="mini danger-btn" id="btnShowUrgent">Filter Urgent</button>
     </div>
-    <div class="card intake-slim-card">
+    <div class="card intake-slim-card" id="intakeCard">
+      <div class="intake-bar-hdr" id="btnToggleIntakeCard" role="button" tabindex="0" aria-expanded="true" title="Expand / Collapse New Case Registration">
+        <div class="intake-bar-hdr-l">
+          <span class="intake-bar-plus">+</span>
+          <span class="intake-bar-title">New Case Registration</span>
+          <span class="intake-bar-hint">&bull; Tap to show / hide intake form</span>
+        </div>
+        <div class="intake-bar-hdr-r">
+          <button type="button" class="mini info-btn" id="btnBulkIntakeQuick" title="Bulk Batch Intake">+ Bulk</button>
+          <span class="intake-chev" aria-hidden="true">&#9662;</span>
+        </div>
+      </div>
+      <div class="intake-form-body" id="intakeFormBody">
       <div class="err" id="intakeErr"></div>
       <form id="intakeForm">
-        <div class="row" style="align-items:flex-end">
-          <label class="f" style="flex:1.5;min-width:200px">Patient Name *
+        <div class="intake-main-grid">
+          <label class="f intake-name-f">Patient Name *
             <div class="suggest-wrap"><input type="text" id="inName" autocomplete="off" placeholder="e.g. Ahmed Mohamed Ali"><div class="suggest-menu" id="inNameSuggest"></div></div>
           </label>
-          <label class="f" style="width:170px">Age *
+          <label class="f intake-age-f">Age *
             <div class="age-group">
               <input type="number" id="inAgeNum" min="0" step="1" placeholder="20">
               <select id="inAgeUnit">
@@ -1411,11 +1546,13 @@
               </select>
             </div>
           </label>
-          <label class="f" style="flex:1.2;min-width:210px">Test Type *
+          <label class="f intake-type-f">Test Type *
             <select id="inType"></select>
           </label>
-          <button type="button" class="sec mini" id="btnToggleIntakeMore" style="height:38px" title="Phone, Doctor, Branch, Sample &amp; Notes">+ Details &#9662;</button>
-          <button type="submit" class="go" style="height:38px">+ Register Case</button>
+          <div class="intake-act-pair">
+            <button type="button" class="sec mini" id="btnToggleIntakeMore" style="height:35px" title="Phone, Doctor, Branch, Sample &amp; Notes">+ Details &#9662;</button>
+            <button type="submit" class="go" style="height:35px;padding:6px 13px">+ Register Case</button>
+          </div>
         </div>
         <div class="hist-box" id="intakeHistBox"></div>
         <div class="row" id="inSwabWrap" style="margin-top:8px;display:none">
@@ -1460,6 +1597,7 @@
           </div>
         </div>
       </form>
+      </div>
     </div>
 
     <div class="search-bar" style="padding:8px 12px">
@@ -2229,6 +2367,27 @@
         <button type="button" class="go" id="btnDeltaInsertNote">+ Add Delta Note to Report</button>
         <button type="button" class="sec" id="btnDeltaDone">Done</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- INSTALL APP MODAL (PWA — Mobile & Desktop) -->
+<div class="modal-backdrop" id="installModalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:470px;width:95%">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="icon-192.png" alt="Micro Lab" style="width:42px;height:42px;border-radius:11px;border:1px solid #CBD5E1">
+        <div>
+          <h4 style="margin:0;color:var(--navy)">Install Micro Lab App</h4>
+          <div style="font-size:11.5px;color:var(--muted)" dir="rtl">تثبيت البرنامج كأيقونة على الموبايل أو الكمبيوتر</div>
+        </div>
+      </div>
+      <button type="button" class="mini sec" id="btnCloseInstallModal" style="padding:2px 8px">&times;</button>
+    </div>
+    <div id="installModalBody"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <button type="button" class="go" id="btnTriggerNativeInstall" style="display:none">&#11015; Install Now / تثبيت الآن</button>
+      <button type="button" class="sec" id="btnInstallDone">Close</button>
     </div>
   </div>
 </div>
@@ -10676,6 +10835,126 @@ if($('mpBtnAcReset')){
     mpAcEndAt=0; mpAcSec=900; mpFmtAc();
     if($('mpBtnAcStart')) $('mpBtnAcStart').innerHTML='&#9201; Start 15m';
   });
+}
+
+/* ---------------- Collapsible Compact Sample Reception Card ---------------- */
+var INTAKE_COLLAPSE_KEY='micro_lab_intake_collapsed_v1';
+function setIntakeCardCollapsed(isCol,persist){
+  var card=$('intakeCard'), hdr=$('btnToggleIntakeCard');
+  if(!card) return;
+  card.classList.toggle('collapsed',!!isCol);
+  if(hdr) hdr.setAttribute('aria-expanded',isCol?'false':'true');
+  if(persist){
+    try{localStorage.setItem(INTAKE_COLLAPSE_KEY,isCol?'1':'0');}catch(e){}
+  }
+}
+(function initIntakeCardState(){
+  var saved=null;
+  try{saved=localStorage.getItem(INTAKE_COLLAPSE_KEY);}catch(e){}
+  var isSmall=(typeof window!=='undefined'&&window.innerWidth&&window.innerWidth<=768);
+  var startCollapsed=(saved!==null)?(saved==='1'):!!isSmall;
+  setIntakeCardCollapsed(startCollapsed,false);
+})();
+if($('btnToggleIntakeCard')){
+  var toggleIntakeHandler=function(e){
+    if(e&&e.target&&e.target.closest&&e.target.closest('#btnBulkIntakeQuick')) return;
+    var card=$('intakeCard');
+    if(!card) return;
+    var nextCol=!card.classList.contains('collapsed');
+    setIntakeCardCollapsed(nextCol,true);
+    if(!nextCol&&$('inName')) setTimeout(function(){$('inName').focus();},40);
+  };
+  $('btnToggleIntakeCard').addEventListener('click',toggleIntakeHandler);
+  $('btnToggleIntakeCard').addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault(); toggleIntakeHandler(e);}
+  });
+}
+if($('btnBulkIntakeQuick')){
+  $('btnBulkIntakeQuick').addEventListener('click',function(e){
+    e.stopPropagation();
+    if($('btnBulkIntake')) $('btnBulkIntake').click();
+  });
+}
+
+/* ---------------- PWA Install App & Service Worker (Mobile + Desktop) ---------------- */
+var deferredInstallPrompt=null;
+function isStandaloneMode(){
+  return !!((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);
+}
+function refreshInstallButtons(){
+  var installed=isStandaloneMode();
+  var topBtn=$('btnInstallTop'), topTxt=$('installTopTxt');
+  var sideBtn=$('btnInstallSide'), sideTxt=$('installSideTxt');
+  if(topBtn){
+    topBtn.classList.toggle('installed',installed);
+    if(topTxt) topTxt.textContent=installed?'Installed \u2713':'Install App';
+  }
+  if(sideBtn){
+    sideBtn.classList.toggle('installed',installed);
+    if(sideTxt) sideTxt.textContent=installed?'App Installed \u2713':'Install App / تثبيت';
+  }
+}
+function openInstallModal(){
+  var body=$('installModalBody'), trig=$('btnTriggerNativeInstall');
+  if(!body) return;
+  var ua=String(navigator.userAgent||'');
+  var isIOS=/iPhone|iPad|iPod/i.test(ua);
+  var isAndroid=/Android/i.test(ua);
+  if(isStandaloneMode()){
+    body.innerHTML='<div class="pwa-card" dir="rtl" style="background:#ECFDF5;border-color:#6EE7B7;color:#065F46"><b>&#10003; البرنامج مثبّت بالفعل على جهازك!</b><br>أنت تعمل الآن من أيقونة التطبيق المستقلة (Micro Lab).</div>';
+    if(trig) trig.style.display='none';
+  }else if(deferredInstallPrompt){
+    body.innerHTML='<div class="pwa-card" dir="rtl"><b>جاهز للتثبيت بضغطة واحدة!</b><br>اضغط <b>تثبيت الآن</b> بالأسفل لإضافة أيقونة <b>Micro Lab</b> مباشرة على شاشة الموبايل أو سطح المكتب للكمبيوتر، ويعمل حتى بدون إنترنت.</div>';
+    if(trig) trig.style.display='inline-flex';
+  }else if(isIOS){
+    body.innerHTML='<div class="pwa-card" dir="rtl"><b>طريقة التثبيت على الآيفون / الآيباد (Safari):</b><br>1. اضغط على زر المشاركة <b>Share (&#8679;)</b> أسفل الشاشة.<br>2. اسحب لأسفل واختر <b>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</b>.<br>3. اضغط <b>إضافة (Add)</b> وستظهر أيقونة البرنامج فوراً.</div>';
+    if(trig) trig.style.display='none';
+  }else if(isAndroid){
+    body.innerHTML='<div class="pwa-card" dir="rtl"><b>طريقة التثبيت على الموبايل (Android):</b><br>1. اضغط على قائمة المتصفح <b>(&#8942;)</b> أعلى الشاشة.<br>2. اختر <b>تثبيت التطبيق (Install app)</b> أو <b>إضافة إلى الشاشة الرئيسية (Add to Home screen)</b>.<br>3. اضغط <b>تثبيت (Install)</b> وستظهر الأيقونة على الشاشة الرئيسية.</div>';
+    if(trig) trig.style.display='none';
+  }else{
+    body.innerHTML='<div class="pwa-card" dir="rtl"><b>طريقة التثبيت على الكمبيوتر (Chrome / Edge):</b><br>1. اضغط على أيقونة التثبيت <b>(&#11015; / &#8853;)</b> في طرف شريط العنوان بالأعلى.<br>2. أو من قائمة المتصفح <b>(&#8942;) &larr; Save and share / Apps &larr; Install Micro Lab</b>.<br>3. ستظهر أيقونة البرنامج مباشرة على سطح المكتب (Desktop) وتفتحه كبرنامج مستقل.</div>';
+    if(trig) trig.style.display='none';
+  }
+  $('installModalBackdrop').classList.add('open');
+}
+async function runNativeInstall(){
+  if(!deferredInstallPrompt){openInstallModal(); return;}
+  try{
+    deferredInstallPrompt.prompt();
+    var res=await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt=null;
+    if(res&&res.outcome==='accepted'){
+      $('installModalBackdrop').classList.remove('open');
+      showToast('Micro Lab installed! Check your Home Screen / Desktop.');
+    }
+    refreshInstallButtons();
+  }catch(e){openInstallModal();}
+}
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  refreshInstallButtons();
+});
+window.addEventListener('appinstalled',function(){
+  deferredInstallPrompt=null;
+  refreshInstallButtons();
+  showToast('Micro Lab installed successfully!');
+});
+function handleInstallBtnClick(){
+  if(typeof closeMobileSide==='function') closeMobileSide();
+  if(deferredInstallPrompt&&!isStandaloneMode()) runNativeInstall();
+  else openInstallModal();
+}
+if($('btnInstallTop')) $('btnInstallTop').addEventListener('click',handleInstallBtnClick);
+if($('btnInstallSide')) $('btnInstallSide').addEventListener('click',handleInstallBtnClick);
+if($('btnTriggerNativeInstall')) $('btnTriggerNativeInstall').addEventListener('click',runNativeInstall);
+if($('btnCloseInstallModal')) $('btnCloseInstallModal').addEventListener('click',function(){$('installModalBackdrop').classList.remove('open');});
+if($('btnInstallDone')) $('btnInstallDone').addEventListener('click',function(){$('installModalBackdrop').classList.remove('open');});
+if($('installModalBackdrop')) $('installModalBackdrop').addEventListener('click',function(e){if(e.target===$('installModalBackdrop')) $('installModalBackdrop').classList.remove('open');});
+refreshInstallButtons();
+if('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol||'')){
+  navigator.serviceWorker.register('./sw.js').catch(function(){});
 }
 
 })();

@@ -1,0 +1,26 @@
+{
+  "id": "./desk.html",
+  "name": "Micro Lab — Reception Delivery Desk",
+  "short_name": "Micro Desk",
+  "description": "Reception Delivery Desk for Microbiology Lab reports, pickup schedules, and instant PDF/PNG printing.",
+  "start_url": "./desk.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F1F5F9",
+  "theme_color": "#064E3B",
+  "icons": [
+    {
+      "src": "desk-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "desk-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
