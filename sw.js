@@ -1,4 +1,4 @@
-const CACHE_NAME = 'micro-lab-shell-v1';
+const CACHE_NAME = 'citylab-shell-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,8 +7,10 @@ const APP_SHELL = [
   './desk.webmanifest',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable-512.png',
   './desk-icon-192.png',
-  './desk-icon-512.png'
+  './desk-icon-512.png',
+  './desk-icon-maskable-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -31,10 +33,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Never intercept cross-origin requests (e.g. Firebase Firestore API)
   if (url.origin !== self.location.origin) return;
 
-  // Network-first so updates from GitHub Pages appear immediately, with offline cache fallback
   event.respondWith(
     fetch(req)
       .then((res) => {
