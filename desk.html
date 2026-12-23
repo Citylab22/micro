@@ -1294,14 +1294,67 @@
     background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:8px 10px;
     font-size:11.5px;color:#475569;margin-bottom:10px;
   }
+  /* ---------- Blood Culture 3-Stage Subculture Box (Read-Only) ---------- */
+  .bc-box{
+    background:#FFF5F5;border:1px solid #FECACA;border-radius:11px;
+    padding:9px 10px;margin-top:2px;
+  }
+  .bc-box-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px;font-size:11.5px;font-weight:800;color:#991B1B}
+  .bc-track{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .bc-node{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    background:#fff;border:1.5px solid #E2E8F0;border-radius:10px;
+    padding:7px 4px 6px;font-family:inherit;
+  }
+  .bc-node.active{border-color:#2563EB;background:#EFF6FF;box-shadow:0 0 0 2px rgba(37,99,235,.14)}
+  .bc-node.due{border-color:#DC2626;background:#FEF2F2;box-shadow:0 0 0 2px rgba(220,38,38,.15)}
+  .bc-node.plated{border-color:#D97706;background:#FFFBEB}
+  .bc-node.ng{border-color:#10B981;background:#ECFDF5}
+  .bc-node.pos{border-color:#7C3AED;background:#F5F3FF}
+  .bc-circle{
+    width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:800;border:2px solid #CBD5E1;background:#F8FAFC;color:#64748B;margin-bottom:3px;
+  }
+  .bc-node.active .bc-circle{border-color:#2563EB;background:#2563EB;color:#fff}
+  .bc-node.due .bc-circle{border-color:#DC2626;background:#DC2626;color:#fff}
+  .bc-node.plated .bc-circle{border-color:#D97706;background:#D97706;color:#fff}
+  .bc-node.ng .bc-circle{border-color:#10B981;background:#10B981;color:#fff}
+  .bc-node.pos .bc-circle{border-color:#7C3AED;background:#7C3AED;color:#fff}
+  .bc-title{font-size:10.8px;font-weight:800;color:#0F172A;line-height:1.15}
+  .bc-date{font-size:9.5px;font-weight:700;color:#64748B;margin-top:2px;line-height:1.15}
+  .bc-status{
+    margin-top:4px;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;
+    background:#F1F5F9;color:#475569;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .bc-node.active .bc-status{background:#DBEAFE;color:#1D4ED8}
+  .bc-node.due .bc-status{background:#FEE2E2;color:#B91C1C}
+  .bc-node.plated .bc-status{background:#FEF3C7;color:#92400E}
+  .bc-node.ng .bc-status{background:#D1FAE5;color:#065F46}
+  .bc-node.pos .bc-status{background:#EDE9FE;color:#5B21B6}
+  /* ---------- Pickup Status Box ---------- */
+  .desk-pickup-box{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700;
+    border:1px solid #CBD5E1;background:#F8FAFC;color:#1E293B;
+  }
+  .desk-pickup-box.ready{background:#ECFDF5;border-color:#6EE7B7;color:#065F46}
+  .desk-pickup-box.over{background:#FEF2F2;border-color:#FCA5A5;color:#991B1B}
+  .desk-pickup-box.await{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
+  .desk-pickup-box.ast{background:#F5F3FF;border-color:#DDD6FE;color:#5B21B6}
+  .desk-pickup-box.inc{background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF}
+  .desk-ast-note{font-size:11px;font-weight:600;opacity:.88}
+
   body.preview .desk-shell{display:none !important}
   body.preview #previewWrap{display:block !important}
   #previewWrap{display:none}
+  #pages{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 8px 24px}
+  @media print{#pages{overflow:visible!important;padding:0!important}}
   @media(max-width:560px){
     .desk-shell{padding:10px 10px 44px}
     .desk-hdr{padding:13px 14px}
     .desk-title{font-size:16.5px}
     .desk-acts .mini{flex:1;justify-content:center;text-align:center}
+    .bc-track{gap:5px}
   }
 
 </style>
@@ -1368,10 +1421,10 @@
 
 <!-- OFFICIAL A4 PRINT / PDF PREVIEW -->
 <div id="previewWrap">
-  <div class="bar">
+  <div id="bar">
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
       <button type="button" class="sec" id="btnBack">&larr; Back to Desk</button>
-      <span id="barmsg" style="font-size:13px;font-weight:700;color:var(--navy)">1 Report</span>
+      <span id="barmsg" style="font-size:13px;font-weight:700;color:#fff">1 Report</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" id="btnPrint" class="go">&#128424; Print / Save PDF</button>
@@ -1648,7 +1701,7 @@ var ABX_CLINICAL_RANK={
 };
 function getClinicalPriorityScore(name,c){
   var score=(ABX_CLINICAL_RANK[name]!==undefined)?ABX_CLINICAL_RANK[name]:35;
-  var tt=String((c&&(c.ttype||c.tcustom))||'').toLowerCase();
+  var tt=String((c&&tname(c))||'').toLowerCase();
   var st=String((c&&c.stype)||'').toLowerCase();
   var isUrine=tt.indexOf('urine')>=0||st.indexOf('urine')>=0;
   var isInvasive=tt.indexOf('blood')>=0||tt.indexOf('csf')>=0||tt.indexOf('body fluid')>=0||tt.indexOf('cvl')>=0||st.indexOf('blood')>=0||st.indexOf('csf')>=0||st.indexOf('cvl')>=0;
@@ -1729,7 +1782,7 @@ var COND_PRESETS=[
  ['Stool / Enteric Culture','Aerobic incubation on MacConkey, XLD / SS agar, and Selenite F broth at 37\u00B0C for 24\u201348 hours.'],
  ['Fungal Culture (Sabouraud Dextrose Agar)','Incubation on Sabouraud Dextrose Agar (SDA) with & without chloramphenicol at 25\u201330\u00B0C and 37\u00B0C for 7\u201314 days.'],
  ['CSF / Sterile Body Fluid (Aerobic & 5% CO2)','Aerobic and 5% CO2 incubation on Blood, Chocolate, and MacConkey agar at 37\u00B0C for 48\u201372 hours.'],
- ['Fungal Culture (Sabouraud Dextrose Agar)','Incubation on Sabouraud Dextrose Agar (SDA) at 25\u00B0C and 37\u00B0C.'],
+ ['Fungal Culture (SDA \u2014 Standard 25\u00B0C & 37\u00B0C)','Incubation on Sabouraud Dextrose Agar (SDA) at 25\u00B0C and 37\u00B0C.'],
  ['Custom (Edit Manually)','']
 ];
 var TYPE_COND_MAP={
@@ -1870,11 +1923,32 @@ var COMMENT_TEMPLATES=[
  ['Wound / Pus No Growth','A "No Growth" result from a wound or pus swab may occur if:\n1. The patient received prior antibiotic therapy before specimen collection.\n2. Superficial swabbing was performed (e.g., sampling dry surface crust rather than deep purulent exudate).\nClinical correlation is advised; consider a repeat deep-wound swab or aspirate if signs of infection persist.'],
  ['Clinical Correlation','Antimicrobial therapy should be guided by clinical findings, site of infection, patient age, and renal/hepatic function.']
 ];
-var DEFAULT_BRANDING={enabled:false,name:'',address:'',phone:'',doctor:'',logo:'',sig:''};
+var DEFAULT_BRANDING={enabled:false,name:'',address:'',phone:'',doctor:'',logo:'',sig:'',updatedAt:0};
 
 /* Desk-only minimal state (NO delete, NO clinical edit, NO settings) */
 var DESK_CACHE_KEY='micro_lab_desk_cache_v2';
 var FB_CFG={projectId:'culture-manager-lab',apiKey:'',labId:'dr-ahmed-lab'};
+(function initDeskConfig(){
+  try{
+    var rawV3=localStorage.getItem(KEY_V3);
+    if(rawV3){
+      var v3=JSON.parse(rawV3);
+      if(v3&&v3.firebase&&v3.firebase.projectId){
+        FB_CFG.projectId=String(v3.firebase.projectId).trim()||FB_CFG.projectId;
+        if(v3.firebase.labId) FB_CFG.labId=String(v3.firebase.labId).trim()||FB_CFG.labId;
+        if(v3.firebase.apiKey) FB_CFG.apiKey=String(v3.firebase.apiKey).trim();
+      }
+    }
+  }catch(e){}
+  try{
+    if(typeof URLSearchParams==='function'&&window.location&&window.location.search){
+      var qp=new URLSearchParams(window.location.search);
+      if(qp.get('projectId')) FB_CFG.projectId=qp.get('projectId').trim();
+      if(qp.get('labId')) FB_CFG.labId=qp.get('labId').trim();
+      if(qp.get('apiKey')) FB_CFG.apiKey=qp.get('apiKey').trim();
+    }
+  }catch(e){}
+})();
 var state={
   branding:JSON.parse(JSON.stringify(DEFAULT_BRANDING)),
   registered:[],
@@ -1884,6 +1958,16 @@ var state={
   filter:'all',
   branch:'all'
 };
+function localDateKey(ms){
+  var d=(ms instanceof Date)?ms:new Date(ms||0);
+  if(isNaN(d.getTime())) return '';
+  var pad=function(n){return n<10?'0'+n:''+n;};
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+function safeImgDataUrl(u){
+  var s=String(u||'').trim();
+  return /^data:image\/(png|jpe?g|gif|webp);base64,[a-zA-Z0-9+/=\s]+$/i.test(s)?s:'';
+}
 function ensureDeviceId(){
   var id='';
   try{id=localStorage.getItem('micro_lab_desk_dev')||'';}catch(e){}
@@ -1893,12 +1977,14 @@ function ensureDeviceId(){
   }
   return id;
 }
-function countSIR(c){
+function countSIR(c,isOrg2){
   var cnt={S:0,I:0,R:0};
-  var map=(c&&c.abx)||{};
-  var cus=(c&&c.custom)||[];
-  Object.keys(map).forEach(function(k){if(map[k]) cnt[map[k]]++;});
-  cus.forEach(function(x){if(x.r) cnt[x.r]++;});
+  var map=isOrg2?((c&&c.abx2)||{}):((c&&c.abx)||{});
+  var cus=isOrg2?((c&&c.custom2)||[]):((c&&c.custom)||[]);
+  var org=isOrg2?((c&&c.org2)||''):((c&&c.org)||'');
+  var activeList=(typeof isFungalOrganism==='function'&&isFungalOrganism(org))?ANTIFUNGALS:ABX;
+  activeList.forEach(function(k){if(map[k]&&cnt[map[k]]!==undefined) cnt[map[k]]++;});
+  cus.forEach(function(x){if(x&&x.r&&cnt[x.r]!==undefined) cnt[x.r]++;});
   return cnt;
 }
 
@@ -1941,13 +2027,78 @@ function specBadgeClass(tt){
 }
 function buildBrandHeaderHTML(){
   var b=state.branding;
-  if(!b||!b.enabled||(!b.name.trim()&&!b.logo)) return '';
+  var safeLogo=b?safeImgDataUrl(b.logo):'';
+  if(!b||!b.enabled||(!b.name.trim()&&!safeLogo)) return '';
   var meta=[b.address,b.phone].map(function(x){return (x||'').trim();}).filter(Boolean).join(' \u2022 ');
   return '<div class="lab-hdr-print"><div class="lab-hdr-left">'+
-    (b.logo?'<img class="lab-hdr-logo" src="'+b.logo+'" alt="Logo">':'')+
+    (safeLogo?'<img class="lab-hdr-logo" src="'+esc(safeLogo)+'" alt="Logo">':'')+
     '<div>'+(b.name.trim()?'<div class="lab-hdr-name">'+esc(b.name.trim())+'</div>':'')+
     (meta?'<div class="lab-hdr-meta">'+esc(meta)+'</div>':'')+'</div>'+
   '</div></div>';
+}
+/* ---------------- Phenotype & Pediatric/Pregnancy Safety Parity (matches index.html) ---------------- */
+var GRAM_NEG_LIST=['escherichia','klebsiella','pseudomonas','acinetobacter','proteus','enterobacter','serratia','citrobacter','morganella','providencia','salmonella','shigella','stenotrophomonas','burkholderia'];
+var ENTERO_LIST=['escherichia','klebsiella','proteus','enterobacter','serratia','citrobacter','morganella','providencia','salmonella','shigella'];
+function detectPhenotypes(orgName,abxMap,customArr,curNote){
+  var org=String(orgName||'').trim().toLowerCase();
+  if(!org) return [];
+  var resMap={};
+  Object.keys(abxMap||{}).forEach(function(k){if(abxMap[k]) resMap[k.toLowerCase()]=abxMap[k];});
+  (customArr||[]).forEach(function(x){if(x&&x.r&&x.n) resMap[x.n.toLowerCase()]=x.r;});
+  function hasRes(keys,val){
+    return Object.keys(resMap).some(function(k){
+      return resMap[k]===val && keys.some(function(kw){return k.indexOf(kw)>=0;});
+    });
+  }
+  var sugg=[];
+  var isGN=GRAM_NEG_LIST.some(function(g){return org.indexOf(g)>=0;});
+  var isEntero=ENTERO_LIST.some(function(g){return org.indexOf(g)>=0;});
+  var carbR=hasRes(['meropenem','imipenem','ertapenem'],'R');
+  var ceph3R=hasRes(['ceftriaxone','cefotaxime','ceftazidime'],'R');
+  var foxR=hasRes(['cefoxitin'],'R');
+  var fepS=hasRes(['cefepime'],'S');
+  if(isGN&&org.indexOf('stenotrophomonas')<0&&carbR&&!hasNoteToken(curNote,'CARBA')){
+    sugg.push({tok:'CARBA',msg:'Carbapenem resistance detected.'});
+  }
+  if(isEntero&&ceph3R&&!carbR&&!hasNoteToken(curNote,'ESBL')){
+    sugg.push({tok:'ESBL',msg:'3rd-gen Cephalosporin resistance with Carbapenem sparing suggests ESBL.'});
+  }
+  if(isEntero&&foxR&&ceph3R&&(fepS||hasRes(['amoxicillin'],'R'))&&!hasNoteToken(curNote,'AMPC')){
+    sugg.push({tok:'AMPC',msg:'Cefoxitin + 3rd-gen Cephalosporin resistance suggests AmpC.'});
+  }
+  if(org.indexOf('staphylococcus aureus')>=0&&org.indexOf('mrsa')<0&&org.indexOf('methicillin-resistant')<0&&(foxR||hasRes(['oxacillin'],'R'))&&!hasNoteToken(curNote,'MRSA')){
+    sugg.push({tok:'MRSA',msg:'Cefoxitin/Oxacillin resistance in S. aureus indicates MRSA.'});
+  }
+  return sugg;
+}
+function isPediatricCase(c){
+  var p=parseAge(c&&c.age);
+  if(!p.num) return false;
+  if(p.unit==='Days'||p.unit==='Months') return true;
+  return Number(p.num)<18;
+}
+function getSafetyTag(abLabel,c){
+  var peds=isPediatricCase(c), preg=!!(c&&c.sex==='Female'&&c.pregnant);
+  if(!peds&&!preg) return '';
+  var low=String(abLabel||'').toLowerCase();
+  if(['ciprofloxacin','levofloxacin','ofloxacin','norfloxacin','moxifloxacin'].some(function(k){return low.indexOf(k)>=0;})){
+    return (peds&&preg)?'Peds/Preg':(peds?'Peds Caution':'Preg Caution');
+  }
+  if(['doxycycline','tetracycline','tigecycline'].some(function(k){return low.indexOf(k)>=0;})){
+    var p=parseAge(c&&c.age);
+    var under8=peds&&(p.unit!=='Years'||Number(p.num)<8);
+    if(under8&&preg) return '<8y/Preg';
+    if(under8) return 'Avoid <8y';
+    if(preg) return 'Avoid Preg';
+  }
+  if(preg&&['gentamicin','amikacin','tobramycin','trimethoprim','chloramphenicol'].some(function(k){return low.indexOf(k)>=0;})){
+    return 'Preg Caution';
+  }
+  if(peds&&low.indexOf('chloramphenicol')>=0){
+    var p2=parseAge(c&&c.age);
+    if(p2.unit==='Days') return 'Neonate';
+  }
+  return '';
 }
 /* ---------------- CLSI M100 Cascade & Selective Reporting Engine ---------------- */
 function evaluateCascadeSuppression(c,orgName,abxMap,customArr,orgKey){
@@ -1955,7 +2106,7 @@ function evaluateCascadeSuppression(c,orgName,abxMap,customArr,orgKey){
   if(!c||c.nogrowth) return out;
   var oKey=orgKey||'o1';
   var overrides=(c.cascadeOverrides||{});
-  var tt=String((c.ttype||c.tcustom)||'').toLowerCase();
+  var tt=String(tname(c)||'').toLowerCase();
   var st=String(c.stype||'').toLowerCase();
   var org=String(orgName||'').toLowerCase();
   var note=String((oKey==='o2'?c.org2note:c.orgnote)||'').toLowerCase();
@@ -1988,9 +2139,9 @@ function evaluateCascadeSuppression(c,orgName,abxMap,customArr,orgKey){
   var isSalmShig=org.indexOf('salmonella')>=0||org.indexOf('shigella')>=0;
   var isColistinIntrinsic=['proteus','providencia','morganella','serratia','burkholderia'].some(function(k){return org.indexOf(k)>=0;});
   var oxRes=(tested['Oxacillin (OX)']==='R'||tested['Cefoxitin (FOX)']==='R');
-  var isMRSA=(note.indexOf('mrsa')>=0)||(isStaph&&oxRes);
-  var phenos=(typeof detectPhenotypes==='function')?detectPhenotypes(orgName,abxMap,customArr,oKey==='o2'?c.org2note:c.orgnote):[];
-  var isESBL=(note.indexOf('esbl')>=0)||phenos.some(function(p){return (p.tag||p.code||'').toUpperCase()==='ESBL';});
+  var isMRSA=(note.indexOf('mrsa')>=0)||(org.indexOf('mrsa')>=0)||(org.indexOf('methicillin-resistant')>=0)||(isStaph&&oxRes);
+  var phenos=(typeof detectPhenotypes==='function')?detectPhenotypes(orgName,abxMap,customArr,''):[];
+  var isESBL=(note.indexOf('esbl')>=0)||phenos.some(function(p){return (p.tok||p.tag||p.code||'').toUpperCase()==='ESBL';});
 
   // 1. SITE-SPECIFIC SELECTIVE SUPPRESSION (CLSI M100)
   testedKeys.forEach(function(drug){
@@ -2098,15 +2249,24 @@ function splitCultureDetails(c){
   if(txt===COND_PRESETS[4][1]) return {media:'Blood Agar, MacConkey Agar & Chocolate Agar',incub:'Aerobic & Anaerobic incubation at 37\u00B0C for 48 Hours'};
   if(txt===COND_PRESETS[5][1]) return {media:'Blood Agar, Chocolate Agar & MacConkey Agar',incub:'Aerobic & 5% CO2 incubation at 37\u00B0C for 24\u201348 Hours'};
   if(txt===COND_PRESETS[6][1]) return {media:'MacConkey Agar, XLD / SS Agar & Selenite F Broth',incub:'Aerobic incubation at 37\u00B0C for 24\u201348 Hours'};
-  if(txt===COND_PRESETS[7][1]) return {media:'Blood Agar, Chocolate Agar & MacConkey Agar',incub:'Aerobic & 5% CO2 incubation at 37\u00B0C for 48\u201372 Hours'};
-  if(txt===COND_PRESETS[8][1]) return {media:'Sabouraud Dextrose Agar (SDA)',incub:'Incubation at 25\u00B0C and 37\u00B0C'};
+  if(txt===COND_PRESETS[7][1]) return {media:'Sabouraud Dextrose Agar (SDA) with & without Chloramphenicol',incub:'Incubation at 25\u201330\u00B0C and 37\u00B0C for 7\u201314 Days'};
+  if(txt===COND_PRESETS[8][1]) return {media:'Blood Agar, Chocolate Agar & MacConkey Agar',incub:'Aerobic & 5% CO2 incubation at 37\u00B0C for 48\u201372 Hours'};
+  if(txt===COND_PRESETS[9][1]) return {media:'Sabouraud Dextrose Agar (SDA)',incub:'Incubation at 25\u00B0C and 37\u00B0C'};
   return {media:txt||'Blood Agar & MacConkey Agar',incub:'Aerobic incubation at 37\u00B0C for 48 Hours'};
 }
 function pageNoAbxHTML(c){
   var tn=tname(c);
   var tnEsc=esc(tn);
   var det=splitCultureDetails(c);
-  var finding=c.nogrowth?(c.ngtext||'NO BACTERIAL GROWTH').trim():(getGrowthLabel(c)+(c.org&&c.org.trim()?' \u2014 '+c.org.trim():''));
+  var posFinding=getGrowthLabel(c)+(c.org&&c.org.trim()?' \u2014 '+c.org.trim():'');
+  if(!c.nogrowth){
+    if(c.orgnote&&c.orgnote.trim()) posFinding+=' ('+c.orgnote.trim()+')';
+    if(c.ttype==='Urine Culture & Sensitivity'&&c.colonyCount) posFinding+=' ['+c.colonyCount+']';
+    if(c.hasOrg2&&c.org2&&c.org2.trim()){
+      posFinding+=' + '+c.org2.trim()+(c.org2note&&c.org2note.trim()?' ('+c.org2note.trim()+')':'');
+    }
+  }
+  var finding=c.nogrowth?(c.ngtext||'NO BACTERIAL GROWTH').trim():posFinding;
   var ageSex=esc(c.age.trim())+(c.sex?' / '+esc(c.sex):'');
   var shortTest=tn.replace(/\s*&\s*Sensitivity/i,'').trim()||'Culture';
   var notesHtml='';
@@ -2116,6 +2276,9 @@ function pageNoAbxHTML(c){
       var noDash=(l.indexOf('-')===0||/^\d+[\.)]\s*/.test(l));
       return '<p>'+(noDash?esc(l):'- '+esc(l))+'</p>';
     }).join('');
+  }else if(!c.nogrowth){
+    notesHtml='<p>- <b>'+esc(shortTest)+':</b> Culture yielded '+esc(finding)+'.</p>'+
+      '<p>- <b>Clinical Correlation:</b> Correlate culture findings with clinical presentation. Antimicrobial susceptibility testing was not reported on this result (e.g., commensal/colonizer, fungal identification only, or pending further workup).</p>';
   }else{
     var isUrine=(c.ttype==='Urine Culture & Sensitivity');
     var isBlood=(c.ttype==='Blood Culture & Sensitivity');
@@ -2135,7 +2298,8 @@ function pageNoAbxHTML(c){
     }
   }
   var bHdr=buildBrandHeaderHTML();
-  var sigImg=state.branding&&state.branding.enabled&&state.branding.sig?'<img class="sig-img" src="'+state.branding.sig+'" alt="Signature">':'';
+  var safeSig=state.branding&&state.branding.enabled?safeImgDataUrl(state.branding.sig):'';
+  var sigImg=safeSig?'<img class="sig-img" src="'+esc(safeSig)+'" alt="Signature">':'';
   var docLbl=(state.branding&&state.branding.enabled&&state.branding.doctor&&state.branding.doctor.trim())?esc(state.branding.doctor.trim()):'MEDICAL MICROBIOLOGIST';
   return '<div class="page ng-page">'+bHdr+
     '<div class="ng-hdr">'+
@@ -2171,11 +2335,13 @@ function pageNoAbxHTML(c){
 function list(items){ return items.length?items.map(function(x){return '&bull; '+esc(x);}).join('<br>'):''; }
 function pageHTML(c){
   var tn=esc(tname(c)), S=[],I=[],R=[];
-  ABX.concat(ANTIFUNGALS).forEach(function(a){var r=c.abx[a]; if(r==='S')S.push(a); else if(r==='I')I.push(a); else if(r==='R')R.push(a);});
+  var list1=(typeof isFungalOrganism==='function'&&isFungalOrganism(c.org))?ANTIFUNGALS:ABX;
+  list1.forEach(function(a){var r=(c.abx||{})[a]; if(r==='S')S.push(a); else if(r==='I')I.push(a); else if(r==='R')R.push(a);});
   (c.custom||[]).forEach(function(x){ if(x.r==='S')S.push(x.n); else if(x.r==='I')I.push(x.n); else if(x.r==='R')R.push(x.n); });
   var S2=[],I2=[],R2=[];
   if(c.hasOrg2){
-    ABX.concat(ANTIFUNGALS).forEach(function(a){var r=(c.abx2||{})[a]; if(r==='S')S2.push(a); else if(r==='I')I2.push(a); else if(r==='R')R2.push(a);});
+    var list2=(typeof isFungalOrganism==='function'&&isFungalOrganism(c.org2))?ANTIFUNGALS:ABX;
+    list2.forEach(function(a){var r=(c.abx2||{})[a]; if(r==='S')S2.push(a); else if(r==='I')I2.push(a); else if(r==='R')R2.push(a);});
     (c.custom2||[]).forEach(function(x){ if(x.r==='S')S2.push(x.n); else if(x.r==='I')I2.push(x.n); else if(x.r==='R')R2.push(x.n); });
   }
   var hasAnyAbx=S.length||I.length||R.length||S2.length||I2.length||R2.length;
@@ -2233,8 +2399,9 @@ function pageHTML(c){
   var comm=c.comments.trim()?'<div class="comm"><b>Comments &amp; Recommendations:</b>'+esc(c.comments.trim())+'</div>':'';
   var pbHdr=buildBrandHeaderHTML();
   var pSig='';
-  if(state.branding&&state.branding.enabled&&(state.branding.sig||(state.branding.doctor&&state.branding.doctor.trim()))){
-    pSig='<div class="pos-sigs"><div class="pos-sig-box">'+(state.branding.sig?'<img class="sig-img" src="'+state.branding.sig+'" alt="Signature">':'')+'<div class="ng-line"></div><span>'+esc((state.branding.doctor||'Medical Microbiologist').trim())+'</span></div></div>';
+  var pSafeSig=state.branding&&state.branding.enabled?safeImgDataUrl(state.branding.sig):'';
+  if(state.branding&&state.branding.enabled&&(pSafeSig||(state.branding.doctor&&state.branding.doctor.trim()))){
+    pSig='<div class="pos-sigs"><div class="pos-sig-box">'+(pSafeSig?'<img class="sig-img" src="'+esc(pSafeSig)+'" alt="Signature">':'')+'<div class="ng-line"></div><span>'+esc((state.branding.doctor||'Medical Microbiologist').trim())+'</span></div></div>';
   }
   var totalS=S.length+S2.length;
   var compCls=(totalS>=10||(isDual&&totalS>=7))?' compact-abx ultra-compact':((totalS>=6||(hasMic&&totalS>=4)||isDual)?' compact-abx':'');
@@ -2370,7 +2537,7 @@ function renderPageFallbackCanvas(pageEl){
   }
 
   // Title & Subtitle
-  var titleEl=pageEl.querySelector('.rtitle, .ng-title');
+  var titleEl=pageEl.querySelector('.rtitle, .ng-hdr h1, .ng-title');
   var subEl=pageEl.querySelector('.rsub, .ng-sub');
   if(titleEl){
     ctx.font='800 19px Segoe UI, Arial, sans-serif';
@@ -2406,8 +2573,8 @@ function renderPageFallbackCanvas(pageEl){
   });
   y+=16;
 
-  // Culture / Microscopy / No-Growth sections
-  var sections=pageEl.querySelectorAll('h2, .ng-sec, .cult-tbl tr, .micro-tbl tr, .ng-finding, .comm');
+  // Render all clinical sections in exact DOM order (including S/I/R tables before comments)
+  var sections=pageEl.querySelectorAll('h2, .ng-sec, .cult-tbl tr, .micro-tbl tr, .ng-tbl tr, .ng-finding, .ng-notes, .ab-org-sub, table.ab, .eg-note, .comm');
   sections.forEach(function(el){
     if(el.tagName==='H2'||el.classList.contains('ng-sec')){
       y+=6;
@@ -2415,19 +2582,36 @@ function renderPageFallbackCanvas(pageEl){
       ctx.fillStyle='#0F172A';
       ctx.fillText(el.textContent.trim(),pad,y);
       y+=14;
+    }else if(el.classList.contains('ab-org-sub')){
+      y+=4;
+      ctx.font='700 11.5px Segoe UI, Arial, sans-serif';
+      ctx.fillStyle='#1E3A5F';
+      ctx.fillText(el.textContent.trim(),pad,y);
+      y+=12;
     }else if(el.tagName==='TR'){
+      var ths=el.querySelectorAll('th');
       var tds=el.querySelectorAll('td');
-      if(tds.length>=2){
-        ctx.fillStyle='#FFFFFF';
+      var cells=ths.length?ths:tds;
+      if(cells.length>=2){
+        ctx.fillStyle=ths.length?'#EFF6FF':'#FFFFFF';
         ctx.fillRect(pad,y,maxW,22);
         ctx.strokeStyle='#E2E8F0';
         ctx.strokeRect(pad,y,maxW,22);
-        ctx.font='700 11px Segoe UI, Arial, sans-serif';
-        ctx.fillStyle='#334155';
-        ctx.fillText(tds[0].textContent.trim().slice(0,28),pad+8,y+15);
-        ctx.font='600 11px Segoe UI, Arial, sans-serif';
-        ctx.fillStyle='#0F172A';
-        ctx.fillText(tds[1].textContent.trim().slice(0,75),pad+175,y+15);
+        if(cells.length===2&&!ths.length){
+          ctx.font='700 11px Segoe UI, Arial, sans-serif';
+          ctx.fillStyle='#334155';
+          ctx.fillText(cells[0].textContent.trim().slice(0,28),pad+8,y+15);
+          ctx.font='600 11px Segoe UI, Arial, sans-serif';
+          ctx.fillStyle='#0F172A';
+          ctx.fillText(cells[1].textContent.trim().slice(0,75),pad+175,y+15);
+        }else{
+          var cW=maxW/cells.length;
+          cells.forEach(function(cell,ci){
+            ctx.font=(ths.length||ci%2===0?'700':'600')+' 10.5px Segoe UI, Arial, sans-serif';
+            ctx.fillStyle=(ths.length||ci%2===0?'#334155':'#0F172A');
+            ctx.fillText(cell.textContent.trim().slice(0,Math.floor(cW/6)),pad+ci*cW+6,y+15);
+          });
+        }
         y+=22;
       }
     }else if(el.classList.contains('ng-finding')){
@@ -2436,45 +2620,47 @@ function renderPageFallbackCanvas(pageEl){
       ctx.strokeStyle='#86EFAC';
       ctx.strokeRect(pad,y,maxW,44);
       y=wrapText(el.textContent.trim(),pad+12,y+18,maxW-24,15,'700 12px Segoe UI, Arial, sans-serif','#166534')+12;
+    }else if(el.classList.contains('ng-notes')){
+      var ps=el.querySelectorAll('p');
+      if(ps.length){
+        ps.forEach(function(pEl){
+          y=wrapText(pEl.textContent.trim(),pad+4,y+4,maxW-8,14,'600 10.5px Segoe UI, Arial, sans-serif','#1E293B')+4;
+        });
+      }else{
+        y=wrapText(el.textContent.trim(),pad+4,y+4,maxW-8,14,'600 10.5px Segoe UI, Arial, sans-serif','#1E293B')+6;
+      }
+    }else if(el.tagName==='TABLE'&&el.classList.contains('ab')){
+      y+=6;
+      var colW=maxW/3;
+      var hdrs=[['Sensitive (S)','#166534'],['Intermediate (I)','#B45309'],['Resistant (R)','#991B1B']];
+      hdrs.forEach(function(hd,ci){
+        ctx.fillStyle=hd[1];
+        ctx.fillRect(pad+ci*colW,y,colW,24);
+        ctx.font='700 11.5px Segoe UI, Arial, sans-serif';
+        ctx.fillStyle='#FFFFFF';
+        ctx.fillText(hd[0],pad+ci*colW+8,y+16);
+      });
+      y+=24;
+      var bodyTds=el.querySelectorAll('tr:nth-child(2) td');
+      var maxColY=y+20;
+      bodyTds.forEach(function(td,ci){
+        var cy=y+15;
+        var lines=td.innerText.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+        lines.forEach(function(ln){
+          cy=wrapText(ln,pad+ci*colW+7,cy,colW-14,13,'600 10px Segoe UI, Arial, sans-serif','#0F172A');
+        });
+        if(cy>maxColY) maxColY=cy;
+      });
+      ctx.strokeStyle='#CBD5E1';
+      ctx.strokeRect(pad,y,maxW,maxColY-y+8);
+      y=maxColY+14;
+    }else if(el.classList.contains('eg-note')){
+      y=wrapText(el.textContent.trim(),pad,y,maxW,13,'italic 9.5px Segoe UI, Arial, sans-serif','#475569')+8;
     }else if(el.classList.contains('comm')){
       y+=8;
       y=wrapText(el.textContent.trim(),pad,y,maxW,15,'600 11px Segoe UI, Arial, sans-serif','#334155')+8;
     }
   });
-
-  // Susceptibility Tables (S / I / R)
-  var abTables=pageEl.querySelectorAll('table.ab');
-  abTables.forEach(function(tbl){
-    y+=6;
-    var colW=maxW/3;
-    var hdrs=[['Sensitive (S)','#166534'],['Intermediate (I)','#B45309'],['Resistant (R)','#991B1B']];
-    hdrs.forEach(function(hd,ci){
-      ctx.fillStyle=hd[1];
-      ctx.fillRect(pad+ci*colW,y,colW,24);
-      ctx.font='700 11.5px Segoe UI, Arial, sans-serif';
-      ctx.fillStyle='#FFFFFF';
-      ctx.fillText(hd[0],pad+ci*colW+8,y+16);
-    });
-    y+=24;
-    var bodyTds=tbl.querySelectorAll('tr:nth-child(2) td');
-    var maxColY=y+20;
-    bodyTds.forEach(function(td,ci){
-      var cy=y+15;
-      var lines=td.innerText.split('\n').map(function(s){return s.trim();}).filter(Boolean);
-      lines.forEach(function(ln){
-        cy=wrapText(ln,pad+ci*colW+7,cy,colW-14,13,'600 10px Segoe UI, Arial, sans-serif','#0F172A');
-      });
-      if(cy>maxColY) maxColY=cy;
-    });
-    ctx.strokeStyle='#CBD5E1';
-    ctx.strokeRect(pad,y,maxW,maxColY-y+8);
-    y=maxColY+14;
-  });
-
-  var egNote=pageEl.querySelector('.eg-note');
-  if(egNote){
-    y=wrapText(egNote.textContent.trim(),pad,y,maxW,13,'italic 9.5px Segoe UI, Arial, sans-serif','#475569')+8;
-  }
 
   // Footer
   var ftr=pageEl.querySelector('.ftr, .ng-ftr');
@@ -2616,7 +2802,7 @@ $('btnDownloadImg').addEventListener('click',function(){
   dlAllBtn.style.display='none';
   $('pngExportBackdrop').classList.add('open');
 
-  var dateStr=new Date().toISOString().slice(0,10);
+  var dateStr=localDateKey(Date.now());
   var idx=0;
   function next(){
     if(idx>=pages.length){
@@ -2688,13 +2874,13 @@ function deskBloodSubHTML(reg,rep,now){
   }
   var elapsedH=(now-reg.culturedAt)/3600000;
   var dayNum=Math.min(7,Math.max(1,Math.floor(elapsedH/24)+1));
-  var todayStr=new Date(now).toISOString().slice(0,10);
+  var todayStr=localDateKey(now);
   var anyPos=false, lastNg=0;
   var nodes=BC_SUB_STEPS.map(function(st,idx){
     var num=idx+1;
     var sub=getBcSubState(reg,st.k);
     var dueAt=reg.culturedAt+st.h*3600000;
-    var dueDateStr=new Date(dueAt).toISOString().slice(0,10);
+    var dueDateStr=localDateKey(dueAt);
     var isDue=!sub.state&&(elapsedH>=st.h||dueDateStr<=todayStr);
     var cls='', cir=String(num), stTxt='Scheduled';
     if(sub.state==='plated'){
@@ -2730,7 +2916,7 @@ function deskPipelineHTML(reg,rep){
   var r24=(reg&&reg.read24Status)||'';
   var s4Pos=(r24==='pos');
   var s4Neg=(r24==='neg');
-  var s5Done=!!rep;
+  var s5Done=!!(rep&&!rep.isPreliminary);
 
   var s2Cls=s2Done?'done':'active amber';
   var s3Cls=s3Done?'done':(s2Done?'active':'');
@@ -2743,7 +2929,7 @@ function deskPipelineHTML(reg,rep){
   var s4Dot=(s4Pos||s5Done)?'&#10003;':(s4Neg?'&#9203;':'4');
   var s4Lbl=s4Pos?'AST Set':(s4Neg?'24h Neg':(s5Done?'Read Done':'24h Read'));
   var s4Sub=s4Pos?esc(shortOrgLabel(reg.prelimOrg)):(s4Neg?'Re-inc 48h':(s5Done?'Completed':(s3Done?'Incubating':'Waiting')));
-  var s5Sub=s5Done?'Ready':'Pending';
+  var s5Sub=s5Done?'Ready':(rep&&rep.isPreliminary?'Preliminary':'Pending');
 
   return '<div class="case-pipe" aria-label="Case Status Pipeline">'+
     '<div class="cp-step done static">'+
@@ -2778,7 +2964,7 @@ function deskPipelineHTML(reg,rep){
   '</div>';
 }
 
-/* ---------------- Firebase Firestore Read (reg + rep) + Name/Age-Only Patch ---------------- */
+/* ---------------- Firebase Firestore Read (reg + rep + brand) + Name/Age-Only Patch ---------------- */
 function fbBaseUrl(){
   return 'https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(FB_CFG.projectId)+'/databases/(default)/documents/labs/'+encodeURIComponent(FB_CFG.labId)+'/records';
 }
@@ -2796,6 +2982,19 @@ function deskMakeErr(msg,status){
   err.status=status||0;
   err.isQuota=isDeskQuotaError(status,msg);
   return err;
+}
+function sanitizeBranding(bObj,rUpd){
+  var src=bObj||{};
+  return Object.assign({},DEFAULT_BRANDING,{
+    enabled:!!src.enabled,
+    name:String(src.name||''),
+    address:String(src.address||''),
+    phone:String(src.phone||''),
+    doctor:String(src.doctor||''),
+    logo:safeImgDataUrl(src.logo),
+    sig:safeImgDataUrl(src.sig),
+    updatedAt:Number(rUpd||src.updatedAt)||0
+  });
 }
 async function fbPatchDocNameAge(kind,obj){
   var docId=kind+'_'+String(obj.id);
@@ -2835,16 +3034,17 @@ async function deskFetchFullDocs(){
   return allDocs;
 }
 async function deskFetchDeltaDocs(sinceMs){
-  var allDocs=[], cursor=Math.floor(Number(sinceMs)||0), pages=0;
+  var allDocs=[], seen={}, cursor=Math.floor(Number(sinceMs)||0), pages=0;
   while(pages<10){
     pages++;
+    var op=(pages===1)?'GREATER_THAN':'GREATER_THAN_OR_EQUAL';
     var body={
       structuredQuery:{
         from:[{collectionId:'records'}],
         where:{
           fieldFilter:{
             field:{fieldPath:'updatedAt'},
-            op:'GREATER_THAN',
+            op:op,
             value:{integerValue:String(cursor)}
           }
         },
@@ -2859,18 +3059,27 @@ async function deskFetchDeltaDocs(sinceMs){
       throw deskMakeErr(et||('HTTP '+res.status),res.status);
     }
     var rows=await res.json();
-    var batch=[];
+    var batch=[], addedCount=0;
     if(Array.isArray(rows)){
-      rows.forEach(function(row){if(row&&row.document) batch.push(row.document);});
+      rows.forEach(function(row){
+        if(row&&row.document){
+          batch.push(row.document);
+          var dk=row.document.name||(row.document.fields&&row.document.fields.id&&row.document.fields.id.stringValue)||'';
+          if(!dk||!seen[dk]){
+            if(dk) seen[dk]=true;
+            allDocs.push(row.document);
+            addedCount++;
+          }
+        }
+      });
     }
-    if(batch.length) allDocs=allDocs.concat(batch);
     if(batch.length<300) break;
     var maxBatchUpd=cursor;
     batch.forEach(function(doc){
       var u=Number((doc&&doc.fields&&doc.fields.updatedAt&&doc.fields.updatedAt.integerValue)||0);
       if(u>maxBatchUpd) maxBatchUpd=u;
     });
-    if(maxBatchUpd<=cursor) return deskFetchFullDocs();
+    if(maxBatchUpd<=cursor||addedCount===0) return deskFetchFullDocs();
     cursor=maxBatchUpd;
   }
   return allDocs;
@@ -2889,28 +3098,43 @@ function mergeDeskDeltaDocs(docs){
     var rDel=Number((f.deletedAt&&f.deletedAt.integerValue)||0);
     var rawP=(f.payload&&f.payload.stringValue)||'';
     if(!id||!kind) return;
+    if(kind==='brand'&&rawP){
+      try{
+        var bObj=JSON.parse(rawP);
+        var locBUpd=Number((state.branding&&state.branding.updatedAt)||0);
+        if(rUpd>=locBUpd){
+          state.branding=sanitizeBranding(bObj,rUpd);
+          changed=true;
+        }
+      }catch(e){}
+      return;
+    }
     if(kind==='reg'){
       var ri=regMap[id];
       var locR=(ri!==undefined)?state.registered[ri]:null;
+      var locRUpd=(locR&&locR.updatedAt)||0;
+      var locRPend=!!(locR&&locR.syncStatus==='pending');
       if(rDel>0){
-        if(locR&&rDel>=(locR.updatedAt||0)){state.registered.splice(ri,1);changed=true;regMap={};state.registered.forEach(function(x,idx){regMap[String(x.id)]=idx;});}
+        if(locR&&(locRPend?rDel>locRUpd:rDel>=locRUpd)){state.registered.splice(ri,1);changed=true;regMap={};state.registered.forEach(function(x,idx){regMap[String(x.id)]=idx;});}
       }else if(rawP){
         try{
           var o1=JSON.parse(rawP); o1.syncStatus='synced';
           if(!locR){state.registered.push(o1);regMap[id]=state.registered.length-1;changed=true;}
-          else if(rUpd>=(locR.updatedAt||0)){state.registered[ri]=o1;changed=true;}
+          else if(locRPend?rUpd>locRUpd:rUpd>=locRUpd){state.registered[ri]=o1;changed=true;}
         }catch(e){}
       }
     }else if(kind==='rep'){
       var si=repMap[id];
       var locS=(si!==undefined)?state.savedReports[si]:null;
+      var locSUpd=(locS&&locS.updatedAt)||0;
+      var locSPend=!!(locS&&locS.syncStatus==='pending');
       if(rDel>0){
-        if(locS&&rDel>=(locS.updatedAt||0)){state.savedReports.splice(si,1);changed=true;repMap={};state.savedReports.forEach(function(x,idx){repMap[String(x.id)]=idx;});}
+        if(locS&&(locSPend?rDel>locSUpd:rDel>=locSUpd)){state.savedReports.splice(si,1);changed=true;repMap={};state.savedReports.forEach(function(x,idx){repMap[String(x.id)]=idx;});}
       }else if(rawP){
         try{
           var o2=JSON.parse(rawP); o2.syncStatus='synced';
           if(!locS){state.savedReports.push(o2);repMap[id]=state.savedReports.length-1;changed=true;}
-          else if(rUpd>=(locS.updatedAt||0)){state.savedReports[si]=o2;changed=true;}
+          else if(locSPend?rUpd>locSUpd:rUpd>=locSUpd){state.savedReports[si]=o2;changed=true;}
         }catch(e){}
       }
     }
@@ -2929,7 +3153,7 @@ function setSyncStatus(mode,txt){
   if(pill) pill.textContent=txt;
 }
 function saveDeskCache(){
-  try{localStorage.setItem(DESK_CACHE_KEY,JSON.stringify({registered:state.registered,savedReports:state.savedReports,lastRemoteUpd:Number(state.lastRemoteUpd)||0}));}catch(e){}
+  try{localStorage.setItem(DESK_CACHE_KEY,JSON.stringify({registered:state.registered,savedReports:state.savedReports,branding:state.branding,lastRemoteUpd:Number(state.lastRemoteUpd)||0}));}catch(e){}
 }
 function loadDeskCache(){
   try{
@@ -2938,6 +3162,7 @@ function loadDeskCache(){
       var obj=JSON.parse(raw);
       if(obj&&Array.isArray(obj.registered)) state.registered=obj.registered;
       if(obj&&Array.isArray(obj.savedReports)) state.savedReports=obj.savedReports;
+      if(obj&&obj.branding&&typeof obj.branding==='object') state.branding=sanitizeBranding(obj.branding,obj.branding.updatedAt);
       if(obj&&obj.lastRemoteUpd&&(state.registered.length||state.savedReports.length)){
         state.lastRemoteUpd=Number(obj.lastRemoteUpd)||0;
       }else{
@@ -2945,6 +3170,36 @@ function loadDeskCache(){
       }
     }
   }catch(e){}
+  try{
+    if(!state.branding||(!state.branding.enabled&&!state.branding.updatedAt)){
+      var rawV3=localStorage.getItem(KEY_V3);
+      if(rawV3){
+        var v3=JSON.parse(rawV3);
+        if(v3&&v3.branding&&typeof v3.branding==='object'){
+          state.branding=sanitizeBranding(v3.branding,v3.branding.updatedAt);
+        }
+      }
+    }
+  }catch(e){}
+}
+async function pushPendingDeskEdits(){
+  var pushed=0;
+  var pendReps=(state.savedReports||[]).filter(function(r){return r&&r.syncStatus==='pending';});
+  var pendRegs=(state.registered||[]).filter(function(r){return r&&r.syncStatus==='pending';});
+  for(var i=0;i<pendReps.length;i++){
+    var rp=pendReps[i], sentUpd=rp.updatedAt;
+    await fbPatchDocNameAge('rep',rp);
+    if(rp.updatedAt===sentUpd) rp.syncStatus='synced';
+    pushed++;
+  }
+  for(var j=0;j<pendRegs.length;j++){
+    var rg=pendRegs[j], sentRegUpd=rg.updatedAt;
+    await fbPatchDocNameAge('reg',rg);
+    if(rg.updatedAt===sentRegUpd) rg.syncStatus='synced';
+    pushed++;
+  }
+  if(pushed>0) saveDeskCache();
+  return pushed;
 }
 
 var deskSyncBusy=false, deskLastPullAt=0, deskBackoffUntil=0;
@@ -2969,6 +3224,7 @@ async function syncDeskData(manual){
   deskSyncBusy=true;
   setSyncStatus('busy','Syncing...');
   try{
+    await pushPendingDeskEdits();
     var prevUpd=Number(state.lastRemoteUpd)||0;
     var usedDelta=false, allDocs=[];
     if(prevUpd>0){
@@ -2998,19 +3254,41 @@ async function syncDeskData(manual){
         if(changed){refreshBranchOptions(); renderDeskList();}
       }
     }else{
-      var regs=[], reps=[];
+      var pendingRegById={}, pendingRepById={};
+      (state.registered||[]).forEach(function(r){if(r&&r.syncStatus==='pending') pendingRegById[String(r.id)]=r;});
+      (state.savedReports||[]).forEach(function(r){if(r&&r.syncStatus==='pending') pendingRepById[String(r.id)]=r;});
+      var regs=[], reps=[], seenRegIds={}, seenRepIds={};
       allDocs.forEach(function(doc){
         var f=(doc&&doc.fields)||{};
         var kind=f.kind&&f.kind.stringValue;
+        var rUpd=Number((f.updatedAt&&f.updatedAt.integerValue)||0);
         var rDel=Number((f.deletedAt&&f.deletedAt.integerValue)||0);
         var rawP=(f.payload&&f.payload.stringValue)||'';
         if(rDel>0||!rawP) return;
-        if(kind==='reg'){
-          try{var o1=JSON.parse(rawP); o1.syncStatus='synced'; regs.push(o1);}catch(e){}
+        if(kind==='brand'){
+          try{
+            var bObj=JSON.parse(rawP);
+            var locBUpd=Number((state.branding&&state.branding.updatedAt)||0);
+            if(rUpd>=locBUpd) state.branding=sanitizeBranding(bObj,rUpd);
+          }catch(e){}
+        }else if(kind==='reg'){
+          try{
+            var o1=JSON.parse(rawP); o1.syncStatus='synced';
+            var p1=pendingRegById[String(o1.id)];
+            seenRegIds[String(o1.id)]=true;
+            regs.push((p1&&(p1.updatedAt||0)>=rUpd)?p1:o1);
+          }catch(e){}
         }else if(kind==='rep'){
-          try{var o2=JSON.parse(rawP); o2.syncStatus='synced'; reps.push(o2);}catch(e){}
+          try{
+            var o2=JSON.parse(rawP); o2.syncStatus='synced';
+            var p2=pendingRepById[String(o2.id)];
+            seenRepIds[String(o2.id)]=true;
+            reps.push((p2&&(p2.updatedAt||0)>=rUpd)?p2:o2);
+          }catch(e){}
         }
       });
+      Object.keys(pendingRegById).forEach(function(k){if(!seenRegIds[k]) regs.push(pendingRegById[k]);});
+      Object.keys(pendingRepById).forEach(function(k){if(!seenRepIds[k]) reps.push(pendingRepById[k]);});
       regs.sort(function(a,b){return (b.regAt||0)-(a.regAt||0);});
       reps.sort(function(a,b){return (b.savedAt||0)-(a.savedAt||0);});
       state.registered=regs;
@@ -3037,19 +3315,28 @@ async function syncDeskData(manual){
 }
 
 function buildUnifiedItems(){
-  var repByReg={};
+  var repsByReg={};
   var usedRepIds={};
   state.savedReports.forEach(function(r){
-    if(r&&r.regId&&!repByReg[r.regId]) repByReg[r.regId]=r;
+    if(r&&r.regId){
+      if(!repsByReg[r.regId]) repsByReg[r.regId]=[];
+      repsByReg[r.regId].push(r);
+    }
   });
   var out=[];
   state.registered.forEach(function(reg){
-    var rep=repByReg[reg.id]||null;
-    if(rep) usedRepIds[rep.id]=true;
+    var linked=repsByReg[reg.id]||[];
+    var rep=null;
+    if(linked.length){
+      linked.forEach(function(lr){usedRepIds[lr.id]=true;});
+      var finals=linked.filter(function(lr){return !lr.isPreliminary;});
+      rep=(finals.length?finals:linked).slice().sort(function(a,b){return (b.savedAt||0)-(a.savedAt||0);})[0]||null;
+    }
     out.push({
       key:'reg_'+reg.id,
       reg:reg,
       rep:rep,
+      allReps:linked,
       sortAt:Math.max(reg.regAt||0,rep?(rep.savedAt||0):0)
     });
   });
@@ -3059,6 +3346,7 @@ function buildUnifiedItems(){
       key:'rep_'+rep.id,
       reg:null,
       rep:rep,
+      allReps:[rep],
       sortAt:rep.savedAt||0
     });
   });
@@ -3081,16 +3369,16 @@ function getFilteredDeskItems(){
   var all=buildUnifiedItems();
   var q=normAr(state.search);
   var flt=state.filter;
-  var todayStr=new Date().toISOString().slice(0,10);
+  var todayStr=localDateKey(Date.now());
   return all.filter(function(it){
     var reg=it.reg, rep=it.rep;
     var src=rep||reg;
     if(flt==='ready'&&!rep) return false;
-    if(flt==='inprog'&&rep) return false;
+    if(flt==='inprog'&&rep&&!rep.isPreliminary) return false;
     if(flt==='growth'&&(!rep||rep.nogrowth)) return false;
     if(flt==='nogrowth'&&(!rep||!rep.nogrowth)) return false;
     if(flt==='today'){
-      var dt=new Date(it.sortAt||0).toISOString().slice(0,10);
+      var dt=localDateKey(it.sortAt||0);
       if(dt!==todayStr) return false;
     }
     var br=(rep&&rep.branch)||(reg&&reg.branch)||'';
@@ -3122,14 +3410,22 @@ function getEffectiveDueAt(reg){
   return dueMs;
 }
 function buildElapsedBadgesHTML(reg,rep,now){
-  if(rep){
+  if(rep&&!rep.isPreliminary){
     var turnStr=(reg&&reg.regAt&&rep.savedAt&&rep.savedAt>reg.regAt)?(' &bull; Total: '+esc(fmtElapsed(rep.savedAt-reg.regAt))):'';
     return '<div class="desk-pickup-box ready">'+
       '<span>&#10003; Result Ready for Pickup Now</span>'+
       '<span class="desk-ast-note">'+esc(fmtDateTime(rep.savedAt))+turnStr+'</span>'+
     '</div>';
   }
-  if(!reg) return '';
+  if(!reg){
+    if(rep){
+      return '<div class="desk-pickup-box ready">'+
+        '<span>&#10003; Preliminary Report Ready</span>'+
+        '<span class="desk-ast-note">'+esc(fmtDateTime(rep.savedAt))+'</span>'+
+      '</div>';
+    }
+    return '';
+  }
   var isBc=isBloodItem(reg);
   var effDue=getEffectiveDueAt(reg);
   var rem=effDue?(effDue-now):null;
@@ -3158,6 +3454,9 @@ function buildElapsedBadgesHTML(reg,rep,now){
     sensBadge='<span class="desk-tbadge teal">&#9203; 24h No Growth &mdash; Completing Incubation (No extra 24h)</span>';
   }else{
     sensBadge='<span class="desk-tbadge blue">&#129514; Incubating &mdash; Sensitivity Not Started Yet</span>';
+  }
+  if(rep&&rep.isPreliminary){
+    sensBadge+=' <span class="desk-tbadge teal">&#128196; Preliminary Report Available (Sub '+(rep.prelimSub||1)+')</span>';
   }
 
   return '<div class="desk-pickup-box '+boxCls+'">'+
@@ -3188,15 +3487,18 @@ function renderDeskList(){
     var refDoc=(rep&&rep.refDoctor)||(reg&&reg.refDoctor)||'';
     var plateNo=(reg&&reg.plateNo)||'';
     var acc=(reg&&reg.accession)||(rep&&rep.labRef)||'';
-    var cardCls=rep?'ready':(reg&&reg.cultured&&reg.dueAt&&reg.dueAt<=now?'overdue':(reg&&!reg.cultured?'await':''));
+    var effD=getEffectiveDueAt(reg);
+    var isFinalRep=!!(rep&&!rep.isPreliminary);
+    var cardCls=isFinalRep?'ready':(reg&&effD&&effD<=now?'overdue':(reg&&!reg.cultured?'await':''));
 
     var orgHtml='';
     if(rep){
       var cnt=countSIR(rep);
       var ccLbl=(!rep.nogrowth&&rep.ttype==='Urine Culture & Sensitivity'&&rep.colonyCount)?rep.colonyCount:'';
-      var orgBadge=rep.nogrowth
+      var prelimPill=rep.isPreliminary?'<span style="font-size:10.5px;font-weight:800;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;padding:2px 7px;border-radius:6px">PRELIMINARY</span>':'';
+      var orgBadge=prelimPill+(rep.nogrowth
         ?'<span class="org-tag ng">'+esc(rep.ngtext||'No growth')+'</span>'
-        :'<span class="org-tag">'+esc(rep.org||'Growth')+'</span>'+(rep.hasOrg2&&rep.org2?' <span class="org-tag" style="color:#6D28D9;background:#F5F3FF;border-color:#DDD6FE">+ '+esc(rep.org2)+'</span>':'')+(ccLbl?' <span style="font-size:11px;font-weight:700;color:#92400E;background:#FFFBEB;border:1px solid #FCD34D;padding:2px 7px;border-radius:6px">'+esc(ccLbl)+'</span>':'');
+        :'<span class="org-tag">'+esc(rep.org||'Growth')+'</span>'+(rep.hasOrg2&&rep.org2?' <span class="org-tag" style="color:#6D28D9;background:#F5F3FF;border-color:#DDD6FE">+ '+esc(rep.org2)+'</span>':'')+(ccLbl?' <span style="font-size:11px;font-weight:700;color:#92400E;background:#FFFBEB;border:1px solid #FCD34D;padding:2px 7px;border-radius:6px">'+esc(ccLbl)+'</span>':''));
       var sirBlock=rep.nogrowth?'':'<div class="sir-pills"><span class="sir-pill s">S: '+cnt.S+'</span><span class="sir-pill i">I: '+cnt.I+'</span><span class="sir-pill r">R: '+cnt.R+'</span></div>';
       orgHtml='<div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end">'+orgBadge+'</div>'+sirBlock+'</div>';
     }
@@ -3205,8 +3507,8 @@ function renderDeskList(){
     if(reg&&reg.regAt) timesParts.push('<span><b>Registered:</b> '+esc(fmtDateTime(reg.regAt))+'</span>');
     if(reg&&reg.done) timesParts.push('<span><b>Received in Lab:</b> '+esc(reg.receivedAt?fmtDateTime(reg.receivedAt):'Yes')+'</span>');
     if(reg&&reg.cultured&&reg.culturedAt) timesParts.push('<span><b>'+(isBloodItem(reg)?'Incubation Started:':'Cultured:')+'</b> '+esc(fmtDateTime(reg.culturedAt))+'</span>');
-    var effD=getEffectiveDueAt(reg); if(reg&&effD&&!rep) timesParts.push('<span><b>Expected Pickup ('+(isBloodItem(reg)?'Day 10':'Day 3')+'):</b> '+esc(fmtDateTime(effD))+'</span>');
-    if(rep&&rep.savedAt) timesParts.push('<span><b>Report Ready:</b> '+esc(fmtDateTime(rep.savedAt))+'</span>');
+    if(reg&&effD&&!isFinalRep) timesParts.push('<span><b>Expected Pickup ('+(isBloodItem(reg)?'Day 10':'Day 3')+'):</b> '+esc(fmtDateTime(effD))+'</span>');
+    if(rep&&rep.savedAt) timesParts.push('<span><b>'+(rep.isPreliminary?'Preliminary Report:':'Report Ready:')+'</b> '+esc(fmtDateTime(rep.savedAt))+'</span>');
 
     return '<div class="desk-card '+cardCls+'" data-dkey="'+esc(it.key)+'">'+
       '<div class="desk-card-top">'+
@@ -3267,24 +3569,34 @@ $('epSave').addEventListener('click',async function(){
   var newAge=formatAge(newNum,newUnit);
   var ts=Math.max(Date.now(),(Number(state.lastRemoteUpd)||0)+1);
   /* Strictly modify ONLY patient name & age — never touch clinical results or status */
-  if(it.rep){
-    it.rep.name=newName; it.rep.age=newAge; it.rep.ageNum=newNum; it.rep.ageUnit=newUnit; it.rep.updatedAt=ts;
-  }
+  var repsToUpdate=(it.allReps&&it.allReps.length)?it.allReps:(it.rep?[it.rep]:[]);
+  repsToUpdate.forEach(function(rp){
+    rp.name=newName; rp.age=newAge; rp.ageNum=newNum; rp.ageUnit=newUnit; rp.updatedAt=ts; rp.syncStatus='pending';
+  });
   if(it.reg){
-    it.reg.name=newName; it.reg.age=newAge; it.reg.ageNum=newNum; it.reg.ageUnit=newUnit; it.reg.updatedAt=ts;
+    it.reg.name=newName; it.reg.age=newAge; it.reg.ageNum=newNum; it.reg.ageUnit=newUnit; it.reg.updatedAt=ts; it.reg.syncStatus='pending';
   }
   saveDeskCache();
   renderDeskList();
   closeEditPatModal();
   setSyncStatus('busy','Saving...');
   try{
-    if(it.rep) await fbPatchDocNameAge('rep',it.rep);
-    if(it.reg) await fbPatchDocNameAge('reg',it.reg);
+    for(var i=0;i<repsToUpdate.length;i++){
+      var rpObj=repsToUpdate[i];
+      await fbPatchDocNameAge('rep',rpObj);
+      if(rpObj.updatedAt===ts) rpObj.syncStatus='synced';
+    }
+    if(it.reg){
+      await fbPatchDocNameAge('reg',it.reg);
+      if(it.reg.updatedAt===ts) it.reg.syncStatus='synced';
+    }
+    saveDeskCache();
     setSyncStatus('ok','Cloud • '+buildUnifiedItems().length);
     showToast('Updated & synced: '+newName+' ('+newAge+')');
   }catch(err){
-    setSyncStatus('err','Save failed');
-    showToast('Saved locally — Cloud sync failed: '+(err&&err.message?err.message:'Offline'));
+    saveDeskCache();
+    setSyncStatus('err','Pending Sync');
+    showToast('Saved locally — will sync automatically when online: '+(err&&err.message?err.message:'Offline'));
   }
 });
 
