@@ -2615,7 +2615,7 @@ var state={
   savedSearch:'',
   analyticsMonth:'all',
   theme:'default',
-  sideCollapsed:false,doctorPhones:{},panelFilterOn:false,collapseInfo:false,showDiskPanel:true,lastBackupAt:0,backupDismissedAt:0,lastAutoBackupAt:0,deviceId:'',deletedLog:[],firebase:{enabled:true,projectId:'culture-manager-lab',apiKey:'',labId:'dr-ahmed-lab',lastSyncAt:0},
+  sideCollapsed:false,doctorPhones:{},panelFilterOn:false,collapseInfo:false,showDiskPanel:true,lastBackupAt:0,backupDismissedAt:0,lastAutoBackupAt:0,deviceId:'',deletedLog:[],firebase:{enabled:true,projectId:'culture-manager-lab',apiKey:'',labId:'dr-ahmed-lab',lastSyncAt:0,lastRemoteUpd:0},
   soundEnabled:false,
   kbMode:false,zoneMode:false,
   kbIndex:0,
@@ -2687,18 +2687,21 @@ function ensureDeviceId(){
   if(!state.deviceId) state.deviceId='dev_'+uid();
   return state.deviceId;
 }
+function nextSyncTimestamp(){
+  var cursor=(state.firebase&&Number(state.firebase.lastRemoteUpd))||0;
+  return Math.max(Date.now(),cursor+1);
+}
 function stampSyncRecord(rec){
   if(!rec||typeof rec!=='object') return rec;
-  rec.updatedAt=Date.now();
+  rec.updatedAt=nextSyncTimestamp();
   rec.deviceId=ensureDeviceId();
-  if(!rec.syncStatus) rec.syncStatus='pending';
-  else rec.syncStatus='pending';
+  rec.syncStatus='pending';
   return rec;
 }
 function logDeletedRecord(type,id){
   if(!id) return;
   if(!Array.isArray(state.deletedLog)) state.deletedLog=[];
-  state.deletedLog.unshift({type:type,id:id,deletedAt:Date.now(),deviceId:ensureDeviceId(),syncStatus:'pending'});
+  state.deletedLog.unshift({type:type,id:id,deletedAt:nextSyncTimestamp(),deviceId:ensureDeviceId(),syncStatus:'pending'});
   if(state.deletedLog.length>500) state.deletedLog.length=500;
 }
 
@@ -2751,7 +2754,7 @@ function applyLoadedPayload(o3){
   state.lastAutoBackupAt=+o3.lastAutoBackupAt||0;
   if(o3.deviceId) state.deviceId=String(o3.deviceId);
   if(Array.isArray(o3.deletedLog)) state.deletedLog=o3.deletedLog;
-  if(o3.firebase&&typeof o3.firebase==='object'&&o3.firebase.projectId){state.firebase=Object.assign({enabled:true,projectId:'culture-manager-lab',apiKey:'',labId:'dr-ahmed-lab',lastSyncAt:0},o3.firebase);}
+  if(o3.firebase&&typeof o3.firebase==='object'&&o3.firebase.projectId){state.firebase=Object.assign({enabled:true,projectId:'culture-manager-lab',apiKey:'',labId:'dr-ahmed-lab',lastSyncAt:0,lastRemoteUpd:0},o3.firebase);}
   if(o3.doctorPhones&&typeof o3.doctorPhones==='object') state.doctorPhones=o3.doctorPhones;
 }
 
@@ -5409,7 +5412,8 @@ function hydrateFromIndexedDB(){
       var memCount=(state.registered?state.registered.length:0)+(state.savedReports?state.savedReports.length:0);
       if(idbCount>memCount||(idbState.updatedAt&&idbState.updatedAt>(state._loadedAt||0))){
         applyLoadedPayload(idbState);
-        applyTheme(); applySidebarCollapse(); refreshSoundBtn(); refreshBackupGuard(); hydrateFromIndexedDB(); refreshCloudPill(); setTimeout(function(){if(state.firebase&&state.firebase.enabled&&navigator.onLine) syncWithFirebase(false);},1200);
+        state._loadedAt=idbState.updatedAt||Date.now();
+        applyTheme(); applySidebarCollapse(); refreshSoundBtn(); refreshBackupGuard(); if(typeof refreshCloudPill==='function') refreshCloudPill();
         renderRegistered(); renderSavedReports(); renderEditor(); renderInventory();
       }
     }else if((state.registered&&state.registered.length)||(state.savedReports&&state.savedReports.length)){
@@ -9313,10 +9317,24 @@ if($('clsiSubtabs')){
 
 
 /* ---------------- Firebase Firestore Offline-First Cloud Sync ---------------- */
-var fbSyncBusy=false, fbSyncQueued=false, fbSyncTimer=null, fbLastErr='';
+var fbSyncBusy=false, fbSyncQueued=false, fbSyncQueuedPushOnly=true, fbSyncTimer=null, fbLastErr='';
+var fbLastPullAt=0, fbBackoffUntil=0;
+var FB_POLL_MS=60000;
+var FB_PULL_COOLDOWN_MS=15000;
+var FB_QUOTA_BACKOFF_MS=5*60*1000;
+var FB_ERR_BACKOFF_MS=30000;
 
+function isFbQuotaError(status,msg){
+  return status===429||/quota|resource_exhausted/i.test(String(msg||''));
+}
+function fbMakeErr(msg,status){
+  var err=new Error(msg||('HTTP '+(status||0)));
+  err.status=status||0;
+  err.isQuota=isFbQuotaError(status,msg);
+  return err;
+}
 function populateFirebaseSettings(){
-  var fb=state.firebase||{enabled:false,projectId:'',apiKey:'',labId:'main-lab-01',lastSyncAt:0};
+  var fb=state.firebase||{enabled:false,projectId:'',apiKey:'',labId:'main-lab-01',lastSyncAt:0,lastRemoteUpd:0};
   if($('fbEnabled')) $('fbEnabled').checked=!!fb.enabled;
   if($('fbProjectId')) $('fbProjectId').value=fb.projectId||'';
   if($('fbApiKey')) $('fbApiKey').value=fb.apiKey||'';
@@ -9325,22 +9343,30 @@ function populateFirebaseSettings(){
   refreshCloudStatusTxt();
 }
 function saveFirebaseSettingsFromModal(){
-  var prevSync=(state.firebase&&state.firebase.lastSyncAt)||0;
+  var prev=state.firebase||{};
+  var newPid=($('fbProjectId')?$('fbProjectId').value.trim():'');
   var lid=($('fbLabId')?$('fbLabId').value.trim():'').replace(/[^a-zA-Z0-9_-]/g,'-')||'main-lab-01';
+  var changedTarget=(newPid!==(prev.projectId||'')||lid!==(prev.labId||''));
   state.firebase={
     enabled:!!($('fbEnabled')&&$('fbEnabled').checked),
-    projectId:($('fbProjectId')?$('fbProjectId').value.trim():''),
+    projectId:newPid,
     apiKey:($('fbApiKey')?$('fbApiKey').value.trim():''),
     labId:lid,
-    lastSyncAt:prevSync
+    lastSyncAt:changedTarget?0:(prev.lastSyncAt||0),
+    lastRemoteUpd:changedTarget?0:(Number(prev.lastRemoteUpd)||0)
   };
+  if(changedTarget){fbLastPullAt=0; fbBackoffUntil=0;}
 }
 function refreshCloudStatusTxt(){
   var el=$('fbStatusTxt'); if(!el) return;
   var fb=state.firebase||{};
   if(!fb.enabled){el.textContent='Status: Local-only mode';return;}
   if(!fb.projectId){el.textContent='Status: Enter Firebase Project ID to connect';return;}
-  if(fbLastErr){el.innerHTML='<span style="color:#B91C1C">Sync Error: '+esc(fbLastErr)+'</span>';return;}
+  if(fbLastErr){
+    var extra=isFbQuotaError(0,fbLastErr)?' (auto-sync paused 5m — daily free quota resets at 10:00 AM Cairo / 00:00 PT)':'';
+    el.innerHTML='<span style="color:#B91C1C">Sync Error: '+esc(fbLastErr+extra)+'</span>';
+    return;
+  }
   var pend=countPendingSync();
   el.textContent=(navigator.onLine?'Online':'Offline (queued)')+' • Pending: '+pend+(fb.lastSyncAt?' • Last sync: '+fmtDateTime(fb.lastSyncAt):'');
 }
@@ -9352,21 +9378,24 @@ function countPendingSync(){
   return n;
 }
 function refreshCloudPill(){
-  var btn=$('btnCloudSync'); if(!btn) return;
+  var btn=$('btnCloudSync'); if(!btn){refreshCloudStatusTxt(); return;}
   var fb=state.firebase||{};
   btn.classList.remove('cloud-synced','cloud-pending','cloud-err');
   if(!fb.enabled||!fb.projectId){
     btn.textContent='Cloud: Local';
+    refreshCloudStatusTxt();
     return;
   }
   if(fbSyncBusy){
     btn.textContent='Cloud: Syncing...';
     btn.classList.add('cloud-pending');
+    refreshCloudStatusTxt();
     return;
   }
   if(fbLastErr){
     btn.textContent='Cloud: Error';
     btn.classList.add('cloud-err');
+    refreshCloudStatusTxt();
     return;
   }
   var pend=countPendingSync();
@@ -9418,12 +9447,18 @@ function scheduleFirebaseSync(){
   var fb=state.firebase||{};
   if(!fb.enabled||!fb.projectId) return;
   refreshCloudPill();
+  /* Only push when actual cloud-tracked records changed (skip draft typing / UI toggles) */
+  if(countPendingSync()===0) return;
+  if(Date.now()<fbBackoffUntil) return;
   clearTimeout(fbSyncTimer);
-  fbSyncTimer=setTimeout(function(){syncWithFirebase(false);},700);
+  fbSyncTimer=setTimeout(function(){syncWithFirebase(false,{pushOnly:true});},1500);
 }
 
 function fbBaseUrl(fb){
   return 'https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(fb.projectId)+'/databases/(default)/documents/labs/'+encodeURIComponent(fb.labId||'main-lab-01')+'/records';
+}
+function fbQueryUrl(fb){
+  return 'https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(fb.projectId)+'/databases/(default)/documents/labs/'+encodeURIComponent(fb.labId||'main-lab-01')+':runQuery'+fbKeyQ(fb);
 }
 function fbKeyQ(fb){
   return fb.apiKey?('?key='+encodeURIComponent(fb.apiKey)):'';
@@ -9444,9 +9479,66 @@ async function fbPatchDoc(fb,docId,kind,updatedAt,deletedAt,payloadObj){
   if(!res.ok){
     var errTxt='';
     try{var ej=await res.json(); errTxt=(ej.error&&ej.error.message)||res.statusText;}catch(e){errTxt=res.statusText;}
-    throw new Error(errTxt||('HTTP '+res.status));
+    throw fbMakeErr(errTxt||('HTTP '+res.status),res.status);
   }
   return res.json();
+}
+async function fbFetchFullDocs(fb){
+  var allDocs=[], pageToken='';
+  do{
+    var qUrl=fbBaseUrl(fb)+(fb.apiKey?('?key='+encodeURIComponent(fb.apiKey)+'&pageSize=300'):'?pageSize=300')+(pageToken?('&pageToken='+encodeURIComponent(pageToken)):'');
+    var res=await fetch(qUrl);
+    if(!res.ok){
+      var et='';
+      try{var ej=await res.json(); et=(ej.error&&ej.error.message)||res.statusText;}catch(e){et=res.statusText;}
+      throw fbMakeErr(et||('HTTP '+res.status),res.status);
+    }
+    var data=await res.json();
+    if(Array.isArray(data.documents)) allDocs=allDocs.concat(data.documents);
+    pageToken=data.nextPageToken||'';
+  }while(pageToken);
+  return allDocs;
+}
+async function fbFetchDeltaDocs(fb,sinceMs){
+  var allDocs=[], cursor=Math.floor(Number(sinceMs)||0), pages=0;
+  while(pages<10){
+    pages++;
+    var body={
+      structuredQuery:{
+        from:[{collectionId:'records'}],
+        where:{
+          fieldFilter:{
+            field:{fieldPath:'updatedAt'},
+            op:'GREATER_THAN',
+            value:{integerValue:String(cursor)}
+          }
+        },
+        orderBy:[{field:{fieldPath:'updatedAt'},direction:'ASCENDING'}],
+        limit:300
+      }
+    };
+    var res=await fetch(fbQueryUrl(fb),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!res.ok){
+      var et='';
+      try{var ej=await res.json(); et=(ej.error&&ej.error.message)||res.statusText;}catch(e){et=res.statusText;}
+      throw fbMakeErr(et||('HTTP '+res.status),res.status);
+    }
+    var rows=await res.json();
+    var batch=[];
+    if(Array.isArray(rows)){
+      rows.forEach(function(row){if(row&&row.document) batch.push(row.document);});
+    }
+    if(batch.length) allDocs=allDocs.concat(batch);
+    if(batch.length<300) break;
+    var maxBatchUpd=cursor;
+    batch.forEach(function(doc){
+      var u=Number((doc&&doc.fields&&doc.fields.updatedAt&&doc.fields.updatedAt.integerValue)||0);
+      if(u>maxBatchUpd) maxBatchUpd=u;
+    });
+    if(maxBatchUpd<=cursor) return fbFetchFullDocs(fb);
+    cursor=maxBatchUpd;
+  }
+  return allDocs;
 }
 function mergeRemoteDocs(docs){
   var changed=false;
@@ -9496,7 +9588,9 @@ function mergeRemoteDocs(docs){
   return changed;
 }
 
-async function syncWithFirebase(manual){
+async function syncWithFirebase(manual,opts){
+  opts=opts||{};
+  var pushOnly=!!opts.pushOnly&&!manual;
   var fb=state.firebase||{};
   if(!fb.enabled||!fb.projectId){
     if(manual) showToast('Enable Firebase & enter Project ID first');
@@ -9508,62 +9602,99 @@ async function syncWithFirebase(manual){
     refreshCloudPill();
     return;
   }
-  if(fbSyncBusy){fbSyncQueued=true; return;}
+  var now=Date.now();
+  if(manual){
+    fbBackoffUntil=0;
+  }else{
+    if(now<fbBackoffUntil) return;
+    var pendNow=countPendingSync();
+    if(pushOnly&&pendNow===0) return;
+    if(!pushOnly&&pendNow===0&&(now-fbLastPullAt)<FB_PULL_COOLDOWN_MS) return;
+  }
+  if(fbSyncBusy){
+    fbSyncQueued=true;
+    if(!pushOnly) fbSyncQueuedPushOnly=false;
+    return;
+  }
   fbSyncBusy=true; fbLastErr=''; refreshCloudPill();
+  var hadError=false;
   try{
     /* 1. Push pending registered, savedReports & deletedLog */
+    var pushedCount=0;
+    var cursor=Number(fb.lastRemoteUpd)||0;
     for(var i=0;i<(state.registered||[]).length;i++){
       var r=state.registered[i];
       if(r.syncStatus!=='synced'){
-        if(!r.updatedAt) r.updatedAt=r.regAt||Date.now();
+        r.updatedAt=Math.max(Number(r.updatedAt||r.regAt)||0,Date.now(),cursor+1);
+        cursor=r.updatedAt;
         await fbPatchDoc(fb,'reg_'+r.id,'reg',r.updatedAt,0,r);
         r.syncStatus='synced';
+        pushedCount++;
       }
     }
     for(var j=0;j<(state.savedReports||[]).length;j++){
       var s=state.savedReports[j];
       if(s.syncStatus!=='synced'){
-        if(!s.updatedAt) s.updatedAt=s.savedAt||Date.now();
+        s.updatedAt=Math.max(Number(s.updatedAt||s.savedAt)||0,Date.now(),cursor+1);
+        cursor=s.updatedAt;
         await fbPatchDoc(fb,'rep_'+s.id,'rep',s.updatedAt,0,s);
         s.syncStatus='synced';
+        pushedCount++;
       }
     }
     for(var k=0;k<(state.deletedLog||[]).length;k++){
       var d=state.deletedLog[k];
       if(d.syncStatus!=='synced'){
         var kind=(d.type==='registered'?'reg':'rep');
+        d.deletedAt=Math.max(Number(d.deletedAt)||0,Date.now(),cursor+1);
+        cursor=d.deletedAt;
         await fbPatchDoc(fb,kind+'_'+d.id,kind,d.deletedAt,d.deletedAt,null);
         d.syncStatus='synced';
+        pushedCount++;
       }
     }
 
-    /* 2. Pull all records for this Lab Code */
-    var allDocs=[], pageToken='';
-    do{
-      var qUrl=fbBaseUrl(fb)+(fb.apiKey?('?key='+encodeURIComponent(fb.apiKey)+'&pageSize=300'):'?pageSize=300')+(pageToken?('&pageToken='+encodeURIComponent(pageToken)):'');
-      var res=await fetch(qUrl);
-      if(!res.ok){
-        var et='';
-        try{var ej=await res.json(); et=(ej.error&&ej.error.message)||res.statusText;}catch(e){et=res.statusText;}
-        throw new Error(et||('HTTP '+res.status));
+    /* 2. Pull remote changes incrementally (skip pull for pushOnly saves) */
+    var allDocs=[], changed=false, usedDelta=false;
+    if(!pushOnly){
+      var prevUpd=Number(state.firebase.lastRemoteUpd)||0;
+      if(!opts.forceFull&&prevUpd>0){
+        usedDelta=true;
+        try{
+          allDocs=await fbFetchDeltaDocs(fb,prevUpd);
+        }catch(qErr){
+          if(qErr&&qErr.isQuota) throw qErr;
+          /* Fallback to full pull only for non-quota query errors */
+          usedDelta=false;
+          allDocs=await fbFetchFullDocs(fb);
+        }
+      }else{
+        allDocs=await fbFetchFullDocs(fb);
       }
-      var data=await res.json();
-      if(Array.isArray(data.documents)) allDocs=allDocs.concat(data.documents);
-      pageToken=data.nextPageToken||'';
-    }while(pageToken);
 
-    /* Normalize doc ids (strip reg_/rep_ prefix) */
-    allDocs.forEach(function(doc){
-      if(doc.fields&&doc.fields.id&&doc.fields.id.stringValue){
-        doc.fields.id.stringValue=doc.fields.id.stringValue.replace(/^(?:reg_|rep_)/,'');
-      }
-    });
-    var changed=mergeRemoteDocs(allDocs);
+      var maxUpd=prevUpd;
+      /* Normalize doc ids (strip reg_/rep_ prefix) & track max remote updatedAt */
+      allDocs.forEach(function(doc){
+        var f=(doc&&doc.fields)||{};
+        var u=Number((f.updatedAt&&f.updatedAt.integerValue)||0);
+        if(u>maxUpd) maxUpd=u;
+        if(f.id&&f.id.stringValue){
+          f.id.stringValue=f.id.stringValue.replace(/^(?:reg_|rep_)/,'');
+        }
+      });
+      changed=mergeRemoteDocs(allDocs);
+      if(maxUpd>0) state.firebase.lastRemoteUpd=maxUpd;
+      fbLastPullAt=Date.now();
+    }
+
     state.firebase.lastSyncAt=Date.now();
+    fbBackoffUntil=0;
     /* Persist quietly without re-triggering sync loop */
-    var p=buildPersistPayload();
-    idbPut('state',p);
-    try{localStorage.setItem(KEY_V3,JSON.stringify(p));}catch(e){}
+    if(pushedCount>0||changed||!pushOnly){
+      var p=buildPersistPayload();
+      idbPut('state',p);
+      try{localStorage.setItem(KEY_V3,JSON.stringify(p));}catch(e){}
+    }
     if(changed){
       renderRegistered(); renderSavedReports(); refreshBackupGuard();
     }
@@ -9571,32 +9702,48 @@ async function syncWithFirebase(manual){
     if($('handoverBackdrop')&&$('handoverBackdrop').classList.contains('open')&&typeof renderHandoverModal==='function'){
       renderHandoverModal();
     }
-    if(manual) showToast('Cloud Sync complete ('+allDocs.length+' cloud records)');
+    if(manual){
+      showToast('Cloud Sync complete ('+(usedDelta?(allDocs.length+' updated'):(allDocs.length+' cloud records'))+')');
+    }
   }catch(err){
+    hadError=true;
     fbLastErr=err&&err.message?err.message:'Sync failed';
+    if((err&&err.isQuota)||isFbQuotaError(0,fbLastErr)){
+      fbBackoffUntil=Date.now()+FB_QUOTA_BACKOFF_MS;
+    }else{
+      fbBackoffUntil=Date.now()+FB_ERR_BACKOFF_MS;
+    }
+    fbSyncQueued=false;
+    fbSyncQueuedPushOnly=true;
     if(manual) showToast('Firebase Sync Error: '+fbLastErr);
   }finally{
     fbSyncBusy=false;
     refreshCloudPill();
-    if(fbSyncQueued){fbSyncQueued=false; setTimeout(function(){syncWithFirebase(false);},300);}
+    if(!hadError&&fbSyncQueued){
+      var nextPushOnly=fbSyncQueuedPushOnly;
+      fbSyncQueued=false;
+      fbSyncQueuedPushOnly=true;
+      setTimeout(function(){syncWithFirebase(false,{pushOnly:nextPushOnly});},500);
+    }
   }
 }
 
-window.addEventListener('online',function(){refreshCloudPill(); syncWithFirebase(false);});
+window.addEventListener('online',function(){fbBackoffUntil=0; refreshCloudPill(); syncWithFirebase(false);});
 window.addEventListener('offline',function(){refreshCloudPill();});
 document.addEventListener('visibilitychange',function(){
   if(document.visibilityState==='visible'&&state.firebase&&state.firebase.enabled&&navigator.onLine){
     syncWithFirebase(false);
   }
 });
-window.addEventListener('focus',function(){
-  if(state.firebase&&state.firebase.enabled&&navigator.onLine) syncWithFirebase(false);
-});
 setInterval(function(){
   if(document.visibilityState==='visible'&&state.firebase&&state.firebase.enabled&&navigator.onLine){
     syncWithFirebase(false);
   }
-},6000);
+},FB_POLL_MS);
+refreshCloudPill();
+setTimeout(function(){
+  if(state.firebase&&state.firebase.enabled&&navigator.onLine) syncWithFirebase(false);
+},1500);
 
 /* ---------------- Shift Handover Board (#10) ---------------- */
 var hoLang='ar';

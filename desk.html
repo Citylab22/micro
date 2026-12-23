@@ -1879,6 +1879,7 @@ var state={
   branding:JSON.parse(JSON.stringify(DEFAULT_BRANDING)),
   registered:[],
   savedReports:[],
+  lastRemoteUpd:0,
   search:'',
   filter:'all',
   branch:'all'
@@ -2781,8 +2782,20 @@ function deskPipelineHTML(reg,rep){
 function fbBaseUrl(){
   return 'https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(FB_CFG.projectId)+'/databases/(default)/documents/labs/'+encodeURIComponent(FB_CFG.labId)+'/records';
 }
+function fbQueryUrl(){
+  return 'https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(FB_CFG.projectId)+'/databases/(default)/documents/labs/'+encodeURIComponent(FB_CFG.labId)+':runQuery'+fbKeyQ();
+}
 function fbKeyQ(){
   return FB_CFG.apiKey?('?key='+encodeURIComponent(FB_CFG.apiKey)):'';
+}
+function isDeskQuotaError(status,msg){
+  return status===429||/quota|resource_exhausted/i.test(String(msg||''));
+}
+function deskMakeErr(msg,status){
+  var err=new Error(msg||('HTTP '+(status||0)));
+  err.status=status||0;
+  err.isQuota=isDeskQuotaError(status,msg);
+  return err;
 }
 async function fbPatchDocNameAge(kind,obj){
   var docId=kind+'_'+String(obj.id);
@@ -2801,9 +2814,112 @@ async function fbPatchDocNameAge(kind,obj){
   if(!res.ok){
     var et='';
     try{var ej=await res.json(); et=(ej.error&&ej.error.message)||res.statusText;}catch(e){et=res.statusText;}
-    throw new Error(et||('HTTP '+res.status));
+    throw deskMakeErr(et||('HTTP '+res.status),res.status);
   }
   return res.json();
+}
+async function deskFetchFullDocs(){
+  var allDocs=[], pageToken='';
+  do{
+    var qUrl=fbBaseUrl()+(FB_CFG.apiKey?('?key='+encodeURIComponent(FB_CFG.apiKey)+'&pageSize=300'):'?pageSize=300')+(pageToken?('&pageToken='+encodeURIComponent(pageToken)):'');
+    var res=await fetch(qUrl);
+    if(!res.ok){
+      var et='';
+      try{var ej=await res.json(); et=(ej.error&&ej.error.message)||res.statusText;}catch(e){et=res.statusText;}
+      throw deskMakeErr(et||('HTTP '+res.status),res.status);
+    }
+    var data=await res.json();
+    if(Array.isArray(data.documents)) allDocs=allDocs.concat(data.documents);
+    pageToken=data.nextPageToken||'';
+  }while(pageToken);
+  return allDocs;
+}
+async function deskFetchDeltaDocs(sinceMs){
+  var allDocs=[], cursor=Math.floor(Number(sinceMs)||0), pages=0;
+  while(pages<10){
+    pages++;
+    var body={
+      structuredQuery:{
+        from:[{collectionId:'records'}],
+        where:{
+          fieldFilter:{
+            field:{fieldPath:'updatedAt'},
+            op:'GREATER_THAN',
+            value:{integerValue:String(cursor)}
+          }
+        },
+        orderBy:[{field:{fieldPath:'updatedAt'},direction:'ASCENDING'}],
+        limit:300
+      }
+    };
+    var res=await fetch(fbQueryUrl(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!res.ok){
+      var et='';
+      try{var ej=await res.json(); et=(ej.error&&ej.error.message)||res.statusText;}catch(e){et=res.statusText;}
+      throw deskMakeErr(et||('HTTP '+res.status),res.status);
+    }
+    var rows=await res.json();
+    var batch=[];
+    if(Array.isArray(rows)){
+      rows.forEach(function(row){if(row&&row.document) batch.push(row.document);});
+    }
+    if(batch.length) allDocs=allDocs.concat(batch);
+    if(batch.length<300) break;
+    var maxBatchUpd=cursor;
+    batch.forEach(function(doc){
+      var u=Number((doc&&doc.fields&&doc.fields.updatedAt&&doc.fields.updatedAt.integerValue)||0);
+      if(u>maxBatchUpd) maxBatchUpd=u;
+    });
+    if(maxBatchUpd<=cursor) return deskFetchFullDocs();
+    cursor=maxBatchUpd;
+  }
+  return allDocs;
+}
+function mergeDeskDeltaDocs(docs){
+  var changed=false;
+  var regMap={}, repMap={};
+  (state.registered||[]).forEach(function(r,i){regMap[String(r.id)]=i;});
+  (state.savedReports||[]).forEach(function(r,i){repMap[String(r.id)]=i;});
+  docs.forEach(function(doc){
+    var f=(doc&&doc.fields)||{};
+    var rawId=f.id&&f.id.stringValue;
+    var id=rawId?rawId.replace(/^(?:reg_|rep_)/,''):'';
+    var kind=f.kind&&f.kind.stringValue;
+    var rUpd=Number((f.updatedAt&&f.updatedAt.integerValue)||0);
+    var rDel=Number((f.deletedAt&&f.deletedAt.integerValue)||0);
+    var rawP=(f.payload&&f.payload.stringValue)||'';
+    if(!id||!kind) return;
+    if(kind==='reg'){
+      var ri=regMap[id];
+      var locR=(ri!==undefined)?state.registered[ri]:null;
+      if(rDel>0){
+        if(locR&&rDel>=(locR.updatedAt||0)){state.registered.splice(ri,1);changed=true;regMap={};state.registered.forEach(function(x,idx){regMap[String(x.id)]=idx;});}
+      }else if(rawP){
+        try{
+          var o1=JSON.parse(rawP); o1.syncStatus='synced';
+          if(!locR){state.registered.push(o1);regMap[id]=state.registered.length-1;changed=true;}
+          else if(rUpd>=(locR.updatedAt||0)){state.registered[ri]=o1;changed=true;}
+        }catch(e){}
+      }
+    }else if(kind==='rep'){
+      var si=repMap[id];
+      var locS=(si!==undefined)?state.savedReports[si]:null;
+      if(rDel>0){
+        if(locS&&rDel>=(locS.updatedAt||0)){state.savedReports.splice(si,1);changed=true;repMap={};state.savedReports.forEach(function(x,idx){repMap[String(x.id)]=idx;});}
+      }else if(rawP){
+        try{
+          var o2=JSON.parse(rawP); o2.syncStatus='synced';
+          if(!locS){state.savedReports.push(o2);repMap[id]=state.savedReports.length-1;changed=true;}
+          else if(rUpd>=(locS.updatedAt||0)){state.savedReports[si]=o2;changed=true;}
+        }catch(e){}
+      }
+    }
+  });
+  if(changed){
+    state.registered.sort(function(a,b){return (b.regAt||0)-(a.regAt||0);});
+    state.savedReports.sort(function(a,b){return (b.savedAt||0)-(a.savedAt||0);});
+  }
+  return changed;
 }
 
 function setSyncStatus(mode,txt){
@@ -2813,7 +2929,7 @@ function setSyncStatus(mode,txt){
   if(pill) pill.textContent=txt;
 }
 function saveDeskCache(){
-  try{localStorage.setItem(DESK_CACHE_KEY,JSON.stringify({registered:state.registered,savedReports:state.savedReports}));}catch(e){}
+  try{localStorage.setItem(DESK_CACHE_KEY,JSON.stringify({registered:state.registered,savedReports:state.savedReports,lastRemoteUpd:Number(state.lastRemoteUpd)||0}));}catch(e){}
 }
 function loadDeskCache(){
   try{
@@ -2822,61 +2938,99 @@ function loadDeskCache(){
       var obj=JSON.parse(raw);
       if(obj&&Array.isArray(obj.registered)) state.registered=obj.registered;
       if(obj&&Array.isArray(obj.savedReports)) state.savedReports=obj.savedReports;
+      if(obj&&obj.lastRemoteUpd&&(state.registered.length||state.savedReports.length)){
+        state.lastRemoteUpd=Number(obj.lastRemoteUpd)||0;
+      }else{
+        state.lastRemoteUpd=0;
+      }
     }
   }catch(e){}
 }
 
-var deskSyncBusy=false;
+var deskSyncBusy=false, deskLastPullAt=0, deskBackoffUntil=0;
+var DESK_PULL_COOLDOWN_MS=15000;
+var DESK_QUOTA_BACKOFF_MS=5*60*1000;
+var DESK_ERR_BACKOFF_MS=30000;
+
 async function syncDeskData(manual){
   if(!navigator.onLine){
     setSyncStatus('err','Offline (Cached)');
     if(manual) showToast('Offline — showing cached cases');
     return;
   }
+  var now=Date.now();
+  if(manual){
+    deskBackoffUntil=0;
+  }else{
+    if(now<deskBackoffUntil) return;
+    if((now-deskLastPullAt)<DESK_PULL_COOLDOWN_MS) return;
+  }
   if(deskSyncBusy) return;
   deskSyncBusy=true;
   setSyncStatus('busy','Syncing...');
   try{
-    var allDocs=[], pageToken='';
-    do{
-      var qUrl=fbBaseUrl()+(FB_CFG.apiKey?('?key='+encodeURIComponent(FB_CFG.apiKey)+'&pageSize=300'):'?pageSize=300')+(pageToken?('&pageToken='+encodeURIComponent(pageToken)):'');
-      var res=await fetch(qUrl);
-      if(!res.ok){
-        var et='';
-        try{var ej=await res.json(); et=(ej.error&&ej.error.message)||res.statusText;}catch(e){et=res.statusText;}
-        throw new Error(et||('HTTP '+res.status));
+    var prevUpd=Number(state.lastRemoteUpd)||0;
+    var usedDelta=false, allDocs=[];
+    if(prevUpd>0){
+      usedDelta=true;
+      try{
+        allDocs=await deskFetchDeltaDocs(prevUpd);
+      }catch(qErr){
+        if(qErr&&qErr.isQuota) throw qErr;
+        usedDelta=false;
+        allDocs=await deskFetchFullDocs();
       }
-      var data=await res.json();
-      if(Array.isArray(data.documents)) allDocs=allDocs.concat(data.documents);
-      pageToken=data.nextPageToken||'';
-    }while(pageToken);
+    }else{
+      allDocs=await deskFetchFullDocs();
+    }
 
-    var regs=[], reps=[];
+    var maxUpd=prevUpd;
     allDocs.forEach(function(doc){
-      var f=(doc&&doc.fields)||{};
-      var kind=f.kind&&f.kind.stringValue;
-      var rDel=Number((f.deletedAt&&f.deletedAt.integerValue)||0);
-      var rawP=(f.payload&&f.payload.stringValue)||'';
-      if(rDel>0||!rawP) return;
-      if(kind==='reg'){
-        try{var o1=JSON.parse(rawP); o1.syncStatus='synced'; regs.push(o1);}catch(e){}
-      }else if(kind==='rep'){
-        try{var o2=JSON.parse(rawP); o2.syncStatus='synced'; reps.push(o2);}catch(e){}
-      }
+      var u=Number((doc&&doc.fields&&doc.fields.updatedAt&&doc.fields.updatedAt.integerValue)||0);
+      if(u>maxUpd) maxUpd=u;
     });
-    regs.sort(function(a,b){return (b.regAt||0)-(a.regAt||0);});
-    reps.sort(function(a,b){return (b.savedAt||0)-(a.savedAt||0);});
-    state.registered=regs;
-    state.savedReports=reps;
-    saveDeskCache();
-    refreshBranchOptions();
-    renderDeskList();
+
+    if(usedDelta){
+      var changed=mergeDeskDeltaDocs(allDocs);
+      if(maxUpd>0) state.lastRemoteUpd=maxUpd;
+      if(changed||maxUpd!==prevUpd){
+        saveDeskCache();
+        if(changed){refreshBranchOptions(); renderDeskList();}
+      }
+    }else{
+      var regs=[], reps=[];
+      allDocs.forEach(function(doc){
+        var f=(doc&&doc.fields)||{};
+        var kind=f.kind&&f.kind.stringValue;
+        var rDel=Number((f.deletedAt&&f.deletedAt.integerValue)||0);
+        var rawP=(f.payload&&f.payload.stringValue)||'';
+        if(rDel>0||!rawP) return;
+        if(kind==='reg'){
+          try{var o1=JSON.parse(rawP); o1.syncStatus='synced'; regs.push(o1);}catch(e){}
+        }else if(kind==='rep'){
+          try{var o2=JSON.parse(rawP); o2.syncStatus='synced'; reps.push(o2);}catch(e){}
+        }
+      });
+      regs.sort(function(a,b){return (b.regAt||0)-(a.regAt||0);});
+      reps.sort(function(a,b){return (b.savedAt||0)-(a.savedAt||0);});
+      state.registered=regs;
+      state.savedReports=reps;
+      if(maxUpd>0) state.lastRemoteUpd=maxUpd;
+      saveDeskCache();
+      refreshBranchOptions();
+      renderDeskList();
+    }
+    deskLastPullAt=Date.now();
+    deskBackoffUntil=0;
     var total=buildUnifiedItems().length;
     setSyncStatus('ok','Cloud • '+total);
-    if(manual) showToast('Synced '+total+' case(s) from Cloud');
+    if(manual) showToast(usedDelta?('Synced '+allDocs.length+' update(s) • '+total+' case(s)'):('Synced '+total+' case(s) from Cloud'));
   }catch(err){
-    setSyncStatus('err','Sync Error');
-    if(manual) showToast('Sync Error: '+(err&&err.message?err.message:'Failed'));
+    var msg=(err&&err.message)?err.message:'Failed';
+    var isQ=(err&&err.isQuota)||isDeskQuotaError(0,msg);
+    deskBackoffUntil=Date.now()+(isQ?DESK_QUOTA_BACKOFF_MS:DESK_ERR_BACKOFF_MS);
+    setSyncStatus('err',isQ?'Quota Limit':'Sync Error');
+    if(manual) showToast('Sync Error: '+msg);
   }finally{
     deskSyncBusy=false;
   }
@@ -3111,7 +3265,7 @@ $('epSave').addEventListener('click',async function(){
   if(!newName){showToast('Please enter patient name'); $('epName').focus(); return;}
   if(!newNum){showToast('Please enter patient age'); $('epAgeNum').focus(); return;}
   var newAge=formatAge(newNum,newUnit);
-  var ts=Date.now();
+  var ts=Math.max(Date.now(),(Number(state.lastRemoteUpd)||0)+1);
   /* Strictly modify ONLY patient name & age — never touch clinical results or status */
   if(it.rep){
     it.rep.name=newName; it.rep.age=newAge; it.rep.ageNum=newNum; it.rep.ageUnit=newUnit; it.rep.updatedAt=ts;
@@ -3177,8 +3331,11 @@ refreshBranchOptions();
 renderDeskList();
 syncDeskData(false);
 setInterval(function(){if(!document.body.classList.contains('preview')) renderDeskList();},30000);
-setInterval(function(){if(navigator.onLine&&!document.body.classList.contains('preview')) syncDeskData(false);},60000);
-window.addEventListener('online',function(){syncDeskData(false);});
+setInterval(function(){if(document.visibilityState==='visible'&&navigator.onLine&&!document.body.classList.contains('preview')) syncDeskData(false);},60000);
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='visible'&&navigator.onLine&&!document.body.classList.contains('preview')) syncDeskData(false);
+});
+window.addEventListener('online',function(){deskBackoffUntil=0; syncDeskData(false);});
 })();
 </script>
 </body>
