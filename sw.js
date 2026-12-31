@@ -1,4 +1,4 @@
-const CACHE_NAME = 'citylab-shell-v2';
+const CACHE_NAME = 'citylab-shell-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -44,6 +44,12 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((hit) => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)))
+      .catch(() => caches.match(req).then((hit) => {
+        if (hit) return hit;
+        if (req.mode === 'navigate') {
+          return caches.match(/desk\.html$/i.test(url.pathname) ? './desk.html' : './index.html');
+        }
+        return undefined;
+      }))
   );
 });

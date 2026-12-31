@@ -1378,6 +1378,289 @@
     .bc-track{gap:5px}
   }
 
+
+  /* =====================================================================
+     CityLab Design System v3 — clean clinical UI (navy + teal), SVG icons,
+     consistent radii/shadows, and a screen-only Dark Mode (body.dark).
+     Appended last so it refines the legacy rules without touching print.
+     ===================================================================== */
+  :root{
+    --navy:#0B2545;--navy-dark:#071A33;--navy-light:#1D4E89;
+    --teal:#0F766E;--teal-bright:#0D9488;--teal-soft:#CCFBF1;
+    --amber:#D97706;--red:#B91C1C;
+    --bg:#F3F6FA;--surface:#FFFFFF;--surface-2:#F7F9FC;--surface-3:#EEF2F7;
+    --line:#E2E8F0;--line-strong:#CBD5E1;
+    --ink:#0F1B2D;--ink-2:#334155;--muted:#5B6B80;
+    --radius:14px;--radius-sm:10px;
+    --shadow:0 1px 2px rgba(15,27,45,.05),0 2px 8px rgba(15,27,45,.04);
+    --shadow-lg:0 10px 30px -8px rgba(15,27,45,.18),0 2px 6px rgba(15,27,45,.06);
+    --ring:0 0 0 3px rgba(13,148,136,.22);
+    --brand-grad:linear-gradient(135deg,#0B2545 0%,#0E5E6F 55%,#0D9488 100%);
+    --ok:#059669;--ok-bg:#ECFDF5;--warn:#D97706;--warn-bg:#FFFBEB;--bad:#DC2626;--bad-bg:#FEF2F2;
+    --pur:#7C3AED;--pur-bg:#F5F3FF;--rose:#E11D48;--rose-bg:#FFF1F2;
+    color-scheme:light;
+  }
+  body{font-family:"Inter","Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans Arabic",Tahoma,Arial,sans-serif;letter-spacing:-.005em;background:var(--bg)}
+  .ico{flex-shrink:0;vertical-align:-2px}
+  ::selection{background:rgba(13,148,136,.22)}
+  *::-webkit-scrollbar{width:10px;height:10px}
+  *::-webkit-scrollbar-thumb{background:rgba(100,116,139,.35);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+  *::-webkit-scrollbar-thumb:hover{background-color:rgba(100,116,139,.55)}
+  :focus-visible{outline:2px solid var(--teal-bright);outline-offset:2px}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{background:linear-gradient(180deg,#071A33 0%,#0B2545 60%,#0C2F4A 100%)!important;border-right:0;box-shadow:inset -1px 0 0 rgba(255,255,255,.06)}
+  .side-brand{padding:18px 16px 16px;border-bottom-color:rgba(255,255,255,.08)}
+  .brand-icon{background:var(--brand-grad);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(13,148,136,.35)}
+  .side-brand h1{font-size:17.5px;letter-spacing:-.3px}
+  .side-brand h1 span{color:#5EEAD4}
+  .brand-dev-pill{background:rgba(94,234,212,.12);border-color:rgba(94,234,212,.3);color:#CCFBF1}
+  .side-sec-lbl{color:#7C8BA1;font-size:10px;letter-spacing:.9px}
+  .nav-tab{color:#C3CEDC;border-radius:10px;padding:10px 12px;font-weight:600;position:relative}
+  .nav-tab:hover{background:rgba(255,255,255,.06);color:#fff}
+  .nav-tab.active{background:rgba(45,212,191,.14)!important;color:#fff;box-shadow:inset 0 0 0 1px rgba(94,234,212,.28)}
+  .nav-tab.active::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#2DD4BF}
+  .nav-tab.active svg{color:#5EEAD4}
+  .tab-badge{background:rgba(255,255,255,.10);font-variant-numeric:tabular-nums}
+  .nav-tab.active .tab-badge{background:#0D9488}
+  .tab-badge.alert{background:#EF4444}
+
+  /* ---------- Top bar ---------- */
+  .topbar{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);box-shadow:none;padding:10px 22px}
+  .cmd-trigger{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;color:var(--muted);min-width:240px;justify-content:flex-start}
+  .cmd-trigger .kbd-chip{margin-left:auto}
+  .cmd-trigger:hover{border-color:var(--teal-bright);color:var(--ink);background:var(--surface)}
+  .kbd-chip{background:var(--surface);border-color:var(--line)}
+  .top-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink-2);border-radius:10px;padding:7px 12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+  .top-btn:hover{border-color:var(--teal-bright);color:var(--teal);background:#F0FDFA}
+  .clock-pill{background:var(--surface-2);border-color:var(--line);color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .theme-toggle{width:36px;height:34px;padding:0!important;justify-content:center}
+  .theme-toggle .moon{display:none}
+  body.dark .theme-toggle .sun{display:none}
+  body.dark .theme-toggle .moon{display:inline}
+
+  /* ---------- Page header ---------- */
+  .page-hdr h2{font-size:21px;letter-spacing:-.4px;color:var(--ink)}
+  .page-hdr .ph-sub{font-size:13px}
+
+  /* ---------- Cards / KPI ---------- */
+  .card{border-radius:var(--radius);border-color:var(--line);box-shadow:var(--shadow)}
+  .card-head{border-bottom-color:var(--line)}
+  .card-title{color:var(--ink);letter-spacing:-.2px}
+  .kpi{background:var(--surface)!important;border:1px solid var(--line);border-top:0;border-radius:var(--radius);position:relative;overflow:hidden;padding:16px 18px}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2563EB}
+  .kpi.warn::before{background:#F59E0B}.kpi.danger::before{background:#EF4444}.kpi.ok::before{background:#10B981}
+  .kpi-label{font-size:11px;letter-spacing:.6px;color:var(--muted)}
+  .kpi-val{font-size:28px;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+  .kpi-ico{width:42px;height:42px;border-radius:12px}
+  .kpi:hover{box-shadow:var(--shadow-lg)}
+
+  /* ---------- Forms ---------- */
+  input[type=text],input[type=number],input[type=datetime-local],input[type=date],input[type=tel],input[type=search],select,textarea{border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink)}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal-bright)!important;box-shadow:var(--ring)!important}
+  label.f{color:var(--ink-2)}
+
+  /* ---------- Buttons ---------- */
+  button{border-radius:10px;font-weight:600;letter-spacing:-.005em}
+  button:not(.nav-tab):not(.bc-node):not(.incu-chip):not(.pill):not(.top-btn):not(.th-btn):hover{filter:none}
+  button.go{background:var(--teal-bright);box-shadow:0 1px 2px rgba(13,148,136,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+  button.go:hover{background:var(--teal)}
+  button.sec{background:var(--surface-3);color:var(--ink-2);border:1px solid var(--line)}
+  button.sec:hover{background:#E2E8F0;color:var(--ink)}
+  button.mini{border-radius:8px;padding:6px 11px;font-size:12px}
+  button.mini.icon-only{padding:5px 7px}
+  .mini.amber-go{background:#D97706;color:#fff;border:1px solid #B45309}
+  .mini.amber-go:hover{background:#B45309}
+
+  /* ---------- Search / Pills ---------- */
+  .search-bar{border-radius:var(--radius)}
+  .pill{border-radius:999px;font-weight:700}
+  .pill.active{box-shadow:0 2px 6px rgba(15,27,45,.15)}
+
+  /* ---------- Case list ---------- */
+  .reg-item{border-radius:var(--radius);border:1px solid var(--line);border-left:4px solid var(--navy-light);transition:box-shadow .15s,border-color .15s,transform .15s}
+  .reg-item:hover{box-shadow:var(--shadow-lg)}
+  .reg-patient{color:var(--ink);letter-spacing:-.2px}
+  .reg-item.flash-hl{animation:flashHl 1.6s ease}
+  @keyframes flashHl{0%,40%{box-shadow:0 0 0 4px rgba(13,148,136,.45)}100%{box-shadow:var(--shadow)}}
+  .plate-badge{border-radius:7px!important;font-variant-numeric:tabular-nums}
+
+  /* ---------- Blood culture subculture tracker ---------- */
+  .bc-box{background:linear-gradient(180deg,#FFF7F7 0%,#FFFFFF 100%);border:1px solid #FBD5D5;border-radius:14px;padding:12px 12px 10px}
+  .bc-box-hdr{margin-bottom:10px;color:#9F1239;font-size:12px}
+  .bc-hdr-ttl{display:inline-flex;align-items:center;gap:7px;font-weight:800;letter-spacing:-.1px}
+  .bc-hdr-ico{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:#E11D48;color:#fff;box-shadow:0 3px 8px rgba(225,29,72,.3)}
+  .bc-hdr-sub{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--muted)}
+  .bc-hdr-sub b{color:var(--ink)}
+  .bc-track{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;gap:0;align-items:center}
+  .bc-link{height:2px;background:repeating-linear-gradient(90deg,#FDA4AF 0 4px,transparent 4px 8px);margin:0 2px}
+  .bc-node{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 6px 9px;gap:2px;min-width:0}
+  .bc-node:hover{border-color:#FB7185;transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+  .bc-circle{width:34px;height:34px;font-size:14px;border-width:2px;margin-bottom:4px;background:var(--surface-2)}
+  .bc-circle b{font-weight:800}
+  .bc-title{font-size:11.5px;color:var(--ink)}
+  .bc-date{display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--muted)}
+  .bc-plate-chip{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:10.5px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:2px 8px;border-radius:7px;background:#0B2545;color:#fff;letter-spacing:.2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bc-plate-chip.ghost{background:transparent;color:#94A3B8;border:1px dashed #CBD5E1}
+  .bc-status{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:3px 8px;margin-top:5px}
+  .bc-node.due{animation:bcDue 1.8s ease-in-out infinite}
+  @keyframes bcDue{0%,100%{box-shadow:0 0 0 2px rgba(220,38,38,.15)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.12)}}
+  .bc-sub-pop{background:var(--surface);border:1px solid #FBCFE8;border-radius:12px;padding:11px 12px;box-shadow:var(--shadow-lg)}
+  .bc-sub-pop-hdr{color:#9F1239;font-size:12.5px}
+  .bc-plate-field{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:8px;font-size:11.5px;font-weight:700;color:var(--ink-2)}
+  .bc-plate-field input{flex:1;min-width:110px;padding:6px 9px!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
+  .bc-pop-acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .bc-pop-foot{display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .bc-prelim-strip,.bc-pos-strip{border-radius:10px;padding:8px 11px;font-size:12px}
+  .bc-prelim-strip>span,.bc-pos-strip>span{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+  @media(max-width:560px){
+    .bc-track{grid-template-columns:1fr;gap:6px}
+    .bc-link{display:none}
+    .bc-node{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left;gap:4px 8px;padding:8px 10px}
+    .bc-circle{margin:0;width:30px;height:30px}
+    .bc-title{flex:1}
+  }
+
+  /* ---------- Modals / toast ---------- */
+  .modal-backdrop{background:rgba(7,26,51,.55)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .modal{border-radius:18px!important;box-shadow:0 24px 60px -12px rgba(7,26,51,.45)!important;border:1px solid var(--line)}
+  .toast{border-radius:12px!important;box-shadow:var(--shadow-lg)!important}
+
+  /* =====================================================================
+     Dark Mode (screen only — printed reports always stay light)
+     ===================================================================== */
+  @media screen{
+    body.dark{
+      --bg:#0A1220;--surface:#111C2E;--surface-2:#0E1828;--surface-3:#1A2740;
+      --line:#22324B;--line-strong:#2E4363;
+      --ink:#E6EDF7;--ink-2:#C2CEDE;--muted:#8A9BB4;
+      --navy:#2F6BC0;--navy-dark:#2559A3;--navy-light:#60A5FA;
+      --blue-bg:#12233D;--blue-border:#1E3A5F;--green-bg:#0F2A24;--green-border:#134E4A;
+      --amber-bg:#2A2110;--amber-border:#5C4313;--red-bg:#2A1418;--red-border:#5F1F28;
+      --shadow:0 1px 2px rgba(0,0,0,.35);
+      --shadow-lg:0 12px 32px -10px rgba(0,0,0,.6);
+      color-scheme:dark;
+      background:var(--bg);color:var(--ink);
+    }
+    body.dark .topbar{background:rgba(13,22,38,.85)}
+    body.dark .top-btn:hover{background:#0F2A2A;color:#5EEAD4}
+    body.dark button.danger-btn{background:#3A1A20;color:#FCA5A5}
+    body.dark button.ok-btn{background:#0F2A24;color:#6EE7B7}
+    body.dark button.info-btn{background:#12233D;color:#93C5FD}
+    body.dark button.go{background:#0D9488}
+    body.dark button.sec,body.dark .pill,body.dark .search-clear{background:var(--surface-3);color:var(--ink-2);border-color:var(--line)}
+    body.dark .pill.active{background:#0D9488;color:#fff;border-color:#0D9488}
+    body.dark .top-btn,body.dark .cmd-trigger{background:var(--surface);color:var(--ink-2)}
+    body.dark .bc-node{background:var(--surface)}
+    body.dark .nav-tab.active{background:rgba(45,212,191,.14)!important}
+    body.dark .reg-item,body.dark .saved-item,body.dark .card,body.dark .kpi,body.dark .search-bar,body.dark .modal,body.dark .ho-card,body.dark .sop-card{background:var(--surface)!important;color:var(--ink);border-color:var(--line)}
+    body.dark .reg-item.due-soon{background:#1C1A12!important}
+    body.dark .reg-item.overdue{background:#1F1316!important}
+    body.dark .bc-box{background:linear-gradient(180deg,#1F1219 0%,var(--surface) 100%);border-color:#4C1D2B}
+    body.dark .bc-sub-pop{background:var(--surface-2);border-color:#4C1D2B}
+    body.dark .bc-node.active{background:#12233D}
+    body.dark .bc-node.due{background:#2A1418}
+    body.dark .bc-node.plated{background:#2A2110}
+    body.dark .bc-node.ng{background:#0F2A24}
+    body.dark .bc-node.pos{background:#221A3D}
+    body.dark .bc-title,body.dark .reg-patient,body.dark .card-title,body.dark .page-hdr h2{color:var(--ink)}
+    body.dark .bc-prelim-strip{background:#0F2A24;border-color:#134E4A;color:#99F6E4}
+    body.dark .bc-pos-strip{background:#221A3D;border-color:#3B2A6B;color:#DDD6FE}
+    body.dark table th{background:#16243A!important;color:var(--ink)!important}
+    body.dark table td{border-color:var(--line)!important;color:var(--ink-2)}
+    body.dark hr{border-color:var(--line)}
+    /* Catch-all for legacy inline light colours */
+    body.dark [style*="background:#fff"],body.dark [style*="background:#FFF;"],body.dark [style*="background:#FFFFFF"],body.dark [style*="background:#F8FAFC"],body.dark [style*="background:#F1F5F9"],body.dark [style*="background: #fff"]{background:var(--surface-2)!important}
+    body.dark [style*="color:#0F172A"],body.dark [style*="color:#1E293B"],body.dark [style*="color:#334155"],body.dark [style*="color:#0B1F3A"],body.dark [style*="color:var(--navy)"]{color:var(--ink)!important}
+    body.dark [style*="color:#475569"],body.dark [style*="color:#64748B"]{color:var(--muted)!important}
+    body.dark [style*="border:1px solid #E2E8F0"],body.dark [style*="border:1px solid #CBD5E1"]{border-color:var(--line)!important}
+    body.dark .spec-other,body.dark .acc-badge,body.dark .branch-badge{filter:brightness(.92)}
+    body.dark .empty-state{color:var(--muted)}
+    body.dark .empty-state strong{color:var(--ink)}
+    body.dark .case-pipe{background:var(--surface-2)!important;border-color:var(--line)!important}
+    body.dark .cp-dot{background:var(--surface-3);border-color:var(--line-strong);color:var(--muted)}
+    body.dark .cp-lbl{color:var(--ink-2)}
+    body.dark .cp-sub{color:var(--muted)}
+    body.dark .cp-line{background:var(--line-strong)}
+    body.dark .bc-status{background:var(--surface-3);color:#CBD5E1}
+    body.dark .bc-plate-chip{background:#1E3A5F;color:#E0F2FE;border:1px solid #2563EB}
+    body.dark .spec-blood{background:#3B151E;color:#FDA4AF;border-color:#881337}
+    body.dark .spec-urine{background:#33240D;color:#FCD34D;border-color:#78350F}
+    body.dark .spec-wound{background:#381E0E;color:#FDBA74;border-color:#7C2D12}
+    body.dark .spec-sputum{background:#0D2E38;color:#67E8F9;border-color:#155E75}
+    body.dark .spec-stool{background:#30290C;color:#FDE047;border-color:#713F12}
+    body.dark .spec-csf{background:#271A47;color:#C4B5FD;border-color:#5B21B6}
+    body.dark .spec-swab{background:#0D2F2C;color:#5EEAD4;border-color:#115E59}
+    body.dark .spec-other{background:var(--surface-3);color:#CBD5E1;border-color:var(--line-strong)}
+    body.dark .kbd-chip{background:var(--surface-3);color:var(--muted);border-color:var(--line)}
+    body.dark .lab-report,body.dark .report-page,body.dark #reports{color-scheme:light}
+  }
+
+
+  /* ---------- Desk-Specific Modern Clinical Refinements & Dark Mode ---------- */
+  .desk-shell{max-width:1040px;margin:0 auto;padding:16px 16px 56px}
+  .desk-hdr{background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:18px;padding:16px 18px 13px;margin-bottom:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .desk-hdr::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--brand-grad)}
+  .desk-title{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.35px}
+  .desk-role{color:var(--teal-bright);letter-spacing:.6px;font-size:10.5px}
+  .desk-credit-bar{background:var(--surface-2);border-color:var(--line);color:var(--muted);border-radius:11px;padding:7px 12px}
+  .desk-credit-bar b{color:var(--ink)}
+  .desk-credit-bar a{display:inline-flex;align-items:center;gap:5px;color:var(--teal)}
+  .desk-install-btn{background:var(--brand-grad);border:0;box-shadow:0 4px 12px rgba(13,148,136,.28);border-radius:10px;padding:8px 13px}
+  .desk-cloud-btn{border-radius:10px;padding:5px 12px 5px 6px}
+  .desk-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:13px}
+  @media(max-width:720px){.desk-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .desk-kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;overflow:hidden;cursor:pointer;transition:transform .14s,box-shadow .14s}
+  .desk-kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .desk-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2563EB}
+  .desk-kpi.k-ready::before{background:#10B981}
+  .desk-kpi.k-prog::before{background:#F59E0B}
+  .desk-kpi.k-today::before{background:#0D9488}
+  .desk-kpi-lbl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .desk-kpi-val{font-size:24px;font-weight:800;color:var(--ink);line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums}
+  .desk-kpi.k-ready .desk-kpi-val{color:#059669}
+  .desk-kpi.k-prog .desk-kpi-val{color:#D97706}
+  .desk-kpi.k-today .desk-kpi-val{color:#0D9488}
+  .desk-kpi-ico{width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:#EFF6FF;color:#2563EB;flex-shrink:0}
+  .desk-kpi.k-ready .desk-kpi-ico{background:#ECFDF5;color:#059669}
+  .desk-kpi.k-prog .desk-kpi-ico{background:#FFFBEB;color:#D97706}
+  .desk-kpi.k-today .desk-kpi-ico{background:#F0FDFA;color:#0D9488}
+  .desk-bar{background:var(--surface);border-color:var(--line);border-radius:16px;padding:13px 15px;box-shadow:var(--shadow)}
+  .desk-search-box input{background:var(--surface-2);border-color:var(--line-strong);color:var(--ink)}
+  .desk-search-box input:focus{background:var(--surface)}
+  .desk-card{background:var(--surface);border-color:var(--line);border-radius:15px;padding:14px 16px;box-shadow:var(--shadow)}
+  .desk-card:hover{box-shadow:var(--shadow-lg)}
+  .desk-pat{color:var(--ink)}
+  .desk-times{background:var(--surface-2);border-color:var(--line);color:var(--muted)}
+  .desk-times b{color:var(--ink)}
+  .desk-acts{border-top-color:var(--line)}
+  .desk-pending-pill{background:var(--surface-2);border-color:var(--line-strong);color:var(--muted)}
+  .desk-readonly-note,.pwa-card{background:var(--surface-2);border-color:var(--line);color:var(--ink-2)}
+  @media screen{
+    body.dark .desk-hdr,body.dark .desk-bar,body.dark .desk-card,body.dark .desk-kpi{background:var(--surface);border-color:var(--line)}
+    body.dark .desk-search-box input,body.dark #deskBranch{background:var(--surface-2)!important;border-color:var(--line-strong)!important;color:var(--ink)!important}
+    body.dark .desk-kpi-ico{background:rgba(37,99,235,.16)}
+    body.dark .desk-kpi.k-ready .desk-kpi-ico{background:rgba(16,185,129,.16)}
+    body.dark .desk-kpi.k-prog .desk-kpi-ico{background:rgba(245,158,11,.16)}
+    body.dark .desk-kpi.k-today .desk-kpi-ico{background:rgba(13,148,136,.16)}
+    body.dark .desk-cloud-btn{background:#0F2A24;border-color:#134E4A;color:#6EE7B7}
+    body.dark .desk-cloud-btn.busy{background:#2A2110;border-color:#5C4313;color:#FCD34D}
+    body.dark .desk-cloud-btn.err{background:#2A1418;border-color:#5F1F28;color:#FCA5A5}
+    body.dark .desk-pickup-box{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+    body.dark .desk-pickup-box.ready{background:#0F2A24;border-color:#134E4A;color:#6EE7B7}
+    body.dark .desk-pickup-box.over{background:#2A1418;border-color:#5F1F28;color:#FCA5A5}
+    body.dark .desk-pickup-box.await{background:#2A2110;border-color:#5C4313;color:#FCD34D}
+    body.dark .desk-pickup-box.ast{background:#221A3D;border-color:#3B2A6B;color:#C4B5FD}
+    body.dark .desk-pickup-box.inc{background:#12233D;border-color:#1E3A5F;color:#93C5FD}
+    body.dark .desk-tbadge.blue{background:#12233D;color:#93C5FD;border-color:#1E3A5F}
+    body.dark .desk-tbadge.amber{background:#2A2110;color:#FCD34D;border-color:#5C4313}
+    body.dark .desk-tbadge.red{background:#2A1418;color:#FCA5A5;border-color:#5F1F28}
+    body.dark .desk-tbadge.green{background:#0F2A24;color:#6EE7B7;border-color:#134E4A}
+    body.dark .desk-tbadge.purple{background:#221A3D;color:#C4B5FD;border-color:#3B2A6B}
+    body.dark .desk-tbadge.teal{background:#0F2A24;color:#5EEAD4;border-color:#134E4A}
+    body.dark .desk-install-btn.installed{background:#0F2A24;color:#6EE7B7;border-color:#134E4A}
+  }
+
 </style>
 </head>
 <body>
@@ -1400,6 +1683,7 @@
         </div>
       </div>
       <div class="desk-hdr-acts">
+        <button type="button" class="top-btn theme-toggle" id="btnDeskDarkToggle" title="Toggle Dark / Light Mode" aria-label="Toggle Dark Mode"><svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
         <button type="button" class="desk-install-btn" id="btnDeskInstall" title="Install Micro Desk as App Icon (Mobile / PC)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span id="deskInstallTxt">Install App</span>
@@ -1414,9 +1698,16 @@
     </div>
     <div class="desk-credit-bar">
       <span>Designed &amp; Developed by <b>Dr. Ahmed Saleh</b></span>
-      <a href="tel:01150045554">&#128222; 01150045554</a>
+      <a href="tel:01150045554"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 01150045554</a>
     </div>
   </header>
+
+  <section class="desk-kpis" id="deskKpis" aria-label="Reception summary">
+    <div class="desk-kpi" data-dkpi="all"><div><div class="desk-kpi-lbl">Total Cases</div><div class="desk-kpi-val" id="dKpiAll">0</div></div><span class="desk-kpi-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></span></div>
+    <div class="desk-kpi k-ready" data-dkpi="ready"><div><div class="desk-kpi-lbl">Ready Reports</div><div class="desk-kpi-val" id="dKpiReady">0</div></div><span class="desk-kpi-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg></span></div>
+    <div class="desk-kpi k-prog" data-dkpi="inprog"><div><div class="desk-kpi-lbl">In Progress</div><div class="desk-kpi-val" id="dKpiProg">0</div></div><span class="desk-kpi-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span></div>
+    <div class="desk-kpi k-today" data-dkpi="today"><div><div class="desk-kpi-lbl">Today</div><div class="desk-kpi-val" id="dKpiToday">0</div></div><span class="desk-kpi-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></span></div>
+  </section>
 
   <section class="desk-bar">
     <div class="desk-search-row">
@@ -1454,8 +1745,8 @@
       <span id="barmsg" style="font-size:13px;font-weight:700;color:#fff">1 Report</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" id="btnPrint" class="go">&#128424; Print / Save PDF</button>
-      <button type="button" id="btnDownloadImg" style="background:#0891B2">&#128444; Download PNG Image (WhatsApp)</button>
+      <button type="button" id="btnPrint" class="go"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / Save PDF</button>
+      <button type="button" id="btnDownloadImg" style="background:#0891B2"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Download PNG Image (WhatsApp)</button>
     </div>
   </div>
   <div id="pages"></div>
@@ -2915,45 +3206,71 @@ function getBcSubState(reg,stepKey){
   if(bm[stepKey]||(leg&&bm[leg])) return {state:'plated',platedAt:(reg&&reg.culturedAt)||Date.now()};
   return {state:'',platedAt:null,resultAt:null};
 }
+function deskIco(name,size,sw){
+  var m={
+    drop:'<path d="M12 2.7s-6 6.6-6 11.3a6 6 0 0 0 12 0c0-4.7-6-11.3-6-11.3z"/>',
+    plate:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.6" stroke-dasharray="2 2.2"/><circle cx="10" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="14" cy="13.6" r="1.3" fill="currentColor" stroke="none"/>',
+    bottle:'<path d="M9 2h6"/><path d="M10 2v3.2L7.4 8.4A3 3 0 0 0 7 9.9V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9.9a3 3 0 0 0-.4-1.5L14 5.2V2"/><path d="M7 13h10"/>',
+    check:'<polyline points="20 6 9 17 4 12"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+    alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    bug:'<circle cx="12" cy="12" r="4.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+    cal:'<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>'
+  };
+  return '<svg class="ico" width="'+(size||14)+'" height="'+(size||14)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(m[name]||'')+'</svg>';
+}
+/* Manual blood culture: schedule anchored to bottle RECEIPT time (Sub 1 = receipt + 48h). */
+function deskBcAnchor(reg){
+  return Number(reg&&reg.receivedAt)||Number(reg&&reg.culturedAt)||0;
+}
+function deskBcSubPlate(reg,stepKey,num){
+  var s=(reg&&reg.bloodSubs&&reg.bloodSubs[stepKey])||null;
+  if(s&&s.plateNo) return String(s.plateNo);
+  var ref=String((reg&&reg.plateNo)||(reg&&reg.accession)||'').trim();
+  return (ref?ref+'-':'')+'S'+num;
+}
 function deskBloodSubHTML(reg,rep,now){
   if(!reg||!isBloodItem(reg)) return '';
-  if(!reg.cultured||!reg.culturedAt){
-    return '<div class="bc-box"><div class="bc-box-hdr"><span>&#129656; Blood Culture Subcultures (48h &bull; Day 5 &bull; Day 7)</span><span style="font-size:10.5px;color:#64748B">Waiting for Lab to start incubation</span></div></div>';
+  var anchor=deskBcAnchor(reg);
+  var hdrL='<span class="bc-hdr-ttl"><span class="bc-hdr-ico">'+deskIco('drop',13)+'</span>Blood Culture Subcultures</span>';
+  if(!anchor){
+    return '<div class="bc-box"><div class="bc-box-hdr">'+hdrL+'<span class="bc-hdr-sub">Waiting for the lab to receive the bottle</span></div></div>';
   }
-  var elapsedH=(now-reg.culturedAt)/3600000;
+  var elapsedH=(now-anchor)/3600000;
   var dayNum=Math.min(7,Math.max(1,Math.floor(elapsedH/24)+1));
   var todayStr=localDateKey(now);
   var anyPos=false, lastNg=0;
   var nodes=BC_SUB_STEPS.map(function(st,idx){
     var num=idx+1;
     var sub=getBcSubState(reg,st.k);
-    var dueAt=reg.culturedAt+st.h*3600000;
+    var dueAt=anchor+st.h*3600000;
     var dueDateStr=localDateKey(dueAt);
     var isDue=!sub.state&&(elapsedH>=st.h||dueDateStr<=todayStr);
-    var cls='', cir=String(num), stTxt='Scheduled';
+    var cls='', cir='<b>'+num+'</b>', stTxt='Scheduled', stIco='cal';
     if(sub.state==='plated'){
-      cls='plated'; cir='&#10003;';
+      cls='plated'; cir=deskIco('plate',17);
       var pRem=((sub.platedAt||now)+48*3600000)-now;
-      stTxt=pRem>0?('48h Plate ('+fmtElapsed(pRem)+')'):'48h Reading';
+      stTxt=pRem>0?('Reading in '+fmtElapsed(pRem)):'Ready to read'; stIco='clock';
     }else if(sub.state==='ng'){
-      cls='ng'; cir='&#10003;'; stTxt='No Growth'; lastNg=num;
+      cls='ng'; cir=deskIco('check',17,2.6); stTxt='No Growth'; stIco='check'; lastNg=num;
     }else if(sub.state==='pos'){
-      cls='pos'; cir='&#129515;'; stTxt='Growth &rarr; AST'; anyPos=true;
+      cls='pos'; cir=deskIco('bug',17); stTxt='Growth &rarr; AST'; stIco='bug'; anyPos=true;
     }else if(isDue&&!anyPos){
-      cls='due'; stTxt='Due Now';
+      cls='due'; stTxt='Due now'; stIco='alert';
     }else if(lastNg===num-1&&!anyPos){
-      cls='active'; stTxt='In '+fmtElapsed(Math.max(0,dueAt-now));
+      cls='active'; stTxt='In '+fmtElapsed(Math.max(0,dueAt-now)); stIco='clock';
     }
     return '<div class="bc-node '+cls+'">'+
       '<span class="bc-circle">'+cir+'</span>'+
       '<span class="bc-title">'+esc(st.lbl)+'</span>'+
       '<span class="bc-date">'+esc(fmtBcDate(dueAt))+'</span>'+
-      '<span class="bc-status">'+stTxt+'</span>'+
+      (sub.state?'<span class="bc-plate-chip">'+deskIco('plate',10)+' '+esc(deskBcSubPlate(reg,st.k,num))+'</span>':'')+
+      '<span class="bc-status">'+deskIco(stIco,10,2.4)+' '+stTxt+'</span>'+
     '</div>';
-  }).join('');
-  var hdrRight=anyPos?'Growth Detected':(lastNg===3?'All 3 Subcultures Done':('Bottle Incubating (Day '+dayNum+' of 7)'));
+  }).join('<span class="bc-link" aria-hidden="true"></span>');
+  var hdrRight=anyPos?'Growth detected':(lastNg===3?'All 3 subcultures done':('Day '+dayNum+' of 7 &bull; received '+esc(fmtBcDate(anchor))));
   return '<div class="bc-box">'+
-    '<div class="bc-box-hdr"><span>&#129656; Blood Culture Subculture Schedule (Read-Only)</span><span style="font-size:10.5px;color:#0F766E">'+esc(hdrRight)+'</span></div>'+
+    '<div class="bc-box-hdr">'+hdrL+'<span class="bc-hdr-sub">'+hdrRight+'</span></div>'+
     '<div class="bc-track">'+nodes+'</div>'+
   '</div>';
 }
@@ -3497,14 +3814,14 @@ function buildElapsedBadgesHTML(reg,rep,now){
   if(!reg.cultured){
     sensBadge='<span class="desk-tbadge amber">&#9203; '+(isBc?'Awaiting Blood Incubation':'Awaiting Culture')+' &bull; Sensitivity: Not started</span>';
   }else if(isAst){
-    sensBadge='<span class="desk-tbadge purple">&#129515; Sensitivity (AST) Started &mdash; Needs +24h Extra'+(reg.prelimOrg?' ('+esc(shortOrgLabel(reg.prelimOrg))+')':'')+'</span>';
+    sensBadge='<span class="desk-tbadge purple"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.6" stroke-dasharray="2 2.2"/></svg> Sensitivity (AST) Started &mdash; Needs +24h Extra'+(reg.prelimOrg?' ('+esc(shortOrgLabel(reg.prelimOrg))+')':'')+'</span>';
   }else if(isNeg24){
     sensBadge='<span class="desk-tbadge teal">&#9203; 24h No Growth &mdash; Completing Incubation (No extra 24h)</span>';
   }else{
-    sensBadge='<span class="desk-tbadge blue">&#129514; Incubating &mdash; Sensitivity Not Started Yet</span>';
+    sensBadge='<span class="desk-tbadge blue"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6M10 2v13a2 2 0 0 0 4 0V2"/><path d="M10 10h4"/></svg> Incubating &mdash; Sensitivity Not Started Yet</span>';
   }
   if(rep&&rep.isPreliminary){
-    sensBadge+=' <span class="desk-tbadge teal">&#128196; Preliminary Report Available (Sub '+(rep.prelimSub||1)+')</span>';
+    sensBadge+=' <span class="desk-tbadge teal"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Preliminary Report Available (Sub '+(rep.prelimSub||1)+')</span>';
   }
 
   return '<div class="desk-pickup-box '+boxCls+'">'+
@@ -3519,6 +3836,17 @@ function renderDeskList(){
   var all=buildUnifiedItems();
   var list=getFilteredDeskItems();
   $('deskCount').textContent=list.length+' of '+all.length+' case'+(all.length===1?'':'s');
+  (function updateDeskKpis(){
+    var rdy=0, prg=0, tod=0, todayK=localDateKey(now);
+    all.forEach(function(it){
+      if(it.rep&&!it.rep.isPreliminary) rdy++; else prg++;
+      if(localDateKey(it.sortAt)===todayK) tod++;
+    });
+    if($('dKpiAll')) $('dKpiAll').textContent=all.length;
+    if($('dKpiReady')) $('dKpiReady').textContent=rdy;
+    if($('dKpiProg')) $('dKpiProg').textContent=prg;
+    if($('dKpiToday')) $('dKpiToday').textContent=tod;
+  })();
   if(!all.length){
     $('deskList').innerHTML='<div class="empty-state"><strong>No cases or reports found</strong>Cases logged by the lab will appear here automatically.</div>';
     return;
@@ -3573,8 +3901,8 @@ function renderDeskList(){
       '<div class="desk-acts">'+
         '<button type="button" class="mini sec" data-dact="editPat">&#9998; Edit Name / Age</button>'+
         (rep?(
-          '<button type="button" class="mini go" data-dact="pdf">&#128424; Print / PDF</button>'+
-          '<button type="button" class="mini info-btn" data-dact="png">&#128444; Download PNG</button>'
+          '<button type="button" class="mini go" data-dact="pdf"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / PDF</button>'+
+          '<button type="button" class="mini info-btn" data-dact="png"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Download PNG</button>'
         ):(
           '<span class="desk-pending-pill">&#9203; Report Not Ready Yet</span>'
         ))+
@@ -3757,6 +4085,39 @@ if($('btnCloseInstallModal')) $('btnCloseInstallModal').addEventListener('click'
 if($('btnInstallDone')) $('btnInstallDone').addEventListener('click',function(){$('installModalBackdrop').classList.remove('open');});
 if($('installModalBackdrop')) $('installModalBackdrop').addEventListener('click',function(e){if(e.target===$('installModalBackdrop')) $('installModalBackdrop').classList.remove('open');});
 refreshDeskInstallBtn();
+
+/* ---------------- Dark Mode Toggle & KPI Filter Clicks ---------------- */
+(function initDeskEnhancements(){
+  var DARK_KEY='citylab_dark_mode';
+  function applyDark(on){
+    document.body.classList.toggle('dark',!!on);
+    var btn=$('btnDeskDarkToggle');
+    if(btn){
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      btn.title=on?'Switch to Light Mode':'Switch to Dark Mode';
+    }
+  }
+  var saved=null;
+  try{saved=localStorage.getItem(DARK_KEY);}catch(e){}
+  applyDark(saved==='1');
+  if($('btnDeskDarkToggle')){
+    $('btnDeskDarkToggle').addEventListener('click',function(){
+      var next=!document.body.classList.contains('dark');
+      applyDark(next);
+      try{localStorage.setItem(DARK_KEY,next?'1':'0');}catch(e){}
+    });
+  }
+  if($('deskKpis')){
+    $('deskKpis').addEventListener('click',function(e){
+      var k=e.target.closest&&e.target.closest('.desk-kpi[data-dkpi]');
+      if(!k) return;
+      var df=k.dataset.dkpi;
+      var pill=document.querySelector('#deskFilters .pill[data-df="'+df+'"]');
+      if(pill) pill.click();
+    });
+  }
+})();
+
 if('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol||'')){
   navigator.serviceWorker.register('./sw.js').catch(function(){});
 }

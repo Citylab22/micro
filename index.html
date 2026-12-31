@@ -1372,6 +1372,313 @@
     .page{margin:0!important;box-shadow:none!important;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
     .page:last-child{page-break-after:auto;break-after:auto}
   }
+
+  /* =====================================================================
+     CityLab Design System v3 — clean clinical UI (navy + teal), SVG icons,
+     consistent radii/shadows, and a screen-only Dark Mode (body.dark).
+     Appended last so it refines the legacy rules without touching print.
+     ===================================================================== */
+  :root{
+    --navy:#0B2545;--navy-dark:#071A33;--navy-light:#1D4E89;
+    --teal:#0F766E;--teal-bright:#0D9488;--teal-soft:#CCFBF1;
+    --amber:#D97706;--red:#B91C1C;
+    --bg:#F3F6FA;--surface:#FFFFFF;--surface-2:#F7F9FC;--surface-3:#EEF2F7;
+    --line:#E2E8F0;--line-strong:#CBD5E1;
+    --ink:#0F1B2D;--ink-2:#334155;--muted:#5B6B80;
+    --radius:14px;--radius-sm:10px;
+    --shadow:0 1px 2px rgba(15,27,45,.05),0 2px 8px rgba(15,27,45,.04);
+    --shadow-lg:0 10px 30px -8px rgba(15,27,45,.18),0 2px 6px rgba(15,27,45,.06);
+    --ring:0 0 0 3px rgba(13,148,136,.22);
+    --brand-grad:linear-gradient(135deg,#0B2545 0%,#0E5E6F 55%,#0D9488 100%);
+    --ok:#059669;--ok-bg:#ECFDF5;--warn:#D97706;--warn-bg:#FFFBEB;--bad:#DC2626;--bad-bg:#FEF2F2;
+    --pur:#7C3AED;--pur-bg:#F5F3FF;--rose:#E11D48;--rose-bg:#FFF1F2;
+    color-scheme:light;
+  }
+  body{font-family:"Inter","Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans Arabic",Tahoma,Arial,sans-serif;letter-spacing:-.005em;background:var(--bg)}
+  .ico{flex-shrink:0;vertical-align:-2px}
+  ::selection{background:rgba(13,148,136,.22)}
+  *::-webkit-scrollbar{width:10px;height:10px}
+  *::-webkit-scrollbar-thumb{background:rgba(100,116,139,.35);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+  *::-webkit-scrollbar-thumb:hover{background-color:rgba(100,116,139,.55)}
+  :focus-visible{outline:2px solid var(--teal-bright);outline-offset:2px}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{background:linear-gradient(180deg,#071A33 0%,#0B2545 60%,#0C2F4A 100%)!important;border-right:0;box-shadow:inset -1px 0 0 rgba(255,255,255,.06)}
+  .side-brand{padding:13px 14px 11px;border-bottom-color:rgba(255,255,255,.08)}
+  .nav-tabs{min-height:0;padding-bottom:8px}
+  .side-footer{padding:9px 14px}
+  .brand-icon{background:var(--brand-grad);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(13,148,136,.35)}
+  .side-brand h1{font-size:17.5px;letter-spacing:-.3px}
+  .side-brand h1 span{color:#5EEAD4}
+  .brand-dev-pill{background:rgba(94,234,212,.12);border-color:rgba(94,234,212,.3);color:#CCFBF1}
+  .side-sec-lbl{color:#7C8BA1;font-size:10px;letter-spacing:.9px}
+  .nav-tab{color:#C3CEDC;border-radius:10px;padding:8px 12px;font-weight:600;position:relative}
+  .nav-tab:hover{background:rgba(255,255,255,.06);color:#fff}
+  .nav-tab.active{background:rgba(45,212,191,.14)!important;color:#fff;box-shadow:inset 0 0 0 1px rgba(94,234,212,.28)}
+  .nav-tab.active::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#2DD4BF}
+  .nav-tab.active svg{color:#5EEAD4}
+  .tab-badge{background:rgba(255,255,255,.10);font-variant-numeric:tabular-nums}
+  .nav-tab.active .tab-badge{background:#0D9488}
+  .tab-badge.alert{background:#EF4444}
+
+  /* ---------- Top bar ---------- */
+  .topbar{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);box-shadow:none;padding:10px 22px}
+  .cmd-trigger{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;color:var(--muted);min-width:240px;justify-content:flex-start}
+  .cmd-trigger .kbd-chip{margin-left:auto}
+  .cmd-trigger:hover{border-color:var(--teal-bright);color:var(--ink);background:var(--surface)}
+  .kbd-chip{background:var(--surface);border-color:var(--line)}
+  .top-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink-2);border-radius:10px;padding:7px 12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+  .top-btn:hover{border-color:var(--teal-bright);color:var(--teal);background:#F0FDFA}
+  .clock-pill{background:var(--surface-2);border-color:var(--line);color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .theme-toggle{width:36px;height:34px;padding:0!important;justify-content:center}
+  .theme-toggle .moon{display:none}
+  body.dark .theme-toggle .sun{display:none}
+  body.dark .theme-toggle .moon{display:inline}
+
+  /* ---------- Page header ---------- */
+  .page-hdr h2{font-size:21px;letter-spacing:-.4px;color:var(--ink)}
+  .page-hdr .ph-sub{font-size:13px}
+
+  /* ---------- Cards / KPI ---------- */
+  .card{border-radius:var(--radius);border-color:var(--line);box-shadow:var(--shadow)}
+  .card-head{border-bottom-color:var(--line)}
+  .card-title{color:var(--ink);letter-spacing:-.2px}
+  .kpi{background:var(--surface)!important;border:1px solid var(--line);border-top:0;border-radius:var(--radius);position:relative;overflow:hidden;padding:16px 18px}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2563EB}
+  .kpi.warn::before{background:#F59E0B}.kpi.danger::before{background:#EF4444}.kpi.ok::before{background:#10B981}
+  .kpi-label{font-size:11px;letter-spacing:.6px;color:var(--muted)}
+  .kpi-val{font-size:28px;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+  .kpi-ico{width:42px;height:42px;border-radius:12px}
+  .kpi:hover{box-shadow:var(--shadow-lg)}
+
+  /* ---------- Forms ---------- */
+  input[type=text],input[type=number],input[type=datetime-local],input[type=date],input[type=tel],input[type=search],select,textarea{border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink)}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal-bright)!important;box-shadow:var(--ring)!important}
+  label.f{color:var(--ink-2)}
+
+  /* ---------- Buttons ---------- */
+  button{border-radius:10px;font-weight:600;letter-spacing:-.005em}
+  button:not(.nav-tab):not(.bc-node):not(.incu-chip):not(.pill):not(.top-btn):not(.th-btn):hover{filter:none}
+  button.go{background:var(--teal-bright);box-shadow:0 1px 2px rgba(13,148,136,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+  button.go:hover{background:var(--teal)}
+  button.sec{background:var(--surface-3);color:var(--ink-2);border:1px solid var(--line)}
+  button.sec:hover{background:#E2E8F0;color:var(--ink)}
+  button.mini{border-radius:8px;padding:6px 11px;font-size:12px}
+  button.mini.icon-only{padding:5px 7px}
+  .mini.amber-go{background:#D97706;color:#fff;border:1px solid #B45309}
+  .mini.amber-go:hover{background:#B45309}
+
+  /* ---------- Search / Pills ---------- */
+  .search-bar{border-radius:var(--radius)}
+  .pill{border-radius:999px;font-weight:700}
+  .pill.active{box-shadow:0 2px 6px rgba(15,27,45,.15)}
+
+  /* ---------- Case list ---------- */
+  .reg-item{border-radius:var(--radius);border:1px solid var(--line);border-left:4px solid var(--navy-light);transition:box-shadow .15s,border-color .15s,transform .15s}
+  .reg-item:hover{box-shadow:var(--shadow-lg)}
+  .reg-patient{color:var(--ink);letter-spacing:-.2px}
+  .reg-item.flash-hl{animation:flashHl 1.6s ease}
+  @keyframes flashHl{0%,40%{box-shadow:0 0 0 4px rgba(13,148,136,.45)}100%{box-shadow:var(--shadow)}}
+  .plate-badge{border-radius:7px!important;font-variant-numeric:tabular-nums}
+
+  /* ---------- Blood culture subculture tracker ---------- */
+  .bc-box{background:linear-gradient(180deg,#FFF7F7 0%,#FFFFFF 100%);border:1px solid #FBD5D5;border-radius:14px;padding:12px 12px 10px}
+  .bc-box-hdr{margin-bottom:10px;color:#9F1239;font-size:12px}
+  .bc-hdr-ttl{display:inline-flex;align-items:center;gap:7px;font-weight:800;letter-spacing:-.1px}
+  .bc-hdr-ico{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:#E11D48;color:#fff;box-shadow:0 3px 8px rgba(225,29,72,.3)}
+  .bc-hdr-sub{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--muted)}
+  .bc-hdr-sub b{color:var(--ink)}
+  .bc-track{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;gap:0;align-items:center}
+  .bc-link{height:2px;background:repeating-linear-gradient(90deg,#FDA4AF 0 4px,transparent 4px 8px);margin:0 2px}
+  .bc-node{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 6px 9px;gap:2px;min-width:0}
+  .bc-node:hover{background:var(--surface);border-color:#FB7185;transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+  .bc-node.active:hover{background:#EFF6FF}
+  .bc-node.due:hover{background:#FEF2F2}
+  .bc-node.plated:hover{background:#FFFBEB}
+  .bc-node.ng:hover{background:#ECFDF5}
+  .bc-node.pos:hover{background:#F5F3FF}
+  .bc-circle{width:34px;height:34px;font-size:14px;border-width:2px;margin-bottom:4px;background:var(--surface-2)}
+  .bc-circle b{font-weight:800}
+  .bc-title{font-size:11.5px;color:var(--ink)}
+  .bc-date{display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--muted)}
+  .bc-plate-chip{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:10.5px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:2px 8px;border-radius:7px;background:#0B2545;color:#fff;letter-spacing:.2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bc-plate-chip.ghost{background:transparent;color:#94A3B8;border:1px dashed #CBD5E1}
+  .bc-status{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:3px 8px;margin-top:5px}
+  .bc-node.due{animation:bcDue 1.8s ease-in-out infinite}
+  @keyframes bcDue{0%,100%{box-shadow:0 0 0 2px rgba(220,38,38,.15)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.12)}}
+  .bc-sub-pop{background:var(--surface);border:1px solid #FBCFE8;border-radius:12px;padding:11px 12px;box-shadow:var(--shadow-lg)}
+  .bc-sub-pop-hdr{color:#9F1239;font-size:12.5px}
+  .bc-plate-field{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:8px;font-size:11.5px;font-weight:700;color:var(--ink-2)}
+  .bc-plate-field input{flex:1;min-width:110px;padding:6px 9px!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
+  .bc-pop-acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .bc-pop-foot{display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .bc-prelim-strip,.bc-pos-strip{border-radius:10px;padding:8px 11px;font-size:12px}
+  .bc-prelim-strip>span,.bc-pos-strip>span{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+  @media(max-width:560px){
+    .bc-track{grid-template-columns:1fr;gap:6px}
+    .bc-link{display:none}
+    .bc-node{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left;gap:4px 8px;padding:8px 10px}
+    .bc-circle{margin:0;width:30px;height:30px}
+    .bc-title{flex:1}
+  }
+
+  /* ---------- Modals / toast ---------- */
+  .modal-backdrop{background:rgba(7,26,51,.55)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .modal{border-radius:18px!important;box-shadow:0 24px 60px -12px rgba(7,26,51,.45)!important;border:1px solid var(--line)}
+  .toast{border-radius:12px!important;box-shadow:var(--shadow-lg)!important}
+
+  /* =====================================================================
+     Dark Mode (screen only — printed reports always stay light)
+     ===================================================================== */
+  @media screen{
+    body.dark{
+      --bg:#0A1220;--surface:#111C2E;--surface-2:#0E1828;--surface-3:#1A2740;
+      --line:#22324B;--line-strong:#2E4363;
+      --ink:#E6EDF7;--ink-2:#C2CEDE;--muted:#8A9BB4;
+      --navy:#2F6BC0;--navy-dark:#2559A3;--navy-light:#60A5FA;
+      --blue-bg:#12233D;--blue-border:#1E3A5F;--green-bg:#0F2A24;--green-border:#134E4A;
+      --amber-bg:#2A2110;--amber-border:#5C4313;--red-bg:#2A1418;--red-border:#5F1F28;
+      --shadow:0 1px 2px rgba(0,0,0,.35);
+      --shadow-lg:0 12px 32px -10px rgba(0,0,0,.6);
+      color-scheme:dark;
+      background:var(--bg);color:var(--ink);
+    }
+    body.dark .topbar{background:rgba(13,22,38,.85)}
+    body.dark .top-btn:hover{background:#0F2A2A;color:#5EEAD4}
+    body.dark button.danger-btn{background:#3A1A20;color:#FCA5A5}
+    body.dark button.ok-btn{background:#0F2A24;color:#6EE7B7}
+    body.dark button.info-btn{background:#12233D;color:#93C5FD}
+    body.dark button.go{background:#0D9488}
+    body.dark button.sec,body.dark .pill,body.dark .search-clear{background:var(--surface-3);color:var(--ink-2);border-color:var(--line)}
+    body.dark .pill.active{background:#0D9488;color:#fff;border-color:#0D9488}
+    body.dark .top-btn,body.dark .cmd-trigger{background:var(--surface);color:var(--ink-2)}
+    body.dark .bc-node{background:var(--surface)}
+    body.dark .nav-tab.active{background:rgba(45,212,191,.14)!important}
+    body.dark .reg-item,body.dark .saved-item,body.dark .card,body.dark .kpi,body.dark .search-bar,body.dark .modal,body.dark .ho-card,body.dark .sop-card{background:var(--surface)!important;color:var(--ink);border-color:var(--line)}
+    body.dark .reg-item.due-soon{background:#1C1A12!important}
+    body.dark .reg-item.overdue{background:#1F1316!important}
+    body.dark .bc-box{background:linear-gradient(180deg,#1F1219 0%,var(--surface) 100%);border-color:#4C1D2B}
+    body.dark .bc-sub-pop{background:var(--surface-2);border-color:#4C1D2B}
+    body.dark .bc-node.active{background:#12233D}
+    body.dark .bc-node.due{background:#2A1418}
+    body.dark .bc-node.plated{background:#2A2110}
+    body.dark .bc-node.ng{background:#0F2A24}
+    body.dark .bc-node.pos{background:#221A3D}
+    body.dark .bc-title,body.dark .reg-patient,body.dark .card-title,body.dark .page-hdr h2{color:var(--ink)}
+    body.dark .bc-prelim-strip{background:#0F2A24;border-color:#134E4A;color:#99F6E4}
+    body.dark .bc-pos-strip{background:#221A3D;border-color:#3B2A6B;color:#DDD6FE}
+    body.dark table th{background:#16243A!important;color:var(--ink)!important}
+    body.dark table td{border-color:var(--line)!important;color:var(--ink-2)}
+    body.dark hr{border-color:var(--line)}
+    /* Catch-all for legacy inline light colours */
+    body.dark [style*="background:#fff"],body.dark [style*="background:#FFF;"],body.dark [style*="background:#FFFFFF"],body.dark [style*="background:#F8FAFC"],body.dark [style*="background:#F1F5F9"],body.dark [style*="background: #fff"]{background:var(--surface-2)!important}
+    body.dark [style*="color:#0F172A"],body.dark [style*="color:#1E293B"],body.dark [style*="color:#334155"],body.dark [style*="color:#0B1F3A"],body.dark [style*="color:var(--navy)"]{color:var(--ink)!important}
+    body.dark [style*="color:#475569"],body.dark [style*="color:#64748B"]{color:var(--muted)!important}
+    body.dark [style*="border:1px solid #E2E8F0"],body.dark [style*="border:1px solid #CBD5E1"]{border-color:var(--line)!important}
+    body.dark .spec-other,body.dark .acc-badge,body.dark .branch-badge{filter:brightness(.92)}
+    body.dark .empty-state{color:var(--muted)}
+    body.dark .intake-bar-hdr{background:var(--surface-2)!important;border-bottom-color:var(--line)!important;color:var(--ink)!important}
+    body.dark .intake-bar-title{color:var(--ink)!important}
+    body.dark .intake-bar-hint{color:var(--muted)!important}
+    body.dark .case-pipe{background:var(--surface-2)!important;border-color:var(--line)!important}
+    body.dark .cp-dot{background:var(--surface-3);border-color:var(--line-strong);color:var(--muted)}
+    body.dark .cp-lbl{color:var(--ink-2)}
+    body.dark .cp-sub{color:var(--muted)}
+    body.dark .cp-line{background:var(--line-strong)}
+    body.dark .read24-sum-bar,body.dark .read24-pop,body.dark .plate-inline-pop{background:var(--surface-2)!important;border-color:var(--line)!important;color:var(--ink)!important}
+    body.dark .countdown-badge.ok{background:#122845!important;color:#93C5FD!important;border-color:#1E40AF!important}
+    body.dark .countdown-badge.soon{background:#33240D!important;color:#FCD34D!important;border-color:#92400E!important}
+    body.dark .countdown-badge.overdue{background:#3B151D!important;color:#FCA5A5!important;border-color:#991B1B!important}
+    body.dark .countdown-badge.done{background:#0E2E24!important;color:#6EE7B7!important;border-color:#065F46!important}
+    body.dark .countdown-badge.awaiting{background:var(--surface-3)!important;color:#CBD5E1!important;border-color:var(--line-strong)!important}
+    body.dark .bc-node:hover{background:var(--surface-3)}
+    body.dark .bc-node.active:hover{background:#162D4D}
+    body.dark .bc-node.due:hover{background:#351920}
+    body.dark .bc-node.plated:hover{background:#362912}
+    body.dark .bc-node.ng:hover{background:#12362E}
+    body.dark .bc-node.pos:hover{background:#2A204B}
+    body.dark .bc-status{background:var(--surface-3);color:#CBD5E1}
+    body.dark .bc-node.active .bc-status{background:#1E3A5F;color:#93C5FD}
+    body.dark .bc-node.due .bc-status{background:#4C1D24;color:#FCA5A5}
+    body.dark .bc-node.plated .bc-status{background:#45300F;color:#FCD34D}
+    body.dark .bc-node.ng .bc-status{background:#0E3A2F;color:#6EE7B7}
+    body.dark .bc-node.pos .bc-status{background:#2E1E59;color:#C4B5FD}
+    body.dark .bc-plate-chip{background:#1E3A5F;color:#E0F2FE;border:1px solid #2563EB}
+    body.dark .bc-plate-chip.ghost{background:transparent;color:#7C8BA1;border-color:var(--line-strong)}
+    body.dark .spec-blood{background:#3B151E;color:#FDA4AF;border-color:#881337}
+    body.dark .spec-urine{background:#33240D;color:#FCD34D;border-color:#78350F}
+    body.dark .spec-wound{background:#381E0E;color:#FDBA74;border-color:#7C2D12}
+    body.dark .spec-sputum{background:#0D2E38;color:#67E8F9;border-color:#155E75}
+    body.dark .spec-stool{background:#30290C;color:#FDE047;border-color:#713F12}
+    body.dark .spec-csf{background:#271A47;color:#C4B5FD;border-color:#5B21B6}
+    body.dark .spec-swab{background:#0D2F2C;color:#5EEAD4;border-color:#115E59}
+    body.dark .spec-other{background:var(--surface-3);color:#CBD5E1;border-color:var(--line-strong)}
+    body.dark .reg-patient span[style*="background:#ECFDF5"]{background:#0E2E24!important;color:#6EE7B7!important;border-color:#065F46!important}
+    body.dark .reg-patient span[style*="background:#FEF2F2"]{background:#3B151D!important;color:#FCA5A5!important;border-color:#991B1B!important}
+    body.dark .reg-patient span[style*="background:#DBEAFE"]{background:#122845!important;color:#93C5FD!important}
+    body.dark .reg-patient span[style*="background:#F5F3FF"]{background:#271A47!important;color:#C4B5FD!important;border-color:#5B21B6!important}
+    body.dark .reg-patient span[style*="background:#F0FDFA"]{background:#0D2F2C!important;color:#5EEAD4!important;border-color:#115E59!important}
+    body.dark .reg-patient span[style*="background:#DCFCE7"]{background:#0E2E24!important;color:#6EE7B7!important}
+    body.dark .reg-patient span[style*="background:#FEF3C7"]{background:#33240D!important;color:#FCD34D!important}
+    body.dark .empty-state strong{color:var(--ink)}
+
+    body.dark .kbd-chip{background:var(--surface-3);color:var(--muted);border-color:var(--line)}
+    body.dark .lab-report,body.dark .report-page,body.dark #reports{color-scheme:light}
+  }
+
+
+  /* ---------- Incubator Board (plates & bottles currently at 37°C) ---------- */
+  .incu-board{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin-bottom:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .incu-board::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--brand-grad)}
+  .incu-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .incu-head-l{display:flex;align-items:center;gap:11px}
+  .incu-head-ico{width:38px;height:38px;border-radius:12px;background:var(--brand-grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(13,148,136,.3)}
+  .incu-head-ttl{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+  .incu-head-sub{font-size:12px;color:var(--muted)}
+  .incu-total{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:7px 14px 7px 12px}
+  .incu-total b{font-size:28px;line-height:1;font-weight:800;color:var(--teal);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+  .incu-total span{font-size:11px;line-height:1.3;color:var(--muted);font-weight:600}
+  .incu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:980px){.incu-grid{grid-template-columns:1fr}}
+  .incu-card{--c:#2563EB;--cbg:#EFF6FF;border:1px solid var(--line);border-radius:14px;padding:12px;background:linear-gradient(180deg,var(--cbg) 0%,var(--surface) 62%);display:flex;flex-direction:column;gap:10px;min-width:0}
+  .incu-card.k-routine{--c:#2563EB;--cbg:#EFF6FF}
+  .incu-card.k-bottle{--c:#E11D48;--cbg:#FFF1F2}
+  .incu-card.k-sub{--c:#D97706;--cbg:#FFFBEB}
+  .incu-card-top{display:flex;align-items:center;gap:10px}
+  .incu-ico{width:44px;height:44px;border-radius:13px;background:var(--c);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 14px -4px var(--c)}
+  .incu-card-txt{min-width:0;flex:1}
+  .incu-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .incu-count{display:flex;align-items:baseline;gap:6px}
+  .incu-count b{font-size:30px;line-height:1.05;font-weight:800;color:var(--c);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+  .incu-count span{font-size:12px;font-weight:700;color:var(--muted)}
+  .incu-meta{align-self:flex-start}
+  .incu-flag{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .incu-flag.red{background:#FEE2E2;color:#B91C1C}
+  .incu-flag.rose{background:#FFE4E6;color:#BE123C}
+  .incu-flag.amber{background:#FEF3C7;color:#92400E}
+  .incu-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:132px;overflow:auto;padding:2px}
+  .incu-chip{min-width:44px;height:30px;padding:0 10px;border-radius:9px;background:var(--surface);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:800;letter-spacing:.2px;box-shadow:0 1px 0 rgba(15,27,45,.04);transition:transform .12s,box-shadow .12s,border-color .12s}
+  .incu-chip:hover{background:var(--surface);transform:translateY(-1px);border-color:var(--c);box-shadow:0 4px 10px -4px var(--c)}
+  .incu-chip.t-over{border-color:#EF4444;background:#FEF2F2;color:#B91C1C}
+  .incu-chip.t-soon{border-color:#F59E0B;background:#FFFBEB;color:#92400E}
+  .incu-chip.t-ast{border-color:#8B5CF6;background:#F5F3FF;color:#5B21B6}
+  .incu-chip.t-due{border-color:#E11D48;background:#E11D48;color:#fff}
+  .incu-chip.t-pos{border-color:#7C3AED;background:#7C3AED;color:#fff}
+  .incu-chip.t-ready{border-color:#D97706;background:#D97706;color:#fff}
+  .incu-more{align-self:center;font-size:11.5px;font-weight:800;color:var(--muted);padding:0 4px}
+  .incu-empty{font-size:12px;color:var(--muted);background:var(--surface-2);border:1px dashed var(--line-strong);border-radius:10px;padding:10px;text-align:center}
+  @media screen{
+    body.dark .incu-card{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,var(--surface)) 0%,var(--surface) 70%)}
+    body.dark .incu-chip{background:var(--surface-2);color:var(--ink)}
+    body.dark .incu-chip.t-over{background:#3A1A20;color:#FCA5A5}
+    body.dark .incu-chip.t-soon{background:#33270F;color:#FCD34D}
+    body.dark .incu-chip.t-ast{background:#271E45;color:#C4B5FD}
+    body.dark .incu-chip.t-due,body.dark .incu-chip.t-pos,body.dark .incu-chip.t-ready{color:#fff}
+    body.dark .incu-chip.t-due{background:#E11D48}
+    body.dark .incu-chip.t-pos{background:#7C3AED}
+    body.dark .incu-chip.t-ready{background:#D97706}
+  }
+
 </style>
 </head>
 <body>
@@ -1464,6 +1771,7 @@
         <button type="button" class="top-btn" id="btnCloudSync" title="Firebase Cloud Sync (Offline-First Multi-Device)">Cloud: Local</button>
         <button type="button" class="top-btn" id="btnSoundToggle" title="Toggle urgent/overdue sound alerts">Alerts: OFF</button>
         <button type="button" class="top-btn ho-btn" id="btnShiftHandover" title="Generate instant Shift Handover summary for WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg> Shift Handover <span class="ho-pill-cnt" id="hoBadgeCnt" style="display:none">0</span></button>
+        <button type="button" class="top-btn theme-toggle" id="btnDarkToggle" title="Toggle Dark / Light Mode" aria-label="Toggle Dark Mode"><svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
         <button type="button" class="top-btn" id="btnLabSettings"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Lab Settings</button>
         <button type="button" class="top-btn" id="btnExport">Export Backup</button>
         <button type="button" class="top-btn" id="btnImport">Import Backup</button>
@@ -1510,6 +1818,7 @@
 
   <!-- VIEW 1: CASE INTAKE & 48H TRACKER -->
   <section class="view active" id="view-intake">
+    <section class="incu-board" id="incuBoard" aria-label="Incubator plates and bottles"></section>
     <div class="urgent-banner" id="urgentBanner">
       <div>
         <div class="urgent-title"><span class="pulse-dot"></span><span id="urgentTitle">Urgent Cases Attention Needed</span></div>
@@ -2167,7 +2476,7 @@
   <div class="modal">
     <h4 id="cmTitle">Start Culture &amp; Enter Logbook / Plate #</h4>
     <p id="cmDesc" style="margin:0 0 12px;font-size:12.5px;color:var(--muted)"></p>
-    <label class="f" style="margin-bottom:8px">Logbook / Plate Number (written on agar plate)
+    <label class="f" style="margin-bottom:8px"><span id="cmPlateLbl">Logbook / Plate Number (written on agar plate)</span>
       <input type="text" id="cmPlateInput" autocomplete="off" placeholder="e.g. 145 or B-145" style="font-size:15px;font-weight:700">
     </label>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
@@ -2310,10 +2619,10 @@
     <div class="ho-ready-strip" id="hoReadyStrip"></div>
     <div class="ho-ready-strip" id="hoIncubStrip" style="background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF"></div>
     <div class="ho-grid">
-      <div class="ho-card"><div class="ho-card-title"><span>&#129514; Awaiting Culture (Not Plated)</span><span id="hoCntAwait" style="color:#2563EB">0</span></div><div id="hoListAwait"></div></div>
+      <div class="ho-card"><div class="ho-card-title"><span><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6M10 2v13a2 2 0 0 0 4 0V2"/><path d="M10 10h4"/></svg> Awaiting Culture (Not Plated)</span><span id="hoCntAwait" style="color:#2563EB">0</span></div><div id="hoListAwait"></div></div>
       <div class="ho-card"><div class="ho-card-title"><span>&#9200; Overdue (&gt;48h) &amp; Due Soon (&le;12h)</span><span id="hoCntUrg" style="color:#DC2626">0</span></div><div id="hoListUrg"></div></div>
-      <div class="ho-card"><div class="ho-card-title"><span>&#129656; Blood Subcultures Due Today</span><span id="hoCntBlood" style="color:#E11D48">0</span></div><div id="hoListBlood"></div></div>
-      <div class="ho-card"><div class="ho-card-title"><span>&#128230; Low Stock &amp; Expiring Disks / Media</span><span id="hoCntStock" style="color:#D97706">0</span></div><div id="hoListStock"></div></div>
+      <div class="ho-card"><div class="ho-card-title"><span><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7s-6 6.6-6 11.3a6 6 0 0 0 12 0c0-4.7-6-11.3-6-11.3z"/></svg> Blood Subcultures Due Today</span><span id="hoCntBlood" style="color:#E11D48">0</span></div><div id="hoListBlood"></div></div>
+      <div class="ho-card"><div class="ho-card-title"><span><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg> Low Stock &amp; Expiring Disks / Media</span><span id="hoCntStock" style="color:#D97706">0</span></div><div id="hoListStock"></div></div>
     </div>
     <label class="f" style="margin-bottom:8px">Additional Shift Note (optional)
       <input type="text" id="hoNote" placeholder="e.g. Urgent Blood Culture Plate #145 requested by Dr. Khaled...">
@@ -2354,7 +2663,7 @@
 <div class="modal-backdrop" id="deltaModalBackdrop" role="dialog" aria-modal="true">
   <div class="modal" style="max-width:740px;width:96%">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
-      <h4 style="margin:0;color:#0F172A">&#128200; Patient Delta &amp; Resistance Tracker</h4>
+      <h4 style="margin:0;color:#0F172A"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg> Patient Delta &amp; Resistance Tracker</h4>
       <button type="button" class="mini sec" id="btnCloseDeltaModal">&times; Close</button>
     </div>
     <p id="deltaModalSub" style="margin:0 0 10px;font-size:12.5px;color:#475569"></p>
@@ -2807,7 +3116,7 @@ var state={
 };
 
 var $=function(id){return document.getElementById(id);};
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function uid(){return 'id_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);}
 function clone(o){return JSON.parse(JSON.stringify(o));}
 var AGE_UNITS=['Days','Months','Years'];
@@ -3407,12 +3716,30 @@ function updateKPIs(now){
 
 function countdownHTML(item,now){
   var st=getRegStatus(item,now);
-  if(st==='done') return '<span class="countdown-badge done">&#10003; Report Completed</span>';
-  if(st==='awaiting') return '<span class="countdown-badge awaiting">&#9203; Awaiting Culture</span>';
+  if(st==='done') return '<span class="countdown-badge done">'+bcIco('check',13,2.5)+' Report Completed</span>';
+  if(isBloodRegItem(item)){
+    var anchor=bcAnchorAt(item);
+    if(!anchor) return '<span class="countdown-badge awaiting">'+bcIco('clock',13)+' Awaiting Receipt</span>';
+    var info=getBloodSubInfo(item,now);
+    var subs=item.bloodSubs||{};
+    var hasPos=Object.keys(subs).some(function(k){return subs[k]&&subs[k].state==='pos';});
+    if(hasPos) return '<span class="countdown-badge" style="background:#F5F3FF;color:#6D28D9;border-color:#DDD6FE">'+bcIco('bug',13)+' Growth &rarr; AST</span>';
+    if(info&&info.dueToday&&info.dueSteps.length){
+      var ds=info.dueSteps[0];
+      return '<span class="countdown-badge overdue"><span class="pulse-dot"></span>'+esc(ds.lbl)+' Due</span>';
+    }
+    if(info&&info.nextStep){
+      var rem=info.nextStep.dueAt-now;
+      if(rem<=HOURS_12_MS) return '<span class="countdown-badge soon">'+bcIco('alert',13)+' '+esc(info.nextStep.lbl)+' in '+fmtDuration(rem)+'</span>';
+      return '<span class="countdown-badge ok">'+bcIco('clock',13)+' '+esc(info.nextStep.lbl)+' in '+fmtDuration(rem)+'</span>';
+    }
+    return '<span class="countdown-badge ok">'+bcIco('bottle',13)+' Blood Culture Active</span>';
+  }
+  if(st==='awaiting') return '<span class="countdown-badge awaiting">'+bcIco('clock',13)+' Awaiting Culture</span>';
   var diff=item.dueAt-now;
   if(st==='overdue') return '<span class="countdown-badge overdue"><span class="pulse-dot"></span>Overdue by '+fmtDuration(diff)+'</span>';
-  if(st==='soon') return '<span class="countdown-badge soon">&#9888; Due Soon: '+fmtDuration(diff)+' left</span>';
-  return '<span class="countdown-badge ok">&#9201; '+fmtDuration(diff)+' remaining</span>';
+  if(st==='soon') return '<span class="countdown-badge soon">'+bcIco('alert',13)+' Due Soon: '+fmtDuration(diff)+' left</span>';
+  return '<span class="countdown-badge ok">'+bcIco('clock',13)+' '+fmtDuration(diff)+' remaining</span>';
 }
 
 function fmtShortTimeOnly(ms){
@@ -3468,7 +3795,7 @@ function read24SummaryHTML(item){
   if(st==='pos'){
     var isU=isUrineRegItem(item);
     return '<div class="read24-sum-bar pos">'+
-      '<span>&#129515; <b>AST Running:</b> <i>'+esc(item.prelimOrg||'Growth')+'</i>'+(isU&&item.prelimCfu?'<span class="read24-cfu-tag">'+esc(item.prelimCfu)+'</span>':'')+'</span>'+
+      '<span><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.6" stroke-dasharray="2 2.2"/></svg> <b>AST Running:</b> <i>'+esc(item.prelimOrg||'Growth')+'</i>'+(isU&&item.prelimCfu?'<span class="read24-cfu-tag">'+esc(item.prelimCfu)+'</span>':'')+'</span>'+
       '<button type="button" class="mini sec" data-ract="toggleRead24Pop" style="padding:2px 8px;font-size:11px">Edit</button>'+
     '</div>';
   }
@@ -3495,11 +3822,11 @@ function read24PopoverHTML(item){
 
   return '<div class="read24-pop" data-read24-pop="'+item.id+'" data-r24-mode="'+mode+'" data-r24-org="'+esc(curOrg)+'" data-r24-cfu="'+esc(isU?curCfu:'')+'">'+
     '<div class="r24-hdr">'+
-      '<span>&#129515; 24h Plate Reading &amp; Sensitivity ('+esc(specTitle)+')</span>'+
+      '<span><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.6" stroke-dasharray="2 2.2"/></svg> 24h Plate Reading &amp; Sensitivity ('+esc(specTitle)+')</span>'+
       '<button type="button" class="mini sec" data-ract="closeRead24Pop" style="padding:2px 7px;font-size:11px">&times;</button>'+
     '</div>'+
     '<div class="r24-seg">'+
-      '<button type="button" class="'+(mode==='pos'?'on-pos':'')+'" data-ract="r24Mode" data-mode="pos">&#129515; Growth &rarr; Setup AST</button>'+
+      '<button type="button" class="'+(mode==='pos'?'on-pos':'')+'" data-ract="r24Mode" data-mode="pos"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.6" stroke-dasharray="2 2.2"/></svg> Growth &rarr; Setup AST</button>'+
       '<button type="button" class="'+(mode==='neg'?'on-neg':'')+'" data-ract="r24Mode" data-mode="neg">&#9203; No Growth (24h)</button>'+
     '</div>'+
     '<div class="r24-pos-area" style="display:'+(mode==='pos'?'block':'none')+'">'+
@@ -3520,7 +3847,7 @@ function read24PopoverHTML(item){
         '</div>'
       ):'')+
       '<div class="r24-disk-hint">'+
-        '<b>&#127919; Suggested MHA Disks ('+esc(sug.title)+'):</b><br>'+
+        '<b><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg> Suggested MHA Disks ('+esc(sug.title)+'):</b><br>'+
         sug.disks.map(function(d){return '<span class="r24-dp">'+esc(d)+'</span>';}).join('')+
       '</div>'+
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'+
@@ -3639,6 +3966,7 @@ function renderRegistered(){
   });
 
   refreshBloodSubcultureBanner(now);
+  renderIncubatorBoard(now);
   if(!state.registered.length){
     $('regList').innerHTML='<div class="empty-state"><div class="empty-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><strong>No registered cases yet</strong>Use the form above or click "+ Bulk Batch Intake" to log incoming specimens and track their 48-hour culture timer.</div>';
     return;
@@ -3657,13 +3985,17 @@ function renderRegistered(){
     var safeId=esc(item.id);
     return '<div class="reg-item '+cls+'" data-id="'+safeId+'">'+
       '<div>'+
-        '<div class="reg-patient">'+(item.accession?'<span class="acc-badge">#'+esc(item.accession)+'</span> ':'')+esc(item.name)+' <span style="font-size:12px;font-weight:600;color:var(--muted);background:#F1F5F9;padding:2px 8px;border-radius:999px">'+esc(item.age)+'</span>'+(item.branch?' <span class="branch-badge">'+esc(item.branch)+'</span>':'')+(item.plateNo?' <button type="button" class="plate-badge" data-ract="editPlate" title="Click to edit Logbook / Plate #">Plate #'+esc(item.plateNo)+'</button>':'')+(item.done?' <span style="font-size:11px;font-weight:700;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;padding:2px 8px;border-radius:999px">&#10003; Sample Received</span>':'')+(item.cultured?(isBloodRegItem(item)?' <span style="font-size:11px;font-weight:700;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;padding:2px 8px;border-radius:999px">Incubating</span>':' <span style="font-size:11px;font-weight:700;color:#1E40AF;background:#DBEAFE;padding:2px 8px;border-radius:999px">Cultured</span>'):'')+(item.read24Status==='pos'&&!savedRep?' <span style="font-size:11px;font-weight:700;color:#6D28D9;background:#F5F3FF;border:1px solid #DDD6FE;padding:2px 8px;border-radius:999px">AST Running</span>':'')+(item.read24Status==='neg'&&!savedRep?' <span style="font-size:11px;font-weight:700;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;padding:2px 8px;border-radius:999px">24h Neg &#9203;</span>':'')+(savedRep?' <span style="font-size:11px;font-weight:700;color:#166534;background:#DCFCE7;padding:2px 8px;border-radius:999px">Report Saved</span>':(anyRep?' <span style="font-size:11px;font-weight:700;color:#92400E;background:#FEF3C7;padding:2px 8px;border-radius:999px">Prelim Saved</span>':''))+'</div>'+
+        '<div class="reg-patient">'+(item.accession?'<span class="acc-badge">#'+esc(item.accession)+'</span> ':'')+esc(item.name)+' <span style="font-size:12px;font-weight:600;color:var(--muted);background:#F1F5F9;padding:2px 8px;border-radius:999px">'+esc(item.age)+'</span>'+(item.branch?' <span class="branch-badge">'+esc(item.branch)+'</span>':'')+(item.plateNo?' <button type="button" class="plate-badge" data-ract="editPlate" title="Click to edit Logbook / '+(isBloodRegItem(item)?'Bottle':'Plate')+' #">'+(isBloodRegItem(item)?'Bottle #':'Plate #')+esc(item.plateNo)+'</button>':'')+(item.done?' <span style="font-size:11px;font-weight:700;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;padding:2px 8px;border-radius:999px">&#10003; Sample Received</span>':'')+(item.cultured?(isBloodRegItem(item)?' <span style="font-size:11px;font-weight:700;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;padding:2px 8px;border-radius:999px">Incubating</span>':' <span style="font-size:11px;font-weight:700;color:#1E40AF;background:#DBEAFE;padding:2px 8px;border-radius:999px">Cultured</span>'):'')+(item.read24Status==='pos'&&!savedRep?' <span style="font-size:11px;font-weight:700;color:#6D28D9;background:#F5F3FF;border:1px solid #DDD6FE;padding:2px 8px;border-radius:999px">AST Running</span>':'')+(item.read24Status==='neg'&&!savedRep?' <span style="font-size:11px;font-weight:700;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;padding:2px 8px;border-radius:999px">24h Neg &#9203;</span>':'')+(savedRep?' <span style="font-size:11px;font-weight:700;color:#166534;background:#DCFCE7;padding:2px 8px;border-radius:999px">Report Saved</span>':(anyRep?' <span style="font-size:11px;font-weight:700;color:#92400E;background:#FEF3C7;padding:2px 8px;border-radius:999px">Prelim Saved</span>':''))+'</div>'+
         '<div class="reg-meta" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px"><span class="spec-badge '+specBadgeClass(item.ttype)+'">'+esc(testLabel)+'</span><span>'+esc(item.stype)+'</span>'+(item.refDoctor?'<span style="color:#1D4ED8;font-weight:600">&bull; Ref: '+esc(item.refDoctor)+'</span>':'')+(item.phone?'<span>&bull; '+esc(item.phone)+'</span>':'')+(item.notes?'<span>&bull; <em>'+esc(item.notes)+'</em></span>':'')+'</div>'+
       '</div>'+
       '<div class="reg-times">'+
         '<div><span>Registered:</span>'+esc(fmtDateTime(item.regAt))+'</div>'+
-        (item.cultured&&item.culturedAt?'<div><span>'+(isBloodRegItem(item)?'Incubation Started:':'Cultured:')+'</span>'+esc(fmtDateTime(item.culturedAt))+'</div>':'')+
-        '<div><span>Pickup Due (+48h):</span><strong>'+(item.cultured&&item.dueAt?esc(fmtDateTime(item.dueAt)):'Starts on Culture')+'</strong></div>'+
+        (isBloodRegItem(item)
+          ?((item.receivedAt?'<div><span>Received:</span>'+esc(fmtDateTime(item.receivedAt))+'</div>':'')+
+            (item.cultured&&item.culturedAt?'<div><span>Incubating Since:</span>'+esc(fmtDateTime(item.culturedAt))+'</div>':'')+
+            '<div><span>Sub 1 Due (+48h):</span><strong>'+(bcAnchorAt(item)?esc(fmtDateTime(bcAnchorAt(item)+HOURS_48_MS)):'Starts on Receipt')+'</strong></div>')
+          :((item.cultured&&item.culturedAt?'<div><span>Cultured:</span>'+esc(fmtDateTime(item.culturedAt))+'</div>':'')+
+            '<div><span>Pickup Due (+48h):</span><strong>'+(item.cultured&&item.dueAt?esc(fmtDateTime(item.dueAt)):'Starts on Culture')+'</strong></div>'))+
       '</div>'+
       '<div><div class="reg-timer" data-timer-id="'+safeId+'">'+countdownHTML(item,now)+'</div></div>'+
       bloodMilestonesHTML(item,now)+
@@ -3674,7 +4006,7 @@ function renderRegistered(){
         '<button type="button" class="mini" data-ract="report">'+(savedRep?'Edit Report':'Create Report')+'</button>'+
         '<button type="button" class="mini ast-btn'+(item.read24Status==='pos'?' filled':(item.read24Status==='neg'?' reinc':''))+'" data-ract="toggleRead24Pop" title="Open 24h Plate Reading &amp; Sensitivity">'+(item.read24Status==='pos'?'AST: '+esc(shortOrgLabel(item.prelimOrg))+' &#9662;':(item.read24Status==='neg'?'24h Neg &#9203; &#9662;':'24h Read / AST &#9662;'))+'</button>'+
         '<button type="button" class="mini '+(item.cultured?'sec':(isBloodRegItem(item)?'danger-btn':'info-btn'))+'" data-ract="culture">'+(isBloodRegItem(item)?(item.cultured?'Incubating &#10003;':'Start Incubation'):(item.cultured?'Cultured &#10003;':'Mark Cultured'))+'</button>'+
-        '<button type="button" class="mini plate-quick-btn'+(item.plateNo?' filled':'')+'" data-ract="togglePlatePop" title="Add or edit Plate / Logbook Number">'+(item.plateNo?('Plate #'+esc(item.plateNo)+' &#9998;'):'+ Plate No.')+'</button>'+
+        '<button type="button" class="mini plate-quick-btn'+(item.plateNo?' filled':'')+'" data-ract="togglePlatePop" title="Add or edit '+(isBloodRegItem(item)?'Bottle':'Plate')+' / Logbook Number">'+(item.plateNo?((isBloodRegItem(item)?'Bottle #':'Plate #')+esc(item.plateNo)+' &#9998;'):(isBloodRegItem(item)?'+ Bottle No.':'+ Plate No.'))+'</button>'+
         '<button type="button" class="mini '+(item.done?'sec':'ok-btn')+'" data-ract="toggle" title="Mark that the physical specimen has arrived at the lab">'+(item.done?'&#10003; Received at Lab':'Sample Received')+'</button>'+
         '<button type="button" class="mini lbl-btn" data-ract="label">Label</button>'+
         '<button type="button" class="mini wa-btn" data-ract="wa">WhatsApp</button>'+
@@ -3742,6 +4074,7 @@ function tickTimers(){
   $('liveClock').textContent=new Date(now).toLocaleString('en-US',{weekday:'short',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
   updateKPIs(now);
   checkUrgentAlerts(now); refreshBloodSubcultureBanner(now);
+  if(now-lastIncuRender>30000) renderIncubatorBoard(now);
   var byId={};
   state.registered.forEach(function(item){if(item&&item.id) byId[String(item.id)]=item;});
   document.querySelectorAll('[data-timer-id]').forEach(function(el){
@@ -3841,7 +4174,7 @@ $('regList').addEventListener('click',function(e){
         var dHint=rPop.querySelector('.r24-disk-hint');
         if(dHint){
           var sg=suggestedDisksForRead24(ov,isUrineRegItem(rItem));
-          dHint.innerHTML='<b>&#127919; Suggested MHA Disks ('+esc(sg.title)+'):</b><br>'+sg.disks.map(function(d){return '<span class="r24-dp">'+esc(d)+'</span>';}).join('');
+          dHint.innerHTML='<b><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg> Suggested MHA Disks ('+esc(sg.title)+'):</b><br>'+sg.disks.map(function(d){return '<span class="r24-dp">'+esc(d)+'</span>';}).join('');
         }
         return;
       }
@@ -3925,10 +4258,13 @@ $('regList').addEventListener('click',function(e){
   if(act==='toggle'){
     item.done=!item.done;
     item.receivedAt=item.done?Date.now():null;
+    if(isBloodRegItem(item)&&item.done){
+      item.dueAt=item.receivedAt+HOURS_48_MS;
+    }
     stampSyncRecord(item);
     save();
     renderRegistered();
-    showToast(item.done?'Specimen marked as Received at Lab':'Sample received mark removed');
+    showToast(item.done?(isBloodRegItem(item)?'Blood bottle received — Sub 1 scheduled at +48h ('+fmtDateTime(item.dueAt)+')':'Specimen marked as Received at Lab'):'Sample received mark removed');
   }
   if(act==='openBcPop'){
     var bPop=row.querySelector('.bc-sub-pop'); if(!bPop) return;
@@ -3942,6 +4278,8 @@ $('regList').addEventListener('click',function(e){
     var tit=bPop.querySelector('.bc-pop-title');
     if(tit) tit.textContent=stObj.lbl+' \u2014 Update Status';
     var curSub=getBcSubState(item,stKey);
+    var pInp=bPop.querySelector('.bc-plate-inp');
+    if(pInp) pInp.value=bcSubPlateNo(item,stKey,stNum);
     var pBtn=bPop.querySelector('.bc-pop-prelim');
     if(pBtn){
       pBtn.dataset.subnum=String(stNum);
@@ -3955,11 +4293,28 @@ $('regList').addEventListener('click',function(e){
     var cPop=row.querySelector('.bc-sub-pop'); if(cPop) cPop.classList.remove('open');
     return;
   }
+  if(act==='bcSavePlate'){
+    var spPop=row.querySelector('.bc-sub-pop');
+    var spK=(spPop&&spPop.dataset.bcStep)||'s1';
+    var spN=Number((spPop&&spPop.dataset.bcNum)||1);
+    var spInp=spPop&&spPop.querySelector('.bc-plate-inp');
+    var spVal=spInp?String(spInp.value||'').trim().slice(0,24):'';
+    if(!item.bloodSubs) item.bloodSubs={};
+    var spCur=item.bloodSubs[spK]||{state:'',platedAt:null,resultAt:null};
+    spCur.plateNo=spVal||bcDefaultSubPlateNo(item,spN);
+    item.bloodSubs[spK]=spCur;
+    stampSyncRecord(item);
+    save(); renderRegistered();
+    showToast('Sub '+spN+' plate # saved: '+spCur.plateNo);
+    return;
+  }
   if(act==='bcSetState'){
     var sPop=row.querySelector('.bc-sub-pop');
     var stepK=(sPop&&sPop.dataset.bcStep)||'s1';
     var stepN=Number((sPop&&sPop.dataset.bcNum)||1);
     var newSt=b.dataset.bstate||'';
+    var sInp=sPop&&sPop.querySelector('.bc-plate-inp');
+    var subPlate=(sInp&&String(sInp.value||'').trim().slice(0,24))||bcSubPlateNo(item,stepK,stepN);
     if(!item.bloodSubs) item.bloodSubs={};
     if(!item.bloodMilestones) item.bloodMilestones={s1:false,s2:false,s3:false};
     var legMap={s1:'d1',s2:'d3',s3:'d5'};
@@ -3979,7 +4334,7 @@ $('regList').addEventListener('click',function(e){
       }
       showToast('Subculture '+stepN+' reset');
     }else if(newSt==='plated'){
-      item.bloodSubs[stepK]={state:'plated',platedAt:Date.now(),resultAt:null};
+      item.bloodSubs[stepK]={state:'plated',platedAt:Date.now(),resultAt:null,plateNo:subPlate};
       item.bloodMilestones[stepK]=true;
       if(legMap[stepK]) item.bloodMilestones[legMap[stepK]]=true;
       var subNote='';
@@ -3988,10 +4343,10 @@ $('regList').addEventListener('click',function(e){
         item._stockSubDeducted[stepK]=true;
         subNote=' • -1 Blood/MacConkey';
       }
-      showToast('Sub '+stepN+' marked done — 48h plate timer started'+subNote);
+      showToast('Sub '+stepN+' plated (Plate #'+subPlate+') — 48h plate timer started'+subNote);
     }else if(newSt==='ng'){
       var prevPl=(item.bloodSubs[stepK]&&item.bloodSubs[stepK].platedAt)||Date.now();
-      item.bloodSubs[stepK]={state:'ng',platedAt:prevPl,resultAt:Date.now()};
+      item.bloodSubs[stepK]={state:'ng',platedAt:prevPl,resultAt:Date.now(),plateNo:subPlate};
       item.bloodMilestones[stepK]=true;
       if(legMap[stepK]) item.bloodMilestones[legMap[stepK]]=true;
       if(!item._stockSubDeducted[stepK]){
@@ -4001,7 +4356,7 @@ $('regList').addEventListener('click',function(e){
       showToast('Sub '+stepN+': No Growth saved — Preliminary report ready');
     }else if(newSt==='pos'){
       var prevPl2=(item.bloodSubs[stepK]&&item.bloodSubs[stepK].platedAt)||Date.now();
-      item.bloodSubs[stepK]={state:'pos',platedAt:prevPl2,resultAt:Date.now()};
+      item.bloodSubs[stepK]={state:'pos',platedAt:prevPl2,resultAt:Date.now(),plateNo:subPlate};
       item.bloodMilestones[stepK]=true;
       if(legMap[stepK]) item.bloodMilestones[legMap[stepK]]=true;
       if(!item._stockSubDeducted[stepK]){
@@ -4461,10 +4816,10 @@ function renderEditor(){
           '<div class="cr-box" id="crBox1"></div>'+
           '<div class="cascade-box" id="cascadeBox1"></div>'+
         '</div>'+
-        '<div class="abx">'+(isFungal1?'<div class="af-banner">&#127812; Antifungal Susceptibility Panel Active (Fungal Organism Detected)</div>':'')+'<div class="row" style="align-items:center"><b style="color:var(--navy);font-size:14px">'+(isFungal1?'Antifungals (S / I / R)':'Antibiotics (S / I / R)')+'</b>'+
+        '<div class="abx">'+(isFungal1?'<div class="af-banner"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 7 0 0 1 18 0z"/><path d="M10 12v7a2 2 0 0 0 4 0v-7"/></svg> Antifungal Susceptibility Panel Active (Fungal Organism Detected)</div>':'')+'<div class="row" style="align-items:center"><b style="color:var(--navy);font-size:14px">'+(isFungal1?'Antifungals (S / I / R)':'Antibiotics (S / I / R)')+'</b>'+
           '<input type="text" data-f="filter" value="'+esc(c.filter||'')+'" placeholder="Search antibiotic..." style="width:200px">'+
           '<button type="button" class="kb-btn'+(state.kbMode?' on':'')+'" data-act="toggleKb">&#9000; Keyboard Mode: '+(state.kbMode?'ON':'OFF')+'</button>'+
-          '<button type="button" class="kb-btn'+(state.zoneMode?' on':'')+'" data-act="toggleZoneMode" title="Enter disk diffusion zone diameter (mm) to auto-calculate S / I / R per CLSI">&#128207; Zone (mm): '+(state.zoneMode?'ON':'OFF')+'</button>'+
+          '<button type="button" class="kb-btn'+(state.zoneMode?' on':'')+'" data-act="toggleZoneMode" title="Enter disk diffusion zone diameter (mm) to auto-calculate S / I / R per CLSI"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg> Zone (mm): '+(state.zoneMode?'ON':'OFF')+'</button>'+
           '<label class="hint-check" style="font-size:12px;color:#0F766E"><input type="checkbox" data-f="showEgyptRef"'+(c.showEgyptRef!==false?' checked':'')+'> Egyptian Trade Names (S only)</label>'+
           '<label class="hint-check" style="font-size:12px;color:#1D4ED8" title="Order Sensitive (S) drugs from safest first-line to broad-spectrum/reserve based on sample type, age &amp; pregnancy"><input type="checkbox" data-f="smartSortS"'+(c.smartSortS!==false?' checked':'')+'> Smart Clinical Order (S)</label>'+
           '<label class="hint-check" style="font-size:12px;color:#4338CA" title="Auto-hide clinically inappropriate or reserve antibiotics on printed reports per CLSI M100 selective &amp; cascade reporting rules"><input type="checkbox" data-f="clsiCascade"'+(c.clsiCascade!==false?' checked':'')+'> CLSI Cascade &amp; Suppression</label>'+
@@ -6119,7 +6474,7 @@ function renderPatientHistory(boxEl,nameRaw,excludeId){
   }).slice(0,4);
   if(!matches.length){boxEl.classList.remove('show');boxEl.innerHTML='';return;}
   boxEl.classList.add('show');
-  boxEl.innerHTML='<div class="hist-head"><span>&#128203; Patient History Found ('+matches.length+' previous report'+(matches.length===1?'':'s')+')</span><button type="button" class="mini info-btn" data-act="histCumPrint" data-pname="'+esc(matches[0].name)+'">Print Cumulative History</button></div>'+
+  boxEl.innerHTML='<div class="hist-head"><span><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Patient History Found ('+matches.length+' previous report'+(matches.length===1?'':'s')+')</span><button type="button" class="mini info-btn" data-act="histCumPrint" data-pname="'+esc(matches[0].name)+'">Print Cumulative History</button></div>'+
     matches.map(function(r){
       var resTag=r.nogrowth
         ?'<span class="org-tag ng" style="font-size:11px">'+esc(r.ngtext||'No growth')+'</span>'
@@ -6343,7 +6698,7 @@ function renderPatientDelta(){
     chips+='<span class="delta-chip s2r">&#9888; '+esc(e.drug.replace(/\s*\([^)]*\)/,''))+' '+e.from+' &rarr; '+e.to+'</span>';
   });
   dl.phenoGained.forEach(function(p){
-    chips+='<span class="delta-chip pheno">&#129516; New '+esc(p)+'</span>';
+    chips+='<span class="delta-chip pheno"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12"/><path d="M8.5 7h7M8.5 17h7"/></svg> New '+esc(p)+'</span>';
   });
   dl.improvements.forEach(function(im){
     chips+='<span class="delta-chip r2s">&#10003; '+esc(im.drug.replace(/\s*\([^)]*\)/,''))+' '+im.from+' &rarr; '+im.to+'</span>';
@@ -6508,7 +6863,7 @@ function renderSafetySummary(){
   var ctxLabel=(isPediatricCase(c)&&c.pregnant)?'pediatric/pregnant':(c.pregnant?'pregnant':'pediatric');
   var recNote='Safety Notice: Selection of antimicrobial therapy in this '+ctxLabel+' patient should avoid contraindicated agents ('+flagged.slice(0,3).map(function(x){return x.split(' (')[0];}).join(', ')+') unless clinically justified.';
   box.classList.add('show');
-  box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span><b>&#128737; Patient Safety Guard ('+ctxLabel+'):</b> Sensitive agent(s) with caution: '+esc(flagged.join(', '))+'</span>'+
+  box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span><b><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Patient Safety Guard ('+ctxLabel+'):</b> Sensitive agent(s) with caution: '+esc(flagged.join(', '))+'</span>'+
     '<button type="button" class="mini" style="background:#DB2777" data-act="addSafetyNote" data-note="'+esc(recNote)+'">+ Add Safety Note</button></div>';
 }
 
@@ -7147,7 +7502,7 @@ function fillCRBox(el,warns){
   if(!el) return;
   if(!warns.length){el.classList.remove('show');el.innerHTML='';return;}
   el.classList.add('show');
-  el.innerHTML='<div style="font-weight:800;margin-bottom:4px">&#128269; Cross-Resistance Sanity Check ('+warns.length+')</div>'+
+  el.innerHTML='<div style="font-weight:800;margin-bottom:4px"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Cross-Resistance Sanity Check ('+warns.length+')</div>'+
     warns.map(function(w){return '<div class="cr-item">&bull; '+esc(w)+'</div>';}).join('');
 }
 function renderCrossResistanceWarnings(){
@@ -8625,11 +8980,12 @@ function openCultureModal(item,editOnly){
   var isBcM=isBloodRegItem(item);
   $('cmTitle').textContent=cmEditOnly?(isBcM?'Edit Bottle / Logbook Number':'Edit Logbook / Plate Number'):(isBcM?'Start Blood Culture Incubation & Bottle #':'Start Culture & Enter Logbook / Plate #');
   $('cmDesc').innerHTML='Patient: <b>'+esc(item.name)+'</b> &bull; '+esc(testLabel);
+  if($('cmPlateLbl')) $('cmPlateLbl').textContent=isBcM?'Bottle / Logbook Number (written on blood culture bottle)':'Logbook / Plate Number (written on agar plate)';
   $('cmPlateInput').value=item.plateNo||'';
   var nextN=getNextSuggestedPlateNo();
   $('cmSuggestBtn').textContent='Suggest Next: #'+nextN;
   $('cmSuggestBtn').dataset.next=nextN;
-  $('cmConfirm').innerHTML=cmEditOnly?'&#10003; Save Plate #':'&#10003; Confirm &amp; Start Timer';
+  $('cmConfirm').innerHTML=cmEditOnly?(isBcM?'&#10003; Save Bottle #':'&#10003; Save Plate #'):'&#10003; Confirm &amp; Start Timer';
   $('cultureModalBackdrop').classList.add('open');
   setTimeout(function(){$('cmPlateInput').focus(); $('cmPlateInput').select();},40);
 }
@@ -8638,12 +8994,13 @@ function confirmCultureModal(){
   var val=$('cmPlateInput').value.trim();
   cmTargetItem.plateNo=val;
   var _didDeductPlate=false;
+  var _isBcM=isBloodRegItem(cmTargetItem);
   if(!cmEditOnly){
     cmTargetItem.cultured=true;
     cmTargetItem.culturedAt=Date.now();
-    cmTargetItem.dueAt=cmTargetItem.culturedAt+HOURS_48_MS;
     if(!cmTargetItem.done){cmTargetItem.done=true; cmTargetItem.receivedAt=cmTargetItem.culturedAt;}
-    if(!isBloodRegItem(cmTargetItem)&&!cmTargetItem._stockCulturedDeducted){
+    cmTargetItem.dueAt=(_isBcM?bcAnchorAt(cmTargetItem):cmTargetItem.culturedAt)+HOURS_48_MS;
+    if(!_isBcM&&!cmTargetItem._stockCulturedDeducted){
       deductMediaPlate('primary_plate', 1, (cmTargetItem.name||'Patient')+' (Primary Culture)');
       cmTargetItem._stockCulturedDeducted=true;
       _didDeductPlate=true;
@@ -8653,8 +9010,10 @@ function confirmCultureModal(){
   save(); renderRegistered();
   $('cultureModalBackdrop').classList.remove('open');
   var msg=cmEditOnly
-    ?('Updated Plate #'+(val||'cleared'))
-    :('Marked Cultured'+(val?' (Plate #'+val+')':'')+' — 48h pickup due '+fmtDateTime(cmTargetItem.dueAt));
+    ?('Updated '+(_isBcM?'Bottle':'Plate')+' #'+(val||'cleared'))
+    :(_isBcM
+      ?('Blood Culture incubating'+(val?' (Bottle #'+val+')':'')+' — Sub 1 due 48h from receipt: '+fmtDateTime(cmTargetItem.dueAt))
+      :('Marked Cultured'+(val?' (Plate #'+val+')':'')+' — 48h pickup due '+fmtDateTime(cmTargetItem.dueAt)));
   cmTargetItem=null;
   showToast(msg);
 }
@@ -8768,12 +9127,33 @@ document.addEventListener('click',function(e){
   }
 });
 
-/* ---------------- Blood Culture 3-Subculture Timer (48h / Day 5 / Day 7) ---------------- */
+/* ---------------- Blood Culture 3-Subculture Timer (Manual: 48h / Day 5 / Day 7 from SAMPLE RECEIPT) ---------------- */
 var BC_SUB_STEPS=[
   {k:'s1',legacy:'d1',lbl:'Sub 1 (48h)',h:48},
   {k:'s2',legacy:'d3',lbl:'Sub 2 (Day 5)',h:120},
   {k:'s3',legacy:'d5',lbl:'Sub 3 (Day 7)',h:168}
 ];
+/* Manual blood culture workflow: the schedule is anchored to the time the bottle was RECEIVED at the lab
+   (first blind subculture = receipt + 48h). Falls back to incubation start for legacy records. */
+function bcAnchorAt(item){
+  if(!item) return 0;
+  return Number(item.receivedAt)||Number(item.culturedAt)||0;
+}
+/* Subculture plate number: auto "<Bottle#>-S<n>" unless the technician edited it. */
+function bcBottleRef(item){
+  var p=String((item&&item.plateNo)||'').trim();
+  if(p) return p;
+  return String((item&&item.accession)||'').trim();
+}
+function bcDefaultSubPlateNo(item,num){
+  var ref=bcBottleRef(item);
+  return (ref?ref+'-':'')+'S'+num;
+}
+function bcSubPlateNo(item,stepKey,num){
+  var s=(item&&item.bloodSubs&&item.bloodSubs[stepKey])||null;
+  if(s&&s.plateNo) return String(s.plateNo);
+  return bcDefaultSubPlateNo(item,num);
+}
 function isBloodCaseClosed(item){
   if(!item) return true;
   return (state.savedReports||[]).some(function(r){return r&&r.regId===item.id&&!r.isPreliminary;});
@@ -8782,18 +9162,19 @@ function getBloodSubInfo(item,now){
   if(!item||!isBloodRegItem(item)) return null;
   var closed=isBloodCaseClosed(item);
   if(closed) return {closed:true,dueSteps:[],dueToday:false,nextStep:null};
-  if(!item.cultured||!item.culturedAt) return {closed:false,awaitingCulture:true,dueSteps:[],dueToday:false,nextStep:null};
+  var anchor=bcAnchorAt(item);
+  if(!anchor) return {closed:false,awaitingCulture:true,dueSteps:[],dueToday:false,nextStep:null};
   var subs=item.bloodSubs||{};
   var hasPos=Object.keys(subs).some(function(k){return subs[k]&&subs[k].state==='pos';});
   if(hasPos) return {closed:false,awaitingCulture:false,dueSteps:[],dueToday:false,nextStep:null};
   var bm=item.bloodMilestones||{};
-  var elapsedH=(now-item.culturedAt)/3600000;
+  var elapsedH=(now-anchor)/3600000;
   var todayStr=localDateKey(now);
   var dueSteps=[], nextStep=null;
   BC_SUB_STEPS.forEach(function(st){
     var subState=subs[st.k]&&subs[st.k].state;
     var done=!!(subState||bm[st.k]||bm[st.legacy]);
-    var dueAt=item.culturedAt+st.h*3600000;
+    var dueAt=anchor+st.h*3600000;
     var dueDateStr=localDateKey(dueAt);
     if(!done){
       if(elapsedH>=st.h||dueDateStr<=todayStr){
@@ -8833,85 +9214,211 @@ function getBcSubState(item,stepKey){
   if(bm[stepKey]||(leg&&bm[leg])) return {state:'plated',platedAt:item.culturedAt||Date.now()};
   return {state:'',platedAt:null,resultAt:null};
 }
+function bcIcoMap(){
+  if(bcIcoMap._m) return bcIcoMap._m;
+  bcIcoMap._m={
+  drop:'<path d="M12 2.7s-6 6.6-6 11.3a6 6 0 0 0 12 0c0-4.7-6-11.3-6-11.3z"/>',
+  plate:'<ellipse cx="12" cy="12" rx="9" ry="9"/><ellipse cx="12" cy="12" rx="5.6" ry="5.6" stroke-dasharray="2 2.2"/><circle cx="10" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="14" cy="13.6" r="1.3" fill="currentColor" stroke="none"/>',
+  bottle:'<path d="M9 2h6"/><path d="M10 2v3.2L7.4 8.4A3 3 0 0 0 7 9.9V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9.9a3 3 0 0 0-.4-1.5L14 5.2V2"/><path d="M7 13h10"/>',
+  check:'<polyline points="20 6 9 17 4 12"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+  alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  bug:'<circle cx="12" cy="12" r="4.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  cal:'<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',
+  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+  bolt:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  incub:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><circle cx="7" cy="6" r=".9" fill="currentColor" stroke="none"/><circle cx="10" cy="6" r=".9" fill="currentColor" stroke="none"/><ellipse cx="12" cy="13.5" rx="5" ry="1.6"/><ellipse cx="12" cy="17.5" rx="5" ry="1.6"/>',
+  layers:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'
+};
+  return bcIcoMap._m;
+}
+function bcIco(name,size,sw){
+  return '<svg class="ico" width="'+(size||14)+'" height="'+(size||14)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(bcIcoMap()[name]||'')+'</svg>';
+}
 function bloodMilestonesHTML(item,now){
   if(!item||!isBloodRegItem(item)) return '';
-  if(!item.cultured||!item.culturedAt){
-    return '<div class="bc-box"><div class="bc-box-hdr"><span>&#129656; Blood Culture Subcultures (48h &bull; Day 5 &bull; Day 7)</span><span style="font-size:10.5px;color:#64748B">Press <b>Start Incubation</b> to begin</span></div></div>';
+  var anchor=bcAnchorAt(item);
+  var hdrL='<span class="bc-hdr-ttl"><span class="bc-hdr-ico">'+bcIco('drop',14)+'</span>Blood Culture &mdash; Manual Subcultures</span>';
+  if(!anchor){
+    return '<div class="bc-box"><div class="bc-box-hdr">'+hdrL+'<span class="bc-hdr-sub">Mark <b>Sample Received</b> or <b>Start Incubation</b> &mdash; Sub 1 is due 48h after receipt</span></div></div>';
   }
-  var elapsedH=(now-item.culturedAt)/3600000;
+  var elapsedH=(now-anchor)/3600000;
   var todayStr=localDateKey(now);
   var anyPos=false, posIdx=0, lastNg=0;
 
   var nodes=BC_SUB_STEPS.map(function(st,idx){
     var num=idx+1;
     var sub=getBcSubState(item,st.k);
-    var dueAt=item.culturedAt+st.h*3600000;
+    var dueAt=anchor+st.h*3600000;
     var dueDateStr=localDateKey(dueAt);
     var isDue=!sub.state&&(elapsedH>=st.h||dueDateStr<=todayStr);
-    var cls='', cir=String(num), stTxt='Scheduled';
+    var cls='', cir='<b>'+num+'</b>', stTxt='Scheduled', stIco='cal';
+    var plateNo=bcSubPlateNo(item,st.k,num);
+    var showPlate=!!sub.state;
 
     if(sub.state==='plated'){
-      cls='plated'; cir='&#10003;';
+      cls='plated'; cir=bcIco('plate',18);
       var pDue=(sub.platedAt||now)+48*3600000;
       var pRem=pDue-now;
-      stTxt=pRem>0?('&#9201; 48h ('+fmtShortDur(pRem)+')'):'48h Ready!';
+      stTxt=pRem>0?('Plate reading in '+fmtShortDur(pRem)):'Plate ready to read';
+      stIco='clock';
     }else if(sub.state==='ng'){
-      cls='ng'; cir='&#10003;'; stTxt='No Growth'; lastNg=num;
+      cls='ng'; cir=bcIco('check',18,2.6); stTxt='No Growth'; stIco='check'; lastNg=num;
     }else if(sub.state==='pos'){
-      cls='pos'; cir='&#129515;'; stTxt='Growth &rarr; AST'; anyPos=true; posIdx=num;
+      cls='pos'; cir=bcIco('bug',18); stTxt='Growth &rarr; AST'; stIco='bug'; anyPos=true; posIdx=num;
     }else if(isDue&&!anyPos){
-      cls='due'; stTxt=(elapsedH>=st.h?'DUE NOW':'Due Today');
+      cls='due'; stTxt=(elapsedH>=st.h?'Due now':'Due today'); stIco='alert';
     }else if(lastNg===num-1&&!anyPos){
-      cls='active'; stTxt='In '+fmtShortDur(Math.max(0,dueAt-now));
+      cls='active'; stTxt='In '+fmtShortDur(Math.max(0,dueAt-now)); stIco='clock';
     }
 
     return '<button type="button" class="bc-node '+cls+'" data-ract="openBcPop" data-step="'+st.k+'" data-num="'+num+'" title="Tap to update '+esc(st.lbl)+'">'+
       '<span class="bc-circle">'+cir+'</span>'+
       '<span class="bc-title">'+esc(st.lbl)+'</span>'+
-      '<span class="bc-date">'+esc(fmtBcDate(dueAt))+'</span>'+
-      '<span class="bc-status">'+stTxt+'</span>'+
+      '<span class="bc-date">'+bcIco('cal',11)+' '+esc(fmtBcDate(dueAt))+'</span>'+
+      (showPlate?'<span class="bc-plate-chip">'+bcIco('plate',11)+' '+esc(plateNo)+'</span>':'<span class="bc-plate-chip ghost">'+esc(plateNo)+'</span>')+
+      '<span class="bc-status">'+bcIco(stIco,11,2.4)+' '+stTxt+'</span>'+
     '</button>';
-  }).join('');
+  }).join('<span class="bc-link" aria-hidden="true"></span>');
 
   var strip='';
   if(anyPos){
     strip='<div class="bc-pos-strip">'+
-      '<span>&#129515; <b>Growth Detected on Sub '+posIdx+'</b> &mdash; Ready for Sensitivity / Final Positive Report</span>'+
-      '<button type="button" class="mini pur-go" data-ract="report" style="padding:3px 9px;font-size:11px">&#9889; Open Positive Report</button>'+
+      '<span>'+bcIco('bug',14)+' <b>Growth detected on Sub '+posIdx+'</b> &mdash; Ready for Sensitivity / Final Positive Report</span>'+
+      '<button type="button" class="mini pur-go" data-ract="report">'+bcIco('bolt',12)+' Open Positive Report</button>'+
     '</div>';
   }else if(lastNg>0){
     var stripTxt=lastNg===3
-      ?'&#10003; <b>All 3 Subcultures: No Growth (7 Days)</b> &mdash; Ready for Final Negative Report'
-      :'&#10003; <b>Sub '+lastNg+': No Growth</b> &mdash; Bottle remains incubating for '+(lastNg===1?'Day 5 &amp; Day 7':'Day 7');
-    var btnLbl=lastNg===3?'&#9889; Final Negative Report':('&#128196; Preliminary Report (Sub '+lastNg+')');
+      ?'<b>All 3 subcultures: No Growth (7 days)</b> &mdash; Ready for Final Negative Report'
+      :'<b>Sub '+lastNg+': No Growth</b> &mdash; Bottle stays in incubator for '+(lastNg===1?'Day 5 &amp; Day 7':'Day 7');
+    var btnLbl=lastNg===3?(bcIco('bolt',12)+' Final Negative Report'):(bcIco('doc',12)+' Preliminary Report (Sub '+lastNg+')');
     strip='<div class="bc-prelim-strip">'+
-      '<span>'+stripTxt+'</span>'+
-      '<button type="button" class="mini teal-go" data-ract="bcPrelimReport" data-subnum="'+lastNg+'" style="padding:3px 9px;font-size:11px">'+btnLbl+'</button>'+
+      '<span>'+bcIco('check',14,2.6)+' '+stripTxt+'</span>'+
+      '<button type="button" class="mini teal-go" data-ract="bcPrelimReport" data-subnum="'+lastNg+'">'+btnLbl+'</button>'+
     '</div>';
   }
 
   var pop='<div class="bc-sub-pop" data-bc-pop="'+esc(item.id)+'" data-bc-step="s1" data-bc-num="1">'+
     '<div class="bc-sub-pop-hdr">'+
       '<span class="bc-pop-title">Sub 1 (48h) &mdash; Update Status</span>'+
-      '<button type="button" class="mini sec" data-ract="closeBcPop" style="padding:2px 7px;font-size:11px">&times;</button>'+
+      '<button type="button" class="mini sec icon-only" data-ract="closeBcPop" aria-label="Close">'+bcIco('x',13)+'</button>'+
     '</div>'+
-    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
-      '<button type="button" class="mini" style="background:#D97706;color:#fff" data-ract="bcSetState" data-bstate="plated">&#10003; Mark Subculture Done (+48h)</button>'+
-      '<button type="button" class="mini go" data-ract="bcSetState" data-bstate="ng">&#10003; 48h No Growth</button>'+
-      '<button type="button" class="mini pur-go" data-ract="bcSetState" data-bstate="pos">&#129515; Growth &rarr; AST</button>'+
+    '<label class="bc-plate-field">'+bcIco('plate',13)+'<span>Subculture plate #</span>'+
+      '<input type="text" class="bc-plate-inp" maxlength="24" placeholder="e.g. 34-S1">'+
+      '<button type="button" class="mini sec" data-ract="bcSavePlate">Save #</button>'+
+    '</label>'+
+    '<div class="bc-pop-acts">'+
+      '<button type="button" class="mini amber-go" data-ract="bcSetState" data-bstate="plated">'+bcIco('plate',13)+' Subculture done (+48h plate)</button>'+
+      '<button type="button" class="mini go" data-ract="bcSetState" data-bstate="ng">'+bcIco('check',13,2.6)+' No Growth</button>'+
+      '<button type="button" class="mini pur-go" data-ract="bcSetState" data-bstate="pos">'+bcIco('bug',13)+' Growth &rarr; AST</button>'+
     '</div>'+
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">'+
-      '<button type="button" class="mini sec" data-ract="bcSetState" data-bstate="reset" style="font-size:10.5px;padding:3px 8px">Reset Step</button>'+
-      '<button type="button" class="mini teal-go bc-pop-prelim" data-ract="bcPrelimReport" data-subnum="1" style="display:none;font-size:11px;padding:4px 9px">&#128196; Preliminary Report</button>'+
+    '<div class="bc-pop-foot">'+
+      '<button type="button" class="mini sec" data-ract="bcSetState" data-bstate="reset">Reset step</button>'+
+      '<button type="button" class="mini teal-go bc-pop-prelim" data-ract="bcPrelimReport" data-subnum="1" style="display:none">'+bcIco('doc',12)+' Preliminary Report</button>'+
     '</div>'+
   '</div>';
 
   return '<div class="bc-box">'+
-    '<div class="bc-box-hdr"><span>&#129656; Blood Culture Subcultures (1 &bull; 2 &bull; 3)</span><span style="font-size:10.5px;color:#64748B">Tap 1, 2, or 3 to update</span></div>'+
+    '<div class="bc-box-hdr">'+hdrL+'<span class="bc-hdr-sub">'+bcIco('bottle',12)+' Bottle <b>'+esc(bcBottleRef(item)||'—')+'</b> &bull; Received '+esc(fmtBcDate(anchor))+' &bull; Tap a step to update</span></div>'+
     '<div class="bc-track">'+nodes+'</div>'+
     pop+strip+
   '</div>';
 }
+/* ---------------- Incubator Board: live count + numbers of every plate / bottle in the incubator ---------------- */
+var lastIncuRender=0;
+function collectIncubatorData(now){
+  var routine=[], bottles=[], subs=[];
+  (state.registered||[]).forEach(function(item){
+    if(!item) return;
+    if(isBloodRegItem(item)){
+      if(isBloodCaseClosed(item)) return;
+      var anchor=bcAnchorAt(item);
+      if(!anchor) return;
+      var bSubs=item.bloodSubs||{};
+      var hasPos=Object.keys(bSubs).some(function(k){return bSubs[k]&&bSubs[k].state==='pos';});
+      var info=getBloodSubInfo(item,now);
+      bottles.push({item:item,no:bcBottleRef(item)||'—',tag:hasPos?'pos':(info&&info.dueToday?'due':''),
+        hint:hasPos?'Growth detected':(info&&info.nextStep?('Next: '+info.nextStep.lbl+' — '+fmtBcDate(info.nextStep.dueAt)):'All subcultures done')});
+      BC_SUB_STEPS.forEach(function(st,idx){
+        var sb=bSubs[st.k];
+        if(sb&&sb.state==='plated'){
+          var ready=((sb.platedAt||now)+48*3600000)<=now;
+          subs.push({item:item,no:bcSubPlateNo(item,st.k,idx+1),tag:ready?'ready':'',
+            hint:st.lbl+(ready?' — ready to read':' — reading in '+fmtShortDur(((sb.platedAt||now)+48*3600000)-now))});
+        }
+      });
+      return;
+    }
+    if(!item.cultured||hasSavedReportFor(item)) return;
+    var st=getRegStatus(item,now);
+    var tag=st==='overdue'?'over':(st==='soon'?'soon':(item.read24Status==='pos'?'ast':''));
+    routine.push({item:item,no:(item.plateNo&&String(item.plateNo).trim())||item.accession||'—',tag:tag,
+      hint:(item.ttype==='Other'?(item.tcustom||'Culture'):item.ttype)+(st==='overdue'?' — overdue':(st==='soon'?' — due soon':(item.read24Status==='pos'?' — AST running':'')))});
+  });
+  function numSort(a,b){
+    var x=parseInt(String(a.no).replace(/\D+/g,' ').trim().split(' ')[0]||'0',10)||0;
+    var y=parseInt(String(b.no).replace(/\D+/g,' ').trim().split(' ')[0]||'0',10)||0;
+    if(x!==y) return x-y;
+    return String(a.no).localeCompare(String(b.no));
+  }
+  routine.sort(numSort); bottles.sort(numSort); subs.sort(numSort);
+  return {routine:routine,bottles:bottles,subs:subs};
+}
+function incuChipsHTML(list,emptyTxt){
+  if(!list.length) return '<div class="incu-empty">'+emptyTxt+'</div>';
+  var MAX=30;
+  var html=list.slice(0,MAX).map(function(x){
+    return '<button type="button" class="incu-chip'+(x.tag?(' t-'+x.tag):'')+'" data-goto="'+esc(x.item.id)+'" title="'+esc((x.item.name||'')+' • '+x.hint)+'">'+esc(x.no)+'</button>';
+  }).join('');
+  if(list.length>MAX) html+='<span class="incu-more">+'+(list.length-MAX)+'</span>';
+  return '<div class="incu-chips">'+html+'</div>';
+}
+function renderIncubatorBoard(now){
+  var el=$('incuBoard'); if(!el) return;
+  now=now||Date.now();
+  lastIncuRender=now;
+  var d=collectIncubatorData(now);
+  var plates=d.routine.length+d.subs.length;
+  var readySubs=d.subs.filter(function(x){return x.tag==='ready';}).length;
+  var dueBottles=d.bottles.filter(function(x){return x.tag==='due';}).length;
+  var overRoutine=d.routine.filter(function(x){return x.tag==='over';}).length;
+  function card(cls,ico,title,count,unit,meta,body){
+    return '<div class="incu-card '+cls+'">'+
+      '<div class="incu-card-top">'+
+        '<span class="incu-ico">'+bcIco(ico,20,1.8)+'</span>'+
+        '<div class="incu-card-txt"><div class="incu-lbl">'+title+'</div><div class="incu-count"><b>'+count+'</b><span>'+unit+'</span></div></div>'+
+        (meta?'<span class="incu-meta">'+meta+'</span>':'')+
+      '</div>'+body+
+    '</div>';
+  }
+  el.innerHTML=
+    '<div class="incu-head">'+
+      '<div class="incu-head-l"><span class="incu-head-ico">'+bcIco('incub',18,1.9)+'</span><div><div class="incu-head-ttl">Incubator Now</div><div class="incu-head-sub">Live count and numbers of every plate and bottle at 37&deg;C &bull; tap a number to open its case</div></div></div>'+
+      '<div class="incu-total"><b>'+(plates+d.bottles.length)+'</b><span>items total<br>'+plates+' '+(plates===1?'plate':'plates')+' &bull; '+d.bottles.length+' '+(d.bottles.length===1?'bottle':'bottles')+'</span></div>'+
+    '</div>'+
+    '<div class="incu-grid">'+
+      card('k-routine','plate','Culture Plates',d.routine.length,d.routine.length===1?'plate':'plates',overRoutine?('<span class="incu-flag red">'+overRoutine+' overdue</span>'):'',incuChipsHTML(d.routine,'No routine culture plates incubating'))+
+      card('k-bottle','bottle','Blood Culture Bottles',d.bottles.length,d.bottles.length===1?'bottle':'bottles',dueBottles?('<span class="incu-flag rose">'+dueBottles+' sub due</span>'):'',incuChipsHTML(d.bottles,'No blood culture bottles incubating'))+
+      card('k-sub','layers','Subculture Plates',d.subs.length,d.subs.length===1?'plate':'plates',readySubs?('<span class="incu-flag amber">'+readySubs+' ready to read</span>'):'',incuChipsHTML(d.subs,'No subculture plates incubating'))+
+    '</div>';
+}
+document.addEventListener('click',function(e){
+  var c=e.target.closest&&e.target.closest('.incu-chip[data-goto]');
+  if(!c) return;
+  var id=c.dataset.goto;
+  var row=null;
+  document.querySelectorAll('#regList .reg-item[data-id]').forEach(function(r){if(r.dataset.id===id) row=r;});
+  if(!row&&state.regFilter!=='all'){
+    state.regFilter='all';
+    var rf=$('regFilters'); if(rf) rf.querySelectorAll('.pill').forEach(function(p){p.classList.toggle('active',p.dataset.filter==='all');});
+    renderRegistered();
+    document.querySelectorAll('#regList .reg-item[data-id]').forEach(function(r){if(r.dataset.id===id) row=r;});
+  }
+  if(!row){showToast('Case not visible — clear search / date filters');return;}
+  row.scrollIntoView({behavior:'smooth',block:'center'});
+  row.classList.remove('flash-hl'); void row.offsetWidth; row.classList.add('flash-hl');
+});
 function refreshBloodSubcultureBanner(now){
   var tNow=now||Date.now();
   var dueItems=[], counts={s1:0,s2:0,s3:0};
@@ -8933,7 +9440,7 @@ function refreshBloodSubcultureBanner(now){
   if(counts.s1) parts.push(counts.s1+'&times; Sub 1 (48h)');
   if(counts.s2) parts.push(counts.s2+'&times; Sub 2 (Day 5)');
   if(counts.s3) parts.push(counts.s3+'&times; Sub 3 (Day 7)');
-  $('bcSubBannerTxt').innerHTML='<b>&#129656; Blood Culture Subcultures Due Today: '+dueItems.length+' case'+(dueItems.length===1?'':'s')+'</b> &mdash; '+parts.join(' &bull; ');
+  $('bcSubBannerTxt').innerHTML='<b><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7s-6 6.6-6 11.3a6 6 0 0 0 12 0c0-4.7-6-11.3-6-11.3z"/></svg> Blood Culture Subcultures Due Today: '+dueItems.length+' case'+(dueItems.length===1?'':'s')+'</b> &mdash; '+parts.join(' &bull; ');
   banner.classList.add('show');
 }
 if($('btnShowBcDue')){
@@ -10477,7 +10984,7 @@ function renderHandoverModal(){
   if(incStrip){
     if(d.incubating&&d.incubating.length){
       incStrip.classList.add('show');
-      incStrip.innerHTML='<b>&#129515; Active in Incubator ('+d.incubating.length+'):</b> '+d.incubating.slice(0,5).map(function(it){var rTag=it.read24Status==='pos'?' <span style="color:#6D28D9;font-weight:800">[AST: '+esc(shortOrgLabel(it.prelimOrg))+']</span>':(it.read24Status==='neg'?' <span style="color:#0F766E;font-weight:800">[24h Neg &#9203;]</span>':'');return esc(it.name)+(it.plateNo?' (Plate #'+esc(it.plateNo)+')':'')+rTag;}).join(' &bull; ')+(d.incubating.length>5?' &bull; +'+(d.incubating.length-5)+' more':'');
+      incStrip.innerHTML='<b><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.6" stroke-dasharray="2 2.2"/></svg> Active in Incubator ('+d.incubating.length+'):</b> '+d.incubating.slice(0,5).map(function(it){var rTag=it.read24Status==='pos'?' <span style="color:#6D28D9;font-weight:800">[AST: '+esc(shortOrgLabel(it.prelimOrg))+']</span>':(it.read24Status==='neg'?' <span style="color:#0F766E;font-weight:800">[24h Neg &#9203;]</span>':'');return esc(it.name)+(it.plateNo?' (Plate #'+esc(it.plateNo)+')':'')+rTag;}).join(' &bull; ')+(d.incubating.length>5?' &bull; +'+(d.incubating.length-5)+' more':'');
     }else{
       incStrip.classList.remove('show');
       incStrip.innerHTML='';
@@ -10953,6 +11460,30 @@ if($('btnCloseInstallModal')) $('btnCloseInstallModal').addEventListener('click'
 if($('btnInstallDone')) $('btnInstallDone').addEventListener('click',function(){$('installModalBackdrop').classList.remove('open');});
 if($('installModalBackdrop')) $('installModalBackdrop').addEventListener('click',function(e){if(e.target===$('installModalBackdrop')) $('installModalBackdrop').classList.remove('open');});
 refreshInstallButtons();
+
+/* ---------------- Dark Mode Toggle (synced across index & desk via localStorage) ---------------- */
+(function initDarkMode(){
+  var DARK_KEY='citylab_dark_mode';
+  function applyDark(on){
+    document.body.classList.toggle('dark',!!on);
+    var btn=$('btnDarkToggle');
+    if(btn){
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      btn.title=on?'Switch to Light Mode':'Switch to Dark Mode';
+    }
+  }
+  var saved=null;
+  try{saved=localStorage.getItem(DARK_KEY);}catch(e){}
+  applyDark(saved==='1');
+  if($('btnDarkToggle')){
+    $('btnDarkToggle').addEventListener('click',function(){
+      var next=!document.body.classList.contains('dark');
+      applyDark(next);
+      try{localStorage.setItem(DARK_KEY,next?'1':'0');}catch(e){}
+    });
+  }
+})();
+
 if('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol||'')){
   navigator.serviceWorker.register('./sw.js').catch(function(){});
 }
